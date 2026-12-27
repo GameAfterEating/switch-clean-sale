@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-27 11:56",
+  "updatedAt": "2026-12-27 20:29",
   "games": [
     {
       "id": "70010000129557",
       "title": "BatteryNote",
-      "publisher": "Nintendo eShop",
+      "publisher": "room6",
       "originalPrice": 13500,
       "salePrice": 9450,
       "discountRate": 30,
@@ -19,7 +19,7 @@
     {
       "id": "70010000145425",
       "title": "Make it! Steak",
-      "publisher": "Nintendo eShop",
+      "publisher": "SAT-BOX",
       "originalPrice": 7000,
       "salePrice": 5000,
       "discountRate": 29,
@@ -27,14 +27,14 @@
       "genres": [
         "Nintendo Switch"
       ],
-      "koreanSupport": true,
+      "koreanSupport": false,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/e/1/e1f59b8247921132e3dec0dcb0424c9a2b706aa88a54283bf7294be2b5197816.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000145425"
     },
     {
       "id": "70010000073326",
       "title": "Everholm",
-      "publisher": "Nintendo eShop",
+      "publisher": "indie.io",
       "originalPrice": 16100,
       "salePrice": 12880,
       "discountRate": 20,
@@ -42,14 +42,14 @@
       "genres": [
         "Nintendo Switch"
       ],
-      "koreanSupport": true,
+      "koreanSupport": false,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/c/0/c089f9f50ebabe317d0c0df2a77a56d746154279266f5425b017b6c60cf39a3e.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000073326"
     },
     {
       "id": "70010000141069",
       "title": "WTF 윈터 게임즈: 애니 스키 훈남들 대폭주 (WTF Winter Games: Anime Ski Boys Gone Wild)",
-      "publisher": "Nintendo eShop",
+      "publisher": "Red Fables",
       "originalPrice": 34990,
       "salePrice": 13990,
       "discountRate": 60,
@@ -64,7 +64,7 @@
     {
       "id": "70010000141052",
       "title": "WTF 윈터 게임즈: 애니 스키 소녀들 대폭주 (WTF Winter Games: Anime Ski Girls Gone Wild)",
-      "publisher": "Nintendo eShop",
+      "publisher": "Red Fables",
       "originalPrice": 34990,
       "salePrice": 13990,
       "discountRate": 60,
@@ -77,24 +77,9 @@
       "storeUrl": "https://store.nintendo.co.kr/70010000141052"
     },
     {
-      "id": "70010000140898",
-      "title": "사우나 파티 가이즈: 뜨거운 유혹 (Sauna Party Guys: Heat & Temptation)",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 34990,
-      "salePrice": 13990,
-      "discountRate": 60,
-      "saleEndDate": "2027-01-05",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/5/6/562f465b8e42da1cf9716b01ad8eab267a5609f851a2cdd073bd91008711c3ed.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000140898"
-    },
-    {
       "id": "70010000139119",
       "title": "Pet Groomer: Puppy Spa",
-      "publisher": "Nintendo eShop",
+      "publisher": "Baltoro Minis",
       "originalPrice": 50000,
       "salePrice": 1000,
       "discountRate": 98,
@@ -107,9 +92,24 @@
       "storeUrl": "https://store.nintendo.co.kr/70010000139119"
     },
     {
+      "id": "70010000140898",
+      "title": "사우나 파티 가이즈: 뜨거운 유혹 (Sauna Party Guys: Heat & Temptation)",
+      "publisher": "Red Fables",
+      "originalPrice": 34990,
+      "salePrice": 13990,
+      "discountRate": 60,
+      "saleEndDate": "2027-01-05",
+      "genres": [
+        "Nintendo Switch"
+      ],
+      "koreanSupport": true,
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/5/6/562f465b8e42da1cf9716b01ad8eab267a5609f851a2cdd073bd91008711c3ed.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000140898"
+    },
+    {
       "id": "70010000138106",
       "title": "Magic Canvas: Coloring Book",
-      "publisher": "Nintendo eShop",
+      "publisher": "Baltoro Minis",
       "originalPrice": 50000,
       "salePrice": 1000,
       "discountRate": 98,
@@ -124,7 +124,7 @@
     {
       "id": "70010000142416",
       "title": "Dark Fantasy Girls 4",
-      "publisher": "Nintendo eShop",
+      "publisher": "17Studio",
       "originalPrice": 13490,
       "salePrice": 1000,
       "discountRate": 93,
@@ -132,14 +132,14 @@
       "genres": [
         "Nintendo Switch"
       ],
-      "koreanSupport": true,
+      "koreanSupport": false,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/9/9/997360c4278035899b9a495539a6f90e74832e6474fb0efe4215c865b223b848.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000142416"
     },
     {
       "id": "70010000142339",
       "title": "캣걸 판타지: 밤하늘의 서약",
-      "publisher": "Nintendo eShop",
+      "publisher": "Minimum Studio",
       "originalPrice": 19800,
       "salePrice": 15840,
       "discountRate": 20,
@@ -154,7 +154,7 @@
     {
       "id": "70010000140892",
       "title": "사우나 파티 걸즈: 뜨거운 유혹 (Sauna Party Girls: Heat & Temptation)",
-      "publisher": "Nintendo eShop",
+      "publisher": "Red Fables",
       "originalPrice": 34990,
       "salePrice": 13990,
       "discountRate": 60,
@@ -169,7 +169,7 @@
     {
       "id": "70010000143719",
       "title": "Shrine Maiden Gacha Simulator",
-      "publisher": "Nintendo eShop",
+      "publisher": "SHINISE GAMES",
       "originalPrice": 8800,
       "salePrice": 7920,
       "discountRate": 10,
@@ -177,14 +177,14 @@
       "genres": [
         "Nintendo Switch"
       ],
-      "koreanSupport": true,
+      "koreanSupport": false,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/0/a/0a0836b5daecc1eea53050e86235321553a1d375f067938c488aff85aa1d4d8e.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000143719"
     },
     {
       "id": "70010000143627",
       "title": "Canyon Gliding",
-      "publisher": "Nintendo eShop",
+      "publisher": "Parta Games",
       "originalPrice": 2250,
       "salePrice": 1800,
       "discountRate": 20,
@@ -192,14 +192,14 @@
       "genres": [
         "Nintendo Switch"
       ],
-      "koreanSupport": true,
+      "koreanSupport": false,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/d/f/dfb596ff94b1371d8fb9df4b84b34c3a23b01515a667295967bdee6a1c639db5.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000143627"
     },
     {
       "id": "70010000118342",
       "title": "Football Legends 2026",
-      "publisher": "Nintendo eShop",
+      "publisher": "Baltoro Minis",
       "originalPrice": 25270,
       "salePrice": 1000,
       "discountRate": 96,
@@ -214,7 +214,7 @@
     {
       "id": "70010000147000",
       "title": "IROMIZU",
-      "publisher": "Nintendo eShop",
+      "publisher": "GZOE",
       "originalPrice": 8200,
       "salePrice": 6560,
       "discountRate": 20,
@@ -229,7 +229,7 @@
     {
       "id": "70010000146901",
       "title": "Space Defender: Frontier Squadron",
-      "publisher": "Nintendo eShop",
+      "publisher": "Petit Vaisseau",
       "originalPrice": 15500,
       "salePrice": 12400,
       "discountRate": 20,
@@ -244,7 +244,7 @@
     {
       "id": "70010000119721",
       "title": "비비드 월드",
-      "publisher": "Nintendo eShop",
+      "publisher": "Asobism",
       "originalPrice": 21500,
       "salePrice": 17200,
       "discountRate": 20,
@@ -259,7 +259,7 @@
     {
       "id": "70010000125685",
       "title": "Jurassic Pork",
-      "publisher": "Nintendo eShop",
+      "publisher": "Baltoro Minis",
       "originalPrice": 2000,
       "salePrice": 1000,
       "discountRate": 50,
@@ -274,7 +274,7 @@
     {
       "id": "70010000138817",
       "title": "Toy Wash",
-      "publisher": "Nintendo eShop",
+      "publisher": "REDDEER.GAMES",
       "originalPrice": 9260,
       "salePrice": 2490,
       "discountRate": 73,
@@ -282,14 +282,14 @@
       "genres": [
         "Nintendo Switch"
       ],
-      "koreanSupport": true,
+      "koreanSupport": false,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/8/b/8bd01f223b1e75fb501453f39e0ddf934032bd9320f5d0b8471376c03fc5136e.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000138817"
     },
     {
       "id": "70010000119727",
       "title": "비비드 월드",
-      "publisher": "Nintendo eShop",
+      "publisher": "Asobism",
       "originalPrice": 21500,
       "salePrice": 17200,
       "discountRate": 20,
@@ -304,7 +304,7 @@
     {
       "id": "70010000138951",
       "title": "Alaska Trucker: Cold Frontier",
-      "publisher": "Nintendo eShop",
+      "publisher": "Baltoro Minis",
       "originalPrice": 50000,
       "salePrice": 2000,
       "discountRate": 96,
@@ -319,7 +319,7 @@
     {
       "id": "70010000141109",
       "title": "라바콘으로 환생: 사랑의 로드 걸즈 (Reborn as a Traffic Cone: Road to Love Girls)",
-      "publisher": "Nintendo eShop",
+      "publisher": "Red Fables",
       "originalPrice": 34990,
       "salePrice": 13990,
       "discountRate": 60,
@@ -334,7 +334,7 @@
     {
       "id": "70010000144660",
       "title": "Turnip Mountain",
-      "publisher": "Nintendo eShop",
+      "publisher": "eastasiasoft",
       "originalPrice": 15000,
       "salePrice": 12000,
       "discountRate": 20,
@@ -342,14 +342,14 @@
       "genres": [
         "Nintendo Switch"
       ],
-      "koreanSupport": true,
+      "koreanSupport": false,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/d/b/db31a29a723ae4659e5a860700c9b4b417820534e6556987d81507ee6809b9cb.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000144660"
     },
     {
       "id": "70010000123006",
       "title": "Formula Racing Pro 2027",
-      "publisher": "Nintendo eShop",
+      "publisher": "Baltoro Minis",
       "originalPrice": 25380,
       "salePrice": 1000,
       "discountRate": 96,
@@ -364,7 +364,7 @@
     {
       "id": "70010000138465",
       "title": "Smash Buddies Tennis",
-      "publisher": "Nintendo eShop",
+      "publisher": "Baltoro Minis",
       "originalPrice": 30000,
       "salePrice": 1000,
       "discountRate": 97,
@@ -379,7 +379,7 @@
     {
       "id": "70010000141989",
       "title": "Lumi: 안개 속의 고양이",
-      "publisher": "Nintendo eShop",
+      "publisher": "COMMANDO PANDA",
       "originalPrice": 29500,
       "salePrice": 14750,
       "discountRate": 50,
@@ -394,7 +394,7 @@
     {
       "id": "70010000138148",
       "title": "Pixel Snake Classic",
-      "publisher": "Nintendo eShop",
+      "publisher": "Baltoro Minis",
       "originalPrice": 2000,
       "salePrice": 1000,
       "discountRate": 50,
@@ -407,24 +407,9 @@
       "storeUrl": "https://store.nintendo.co.kr/70010000138148"
     },
     {
-      "id": "70010000138118",
-      "title": "Kids Corner: Jigsaw Puzzle",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 25000,
-      "salePrice": 1000,
-      "discountRate": 96,
-      "saleEndDate": "2027-01-19",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/4/7/47cc5c510bb139a6d00caf44eee2669974a4a1d33dbcba33b2a334466bc25862.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000138118"
-    },
-    {
       "id": "70010000138124",
       "title": "Flappy Dino",
-      "publisher": "Nintendo eShop",
+      "publisher": "Baltoro Minis",
       "originalPrice": 2000,
       "salePrice": 1000,
       "discountRate": 50,
@@ -439,7 +424,7 @@
     {
       "id": "70010000087789",
       "title": "튜브대작전 (Ready, Set, Plumb!)",
-      "publisher": "Nintendo eShop",
+      "publisher": "Error300 Games",
       "originalPrice": 10460,
       "salePrice": 5230,
       "discountRate": 50,
@@ -454,7 +439,7 @@
     {
       "id": "70010000141244",
       "title": "RPG-ish ADV A HERO's WAY",
-      "publisher": "Nintendo eShop",
+      "publisher": "BTD STUDIO",
       "originalPrice": 12000,
       "salePrice": 7200,
       "discountRate": 40,
@@ -462,14 +447,29 @@
       "genres": [
         "Nintendo Switch"
       ],
-      "koreanSupport": true,
+      "koreanSupport": false,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/7/0/70d594d1ac46a2d7d71614a4e93884a2c85ad01c8d6091c66fe3ab5cc9e2daa8.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000141244"
     },
     {
+      "id": "70010000138118",
+      "title": "Kids Corner: Jigsaw Puzzle",
+      "publisher": "Baltoro Minis",
+      "originalPrice": 25000,
+      "salePrice": 1000,
+      "discountRate": 96,
+      "saleEndDate": "2027-01-19",
+      "genres": [
+        "Nintendo Switch"
+      ],
+      "koreanSupport": true,
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/4/7/47cc5c510bb139a6d00caf44eee2669974a4a1d33dbcba33b2a334466bc25862.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000138118"
+    },
+    {
       "id": "70010000141115",
       "title": "라바콘으로 환생: 사랑의 로드 보이즈 (Reborn as a Traffic Cone: Road to Love Boys)",
-      "publisher": "Nintendo eShop",
+      "publisher": "Red Fables",
       "originalPrice": 34990,
       "salePrice": 13990,
       "discountRate": 60,
@@ -484,7 +484,7 @@
     {
       "id": "70010000122585",
       "title": "Hentai Protocol: Final Exam",
-      "publisher": "Nintendo eShop",
+      "publisher": "17Studio",
       "originalPrice": 26990,
       "salePrice": 1000,
       "discountRate": 96,
@@ -492,14 +492,14 @@
       "genres": [
         "Nintendo Switch"
       ],
-      "koreanSupport": true,
+      "koreanSupport": false,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/1/e/1e718a04f058719bd7b6c6a0ba03d037423f5f771a4d3ee6e9f12199c085944e.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000122585"
     },
     {
       "id": "70010000127887",
       "title": "The Alighieri Circle: Dante's Bloodline",
-      "publisher": "Nintendo eShop",
+      "publisher": "Entalto Publishing",
       "originalPrice": 21500,
       "salePrice": 10750,
       "discountRate": 50,
@@ -507,14 +507,14 @@
       "genres": [
         "Nintendo Switch"
       ],
-      "koreanSupport": true,
+      "koreanSupport": false,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/5/2/52af7b5e74e3c31750d7dc630347892a3f91b97fd1fa29e33058d590f938246f.jpeg",
       "storeUrl": "https://store.nintendo.co.kr/70010000127887"
     },
     {
       "id": "70010000114510",
       "title": "3D MiniGolf - Makeover-Edition",
-      "publisher": "Nintendo eShop",
+      "publisher": "Joindots",
       "originalPrice": 28990,
       "salePrice": 8690,
       "discountRate": 70,
@@ -522,14 +522,14 @@
       "genres": [
         "Nintendo Switch"
       ],
-      "koreanSupport": true,
+      "koreanSupport": false,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/8/5/8585af234ca4845bac014357fd4866eb050c9d22924efce47005f2b4a914130f.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000114510"
     },
     {
       "id": "70010000132168",
       "title": "The Precinct",
-      "publisher": "Nintendo eShop",
+      "publisher": "Kwalee",
       "originalPrice": 34000,
       "salePrice": 27200,
       "discountRate": 20,
@@ -542,9 +542,24 @@
       "storeUrl": "https://store.nintendo.co.kr/70010000132168"
     },
     {
+      "id": "70010000143610",
+      "title": "Colorail",
+      "publisher": "STUDIO FRONTIER",
+      "originalPrice": 7500,
+      "salePrice": 4650,
+      "discountRate": 38,
+      "saleEndDate": "2027-01-05",
+      "genres": [
+        "Nintendo Switch"
+      ],
+      "koreanSupport": true,
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/0/2/0272acb4e59dba97de4a1b095ec3d36f0f8194aabd2d9beded34247d7f8d2946.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000143610"
+    },
+    {
       "id": "70010000141267",
       "title": "드래곤과 결혼했다: 테이밍·진화·애니 미소녀와 데이트 (I Married a Dragon: Tame, Evolve & Date Anime Girls)",
-      "publisher": "Nintendo eShop",
+      "publisher": "Red Fables",
       "originalPrice": 34990,
       "salePrice": 13990,
       "discountRate": 60,
@@ -559,7 +574,7 @@
     {
       "id": "70010000141273",
       "title": "드래곤과 결혼했다: 테이밍·진화·애니 미소년과 데이트 (I Married a Dragon: Tame, Evolve & Date Anime Boys)",
-      "publisher": "Nintendo eShop",
+      "publisher": "Red Fables",
       "originalPrice": 34990,
       "salePrice": 13990,
       "discountRate": 60,
@@ -574,7 +589,7 @@
     {
       "id": "70010000135332",
       "title": "Fantasy of Eden",
-      "publisher": "Nintendo eShop",
+      "publisher": "HUNTERS",
       "originalPrice": 5100,
       "salePrice": 4590,
       "discountRate": 10,
@@ -582,29 +597,14 @@
       "genres": [
         "Nintendo Switch"
       ],
-      "koreanSupport": true,
+      "koreanSupport": false,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/f/e/fee0ad729ea173b5c44e7287155a7c38b72866b3ca62cf05281b8538f2741457.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000135332"
     },
     {
-      "id": "70010000143610",
-      "title": "Colorail",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 7500,
-      "salePrice": 4650,
-      "discountRate": 38,
-      "saleEndDate": "2027-01-05",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/0/2/0272acb4e59dba97de4a1b095ec3d36f0f8194aabd2d9beded34247d7f8d2946.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000143610"
-    },
-    {
       "id": "70010000146122",
       "title": "Alter Age - Nintendo Switch 2 Edition",
-      "publisher": "Nintendo eShop",
+      "publisher": "KEMCO",
       "originalPrice": 23680,
       "salePrice": 16570,
       "discountRate": 30,
@@ -612,14 +612,14 @@
       "genres": [
         "Nintendo Switch 2"
       ],
-      "koreanSupport": true,
+      "koreanSupport": false,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/8/7/87becf18705386198fc7b8a3c5cac7c57fa64a3a5c771aeb7bd97b2d5e3e90dc.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000146122"
     },
     {
       "id": "70010000143944",
       "title": "마계전기 디스가이아7 Nintendo Switch 2 Edition",
-      "publisher": "Nintendo eShop",
+      "publisher": "Nippon Ichi Software",
       "originalPrice": 41250,
       "salePrice": 20620,
       "discountRate": 50,
@@ -632,9 +632,24 @@
       "storeUrl": "https://store.nintendo.co.kr/70010000143944"
     },
     {
+      "id": "70010000141045",
+      "title": "Party Party Time Super",
+      "publisher": "SAT-BOX",
+      "originalPrice": 7000,
+      "salePrice": 5000,
+      "discountRate": 29,
+      "saleEndDate": "2027-03-02",
+      "genres": [
+        "Nintendo Switch"
+      ],
+      "koreanSupport": false,
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/f/4/f4da07c8778f694d2d6290677d4f3084d7351b7a9e54e9a0d8778c49570c384b.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000141045"
+    },
+    {
       "id": "70010000132904",
       "title": "Mamokko",
-      "publisher": "Nintendo eShop",
+      "publisher": "AlignmentSharp",
       "originalPrice": 17140,
       "salePrice": 13190,
       "discountRate": 23,
@@ -649,7 +664,7 @@
     {
       "id": "70010000136583",
       "title": "SUNSOFT is Back! Retro Game Selection 2",
-      "publisher": "Nintendo eShop",
+      "publisher": "SUNSOFT",
       "originalPrice": 40000,
       "salePrice": 36000,
       "discountRate": 10,
@@ -664,7 +679,7 @@
     {
       "id": "70010000128881",
       "title": "THE FIRST ZOMBIE",
-      "publisher": "Nintendo eShop",
+      "publisher": "Phoenixx",
       "originalPrice": 13500,
       "salePrice": 10800,
       "discountRate": 20,
@@ -672,14 +687,14 @@
       "genres": [
         "Nintendo Switch"
       ],
-      "koreanSupport": true,
+      "koreanSupport": false,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/b/e/be3728ec46b816a1413ece12ab721342050de2a7fd419a0c3b63c1f317b48b36.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000128881"
     },
     {
       "id": "70010000141314",
       "title": "눈사람 여자친구: 키스하면 녹아버려 (Snowman Girlfriend: She Melts When You Kiss Her)",
-      "publisher": "Nintendo eShop",
+      "publisher": "Red Fables",
       "originalPrice": 34990,
       "salePrice": 13990,
       "discountRate": 60,
@@ -694,7 +709,7 @@
     {
       "id": "70010000141320",
       "title": "눈사람 남자친구: 키스하면 녹아버려 (Snowman Boyfriend: He Melts When You Kiss Him)",
-      "publisher": "Nintendo eShop",
+      "publisher": "Red Fables",
       "originalPrice": 34990,
       "salePrice": 13990,
       "discountRate": 60,
@@ -707,24 +722,9 @@
       "storeUrl": "https://store.nintendo.co.kr/70010000141320"
     },
     {
-      "id": "70010000141045",
-      "title": "Party Party Time Super",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 7000,
-      "salePrice": 5000,
-      "discountRate": 29,
-      "saleEndDate": "2027-03-02",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/f/4/f4da07c8778f694d2d6290677d4f3084d7351b7a9e54e9a0d8778c49570c384b.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000141045"
-    },
-    {
       "id": "70010000144098",
       "title": "허둥지둥 여친 바라보게 되는 포토 퍼즐",
-      "publisher": "Nintendo eShop",
+      "publisher": "MASK",
       "originalPrice": 3900,
       "salePrice": 2900,
       "discountRate": 26,
@@ -739,7 +739,7 @@
     {
       "id": "70010000128087",
       "title": "Dancin' Divas",
-      "publisher": "Nintendo eShop",
+      "publisher": "eastasiasoft",
       "originalPrice": 19000,
       "salePrice": 15200,
       "discountRate": 20,
@@ -747,14 +747,14 @@
       "genres": [
         "Nintendo Switch"
       ],
-      "koreanSupport": true,
+      "koreanSupport": false,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/7/6/76621dd0820bb52bf7cab317365bd0cfe94172264afb04d59946d186590adccf.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000128087"
     },
     {
       "id": "70010000142410",
       "title": "Dark Fantasy Girls 3",
-      "publisher": "Nintendo eShop",
+      "publisher": "17Studio",
       "originalPrice": 13490,
       "salePrice": 1000,
       "discountRate": 93,
@@ -762,14 +762,14 @@
       "genres": [
         "Nintendo Switch"
       ],
-      "koreanSupport": true,
+      "koreanSupport": false,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/0/2/02b5d1e6122607c2bb43fa8844529d28e3ac9bbcc6e7cd3faa40b594af1f6c3c.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000142410"
     },
     {
       "id": "70010000123049",
       "title": "Hentai Panty: Nothing Hidden",
-      "publisher": "Nintendo eShop",
+      "publisher": "17Studio",
       "originalPrice": 26990,
       "salePrice": 1000,
       "discountRate": 96,
@@ -777,14 +777,14 @@
       "genres": [
         "Nintendo Switch"
       ],
-      "koreanSupport": true,
+      "koreanSupport": false,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/7/3/7325d61962cb53960d94177ea6126f2fa640d9536e552f0ecf7c6523b98320c7.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000123049"
     },
     {
       "id": "70010000141790",
       "title": "Snap the Cat",
-      "publisher": "Nintendo eShop",
+      "publisher": "PRIME",
       "originalPrice": 15900,
       "salePrice": 14310,
       "discountRate": 10,
@@ -799,7 +799,7 @@
     {
       "id": "70010000128194",
       "title": "Mukuro no Rasen",
-      "publisher": "Nintendo eShop",
+      "publisher": "Matrix",
       "originalPrice": 11710,
       "salePrice": 9950,
       "discountRate": 15,
@@ -807,14 +807,14 @@
       "genres": [
         "Nintendo Switch"
       ],
-      "koreanSupport": true,
+      "koreanSupport": false,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/5/b/5bbb498e5add03f0c36db627eaf6a5633a585c22b22de1e1d04def451bf0a4dd.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000128194"
     },
     {
       "id": "70010000144024",
       "title": "Leaf Away: Cozy Cleanup",
-      "publisher": "Nintendo eShop",
+      "publisher": "Picnic Play",
       "originalPrice": 17460,
       "salePrice": 10470,
       "discountRate": 40,
@@ -822,14 +822,14 @@
       "genres": [
         "Nintendo Switch"
       ],
-      "koreanSupport": true,
+      "koreanSupport": false,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/9/e/9e22fc3cc97eb31d088d4d95342dd58e80fba0ac580c19867a2f9241245f4acd.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000144024"
     },
     {
       "id": "70010000129384",
       "title": "병실 미스터리 : 하얀 방에 숨겨진 진실",
-      "publisher": "Nintendo eShop",
+      "publisher": "TT",
       "originalPrice": 3900,
       "salePrice": 3490,
       "discountRate": 11,
@@ -844,7 +844,7 @@
     {
       "id": "70010000137915",
       "title": "Minigolf Brake! (미니골프 브레이크!)",
-      "publisher": "Nintendo eShop",
+      "publisher": "Revulo Games",
       "originalPrice": 10990,
       "salePrice": 6590,
       "discountRate": 40,
@@ -859,7 +859,7 @@
     {
       "id": "70010000136378",
       "title": "Odyssey Garden Simulator",
-      "publisher": "Nintendo eShop",
+      "publisher": "Picnic Play",
       "originalPrice": 17460,
       "salePrice": 10470,
       "discountRate": 40,
@@ -867,14 +867,14 @@
       "genres": [
         "Nintendo Switch"
       ],
-      "koreanSupport": true,
+      "koreanSupport": false,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/f/0/f0fc2f6b52d63e906b91dc8bc4d1f7e7662389c07fc94df235cdb6fa06f2fd43.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000136378"
     },
     {
       "id": "70010000135837",
       "title": "SWORD FLINGER",
-      "publisher": "Nintendo eShop",
+      "publisher": "TOM",
       "originalPrice": 5450,
       "salePrice": 3810,
       "discountRate": 30,
@@ -882,14 +882,14 @@
       "genres": [
         "Nintendo Switch"
       ],
-      "koreanSupport": true,
+      "koreanSupport": false,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/c/3/c3d2f20a05c0df386d50384bb48ebd639be6f2f3d442171d398ad8222b941bcb.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000135837"
     },
     {
       "id": "70010000105545",
       "title": "Dome Keeper",
-      "publisher": "Nintendo eShop",
+      "publisher": "Raw Fury",
       "originalPrice": 19500,
       "salePrice": 12870,
       "discountRate": 34,
@@ -904,7 +904,7 @@
     {
       "id": "70010000143083",
       "title": "Hentai Demon Girls",
-      "publisher": "Nintendo eShop",
+      "publisher": "17Studio",
       "originalPrice": 26990,
       "salePrice": 1000,
       "discountRate": 96,
@@ -912,14 +912,14 @@
       "genres": [
         "Nintendo Switch"
       ],
-      "koreanSupport": true,
+      "koreanSupport": false,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/a/6/a67bafd930f85a9df443f6981b45c63ef5daff603314b1098efc6372f3143161.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000143083"
     },
     {
       "id": "70010000122182",
       "title": "You're Nuts! — 나사 빠진 녀석들",
-      "publisher": "Nintendo eShop",
+      "publisher": "EP Games",
       "originalPrice": 10500,
       "salePrice": 9450,
       "discountRate": 10,
@@ -934,7 +934,7 @@
     {
       "id": "70010000142556",
       "title": "My Painted Room",
-      "publisher": "Nintendo eShop",
+      "publisher": "REDDEER.GAMES",
       "originalPrice": 20430,
       "salePrice": 2990,
       "discountRate": 85,
@@ -942,14 +942,14 @@
       "genres": [
         "Nintendo Switch"
       ],
-      "koreanSupport": true,
+      "koreanSupport": false,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/9/0/9092db9f5fd721332e9288cde09e61beb4792e24323238eb14ad78ac9da4e977.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000142556"
     },
     {
       "id": "70010000137963",
       "title": "STARDUST: Wish of Witch (스타더스트: 별과 마녀)",
-      "publisher": "Nintendo eShop",
+      "publisher": "Silver Lining Interactive",
       "originalPrice": 27000,
       "salePrice": 21600,
       "discountRate": 20,
@@ -964,7 +964,7 @@
     {
       "id": "70010000102457",
       "title": "The Invincible",
-      "publisher": "Nintendo eShop",
+      "publisher": "11 bit studios",
       "originalPrice": 33000,
       "salePrice": 23100,
       "discountRate": 30,
@@ -972,14 +972,14 @@
       "genres": [
         "Nintendo Switch"
       ],
-      "koreanSupport": true,
+      "koreanSupport": false,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/9/a/9a1319ab369cc5023891508b99ae727da691019b47863d8767db59e478e88dfa.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000102457"
     },
     {
       "id": "70010000137620",
       "title": "궁중 비밀 로맨스: 소년들 사이의 왕관 (Royal Secret Love: A Crown Between Us Boys)",
-      "publisher": "Nintendo eShop",
+      "publisher": "Red Fables",
       "originalPrice": 34990,
       "salePrice": 13990,
       "discountRate": 60,
@@ -994,7 +994,7 @@
     {
       "id": "70010000141718",
       "title": "즐거운 악수회 당신은 누구의 손을 잡을까?",
-      "publisher": "Nintendo eShop",
+      "publisher": "TT",
       "originalPrice": 3900,
       "salePrice": 2900,
       "discountRate": 26,
@@ -1009,7 +1009,7 @@
     {
       "id": "70010000133193",
       "title": "캣미이프유캔",
-      "publisher": "Nintendo eShop",
+      "publisher": "Cosmic Stag Games",
       "originalPrice": 15500,
       "salePrice": 10850,
       "discountRate": 30,
@@ -1024,7 +1024,7 @@
     {
       "id": "70010000139532",
       "title": "Rever4 OCHIRO",
-      "publisher": "Nintendo eShop",
+      "publisher": "As-key",
       "originalPrice": 4500,
       "salePrice": 3800,
       "discountRate": 16,
@@ -1039,7 +1039,7 @@
     {
       "id": "70010000142404",
       "title": "Dark Fantasy Girls 2",
-      "publisher": "Nintendo eShop",
+      "publisher": "17Studio",
       "originalPrice": 13490,
       "salePrice": 1000,
       "discountRate": 93,
@@ -1047,14 +1047,14 @@
       "genres": [
         "Nintendo Switch"
       ],
-      "koreanSupport": true,
+      "koreanSupport": false,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/b/5/b5d35183684c8847bd8f1eb49cdea064010e0c617414e8a832de4f7ae98b41e4.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000142404"
     },
     {
       "id": "70010000143586",
       "title": "Hentai Santa Girls",
-      "publisher": "Nintendo eShop",
+      "publisher": "17Studio",
       "originalPrice": 26990,
       "salePrice": 1000,
       "discountRate": 96,
@@ -1062,14 +1062,14 @@
       "genres": [
         "Nintendo Switch"
       ],
-      "koreanSupport": true,
+      "koreanSupport": false,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/2/0/207495e7ed533cc66854acf3dfd1da8bed9a7aea58204b57effc6417fb2e196b.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000143586"
     },
     {
       "id": "70010000142665",
       "title": "돌려라 루팡!",
-      "publisher": "Nintendo eShop",
+      "publisher": "Game Museum",
       "originalPrice": 4000,
       "salePrice": 3600,
       "discountRate": 10,
@@ -1084,7 +1084,7 @@
     {
       "id": "70010000137584",
       "title": "섹시 크리스마스: 산타 보이즈 (Sexy Christmas: Santa Boys)",
-      "publisher": "Nintendo eShop",
+      "publisher": "Red Fables",
       "originalPrice": 34990,
       "salePrice": 13990,
       "discountRate": 60,
@@ -1099,7 +1099,7 @@
     {
       "id": "70010000140647",
       "title": "미녀와 함께 피트니스 퍼즐",
-      "publisher": "Nintendo eShop",
+      "publisher": "MASK",
       "originalPrice": 3900,
       "salePrice": 2900,
       "discountRate": 26,
@@ -1114,7 +1114,7 @@
     {
       "id": "70010000139467",
       "title": "심령사진 분석실 〜 당신에게는 보이나요? 〜",
-      "publisher": "Nintendo eShop",
+      "publisher": "TT",
       "originalPrice": 3900,
       "salePrice": 2900,
       "discountRate": 26,
@@ -1129,7 +1129,7 @@
     {
       "id": "70010000139497",
       "title": "성냥개비 IQ 퀴즈 〜번뜩이는 두뇌 퍼즐〜",
-      "publisher": "Nintendo eShop",
+      "publisher": "TT",
       "originalPrice": 3900,
       "salePrice": 2900,
       "discountRate": 26,
@@ -1144,7 +1144,7 @@
     {
       "id": "70010000141250",
       "title": "어느 게 진짜? 보석 찾기",
-      "publisher": "Nintendo eShop",
+      "publisher": "TT",
       "originalPrice": 3900,
       "salePrice": 2900,
       "discountRate": 26,
@@ -1159,7 +1159,7 @@
     {
       "id": "70010000140135",
       "title": "숏폼 뇌 깨우기 사칙연산 재활 테스트",
-      "publisher": "Nintendo eShop",
+      "publisher": "TT",
       "originalPrice": 3900,
       "salePrice": 3490,
       "discountRate": 11,
@@ -1174,7 +1174,7 @@
     {
       "id": "70010000140252",
       "title": "둘이 먹다 하나 죽어도!? 독살 추리 게임",
-      "publisher": "Nintendo eShop",
+      "publisher": "TT",
       "originalPrice": 3900,
       "salePrice": 2900,
       "discountRate": 26,
@@ -1189,7 +1189,7 @@
     {
       "id": "70010000141730",
       "title": "폐건물 조사 기억의 흔적",
-      "publisher": "Nintendo eShop",
+      "publisher": "TT",
       "originalPrice": 3900,
       "salePrice": 2900,
       "discountRate": 26,
@@ -1204,7 +1204,7 @@
     {
       "id": "70010000140614",
       "title": "섹시 미녀들과 함께하는 금단의 바캉스 ~매혹적인 금발 미녀들에게 둘러싸여 즐기는 두근두근 틀린그림찾기~",
-      "publisher": "Nintendo eShop",
+      "publisher": "MASK",
       "originalPrice": 3900,
       "salePrice": 2900,
       "discountRate": 26,
@@ -1219,7 +1219,7 @@
     {
       "id": "70010000139061",
       "title": "시선강탈 주의보!: 한눈팔기 금지 뇌트레이닝",
-      "publisher": "Nintendo eShop",
+      "publisher": "MASK",
       "originalPrice": 5900,
       "salePrice": 4420,
       "discountRate": 25,
@@ -1234,7 +1234,7 @@
     {
       "id": "70010000140276",
       "title": "풀사이드에서 시작되는 수영복 미녀와 한여름 틀린그림찾기",
-      "publisher": "Nintendo eShop",
+      "publisher": "MASK",
       "originalPrice": 3900,
       "salePrice": 3490,
       "discountRate": 11,
@@ -1249,7 +1249,7 @@
     {
       "id": "70010000140258",
       "title": "가볍게 즐겨요! 세계 국기 퀴즈 - 글자를 고르고 두뇌도 단련하세요! -",
-      "publisher": "Nintendo eShop",
+      "publisher": "TT",
       "originalPrice": 3900,
       "salePrice": 2900,
       "discountRate": 26,
@@ -1264,7 +1264,7 @@
     {
       "id": "70010000140087",
       "title": "맞춰봐! 와일드! 근육 수인 몬타주 퍼즐",
-      "publisher": "Nintendo eShop",
+      "publisher": "MASK",
       "originalPrice": 3900,
       "salePrice": 2900,
       "discountRate": 26,
@@ -1279,7 +1279,7 @@
     {
       "id": "70010000139461",
       "title": "암호 수사 파일 -이 수수께끼를 해독할 수 있을까?-",
-      "publisher": "Nintendo eShop",
+      "publisher": "TT",
       "originalPrice": 3900,
       "salePrice": 2900,
       "discountRate": 26,
@@ -1294,7 +1294,7 @@
     {
       "id": "70010000130379",
       "title": "YAMIGATARI: FOR3ST",
-      "publisher": "Nintendo eShop",
+      "publisher": "eastasiasoft",
       "originalPrice": 12500,
       "salePrice": 11250,
       "discountRate": 10,
@@ -1302,14 +1302,14 @@
       "genres": [
         "Nintendo Switch"
       ],
-      "koreanSupport": true,
+      "koreanSupport": false,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/e/c/ecdeb9132d9728ee63e7e3ed76d0597ba13ed1b8fc7c3642c350fb284c20ea92.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000130379"
     },
     {
       "id": "70010000137674",
       "title": "Seven Nights Ghost 2",
-      "publisher": "Nintendo eShop",
+      "publisher": "TozukuGames",
       "originalPrice": 13500,
       "salePrice": 10800,
       "discountRate": 20,
@@ -1317,14 +1317,14 @@
       "genres": [
         "Nintendo Switch"
       ],
-      "koreanSupport": true,
+      "koreanSupport": false,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/2/5/252f5c06dfdab8e6beed623f7913c1bce4098bebf45cc9b4cca13f9bc1b4ba9a.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000137674"
     },
     {
       "id": "70010000140129",
       "title": "숏폼 뇌 깨우기 화학식 재활 테스트",
-      "publisher": "Nintendo eShop",
+      "publisher": "TT",
       "originalPrice": 3900,
       "salePrice": 3490,
       "discountRate": 11,
@@ -1339,7 +1339,7 @@
     {
       "id": "70010000137901",
       "title": "마음 가는 그 사람과 집에서 보내는 시간: 사진 회전 퍼즐",
-      "publisher": "Nintendo eShop",
+      "publisher": "MASK",
       "originalPrice": 3900,
       "salePrice": 3490,
       "discountRate": 11,
@@ -1354,7 +1354,7 @@
     {
       "id": "70010000138035",
       "title": "빈방에 남은 저주 〜아무도 살지 않는 아파트〜",
-      "publisher": "Nintendo eShop",
+      "publisher": "TT",
       "originalPrice": 3900,
       "salePrice": 2900,
       "discountRate": 26,
@@ -1369,7 +1369,7 @@
     {
       "id": "70010000141724",
       "title": "엉터리 단어 창조신 청개구리 퀴즈",
-      "publisher": "Nintendo eShop",
+      "publisher": "TT",
       "originalPrice": 3900,
       "salePrice": 3490,
       "discountRate": 11,
@@ -1384,7 +1384,7 @@
     {
       "id": "70010000140093",
       "title": "맞춰요! 제복 훈남 퍼즐",
-      "publisher": "Nintendo eShop",
+      "publisher": "MASK",
       "originalPrice": 3900,
       "salePrice": 2900,
       "discountRate": 26,
@@ -1399,7 +1399,7 @@
     {
       "id": "70010000137614",
       "title": "궁중 비밀 로맨스: 우리 사이의 왕관 (Royal Secret Love: A Crown Between Us Girls)",
-      "publisher": "Nintendo eShop",
+      "publisher": "Red Fables",
       "originalPrice": 34990,
       "salePrice": 13990,
       "discountRate": 60,
@@ -1414,7 +1414,7 @@
     {
       "id": "70010000140117",
       "title": "퀴즈! 세계 놀라운 전쟁사",
-      "publisher": "Nintendo eShop",
+      "publisher": "TT",
       "originalPrice": 3900,
       "salePrice": 2900,
       "discountRate": 26,
@@ -1429,7 +1429,7 @@
     {
       "id": "70010000139515",
       "title": "히라가나 픽! 단어 완성 퍼즐",
-      "publisher": "Nintendo eShop",
+      "publisher": "TT",
       "originalPrice": 5900,
       "salePrice": 5290,
       "discountRate": 10,
@@ -1444,7 +1444,7 @@
     {
       "id": "70010000139479",
       "title": "선택지로 스터디 세계 나라 모양",
-      "publisher": "Nintendo eShop",
+      "publisher": "TT",
       "originalPrice": 3900,
       "salePrice": 3490,
       "discountRate": 11,
@@ -1459,7 +1459,7 @@
     {
       "id": "70010000142038",
       "title": "같은 편 합체! 두뇌 분류 퍼즐",
-      "publisher": "Nintendo eShop",
+      "publisher": "TT",
       "originalPrice": 8900,
       "salePrice": 7990,
       "discountRate": 10,
@@ -1474,7 +1474,7 @@
     {
       "id": "70010000138452",
       "title": "틀린 그림 하나 찾기: 매일 즐기는 뇌섹 게임",
-      "publisher": "Nintendo eShop",
+      "publisher": "TT",
       "originalPrice": 8900,
       "salePrice": 7990,
       "discountRate": 10,
@@ -1489,7 +1489,7 @@
     {
       "id": "70010000138093",
       "title": "아이템 꾸미기! 해피 스토리",
-      "publisher": "Nintendo eShop",
+      "publisher": "TT",
       "originalPrice": 3900,
       "salePrice": 2900,
       "discountRate": 26,
@@ -1504,7 +1504,7 @@
     {
       "id": "70010000140147",
       "title": "여기는 어느 나라? 세계일주 도시 맞히기 퀴즈",
-      "publisher": "Nintendo eShop",
+      "publisher": "TT",
       "originalPrice": 3900,
       "salePrice": 3490,
       "discountRate": 11,
@@ -1519,7 +1519,7 @@
     {
       "id": "70010000139685",
       "title": "Hentai Puzzle Club",
-      "publisher": "Nintendo eShop",
+      "publisher": "17Studio",
       "originalPrice": 13490,
       "salePrice": 1000,
       "discountRate": 93,
@@ -1527,14 +1527,14 @@
       "genres": [
         "Nintendo Switch"
       ],
-      "koreanSupport": true,
+      "koreanSupport": false,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/b/3/b317e12c72f51902e866d0e9c2b3cc73c0301de677172639fe2b5a8337d16d45.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000139685"
     },
     {
       "id": "70010000130080",
       "title": "Parcel Simulator",
-      "publisher": "Nintendo eShop",
+      "publisher": "Fellow Traveller",
       "originalPrice": 20000,
       "salePrice": 14000,
       "discountRate": 30,
@@ -1549,7 +1549,7 @@
     {
       "id": "70070000041642",
       "title": "라이더스 리퍼블릭 프리미엄 에디션",
-      "publisher": "Nintendo eShop",
+      "publisher": "Ubisoft",
       "originalPrice": 50800,
       "salePrice": 38100,
       "discountRate": 25,
@@ -1564,7 +1564,7 @@
     {
       "id": "70010000102606",
       "title": "Monster Hunter Wilds",
-      "publisher": "Nintendo eShop",
+      "publisher": "CAPCOM",
       "originalPrice": 45800,
       "salePrice": 34350,
       "discountRate": 25,
@@ -1579,7 +1579,7 @@
     {
       "id": "70010000137590",
       "title": "올림포스의 여신들: 포획 & 데이트 신화 속 연인 (Goddesses of Olympus: Capture & Date Mythical Lovers)",
-      "publisher": "Nintendo eShop",
+      "publisher": "Red Fables",
       "originalPrice": 34990,
       "salePrice": 13990,
       "discountRate": 60,
@@ -1594,7 +1594,7 @@
     {
       "id": "70010000137596",
       "title": "올림포스의 신들: 포획 & 데이트 신화 속 연인들 (Gods of Olympus: Capture & Date Mythical Lovers)",
-      "publisher": "Nintendo eShop",
+      "publisher": "Red Fables",
       "originalPrice": 34990,
       "salePrice": 13990,
       "discountRate": 60,
@@ -1609,7 +1609,7 @@
     {
       "id": "70010000137626",
       "title": "살인 광대 소녀: 그녀의 마지막 쇼 (Killer Clown Girl: Her Final Show)",
-      "publisher": "Nintendo eShop",
+      "publisher": "Red Fables",
       "originalPrice": 34990,
       "salePrice": 13990,
       "discountRate": 60,
@@ -1624,7 +1624,7 @@
     {
       "id": "70010000137029",
       "title": "Santa's Christmas Story 3 North Pole Rescue",
-      "publisher": "Nintendo eShop",
+      "publisher": "Eclipse Interactive",
       "originalPrice": 12070,
       "salePrice": 8440,
       "discountRate": 30,
@@ -1639,7 +1639,7 @@
     {
       "id": "70010000142904",
       "title": "Just Pool",
-      "publisher": "Nintendo eShop",
+      "publisher": "Soroka Games",
       "originalPrice": 8000,
       "salePrice": 1200,
       "discountRate": 85,
@@ -1647,14 +1647,14 @@
       "genres": [
         "Nintendo Switch"
       ],
-      "koreanSupport": true,
+      "koreanSupport": false,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/f/d/fddf4556c2556911303386104edd743d98ac5bfb2509b976fa74e7282d3ca5ee.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000142904"
     },
     {
       "id": "70010000137632",
       "title": "살인 광대 소년: 그녀의 마지막 쇼 (Killer Clown Boy: His Final Show)",
-      "publisher": "Nintendo eShop",
+      "publisher": "Red Fables",
       "originalPrice": 34990,
       "salePrice": 13990,
       "discountRate": 60,
@@ -1669,7 +1669,7 @@
     {
       "id": "70010000138189",
       "title": "Little Genius: Spot the Difference",
-      "publisher": "Nintendo eShop",
+      "publisher": "Baltoro Minis",
       "originalPrice": 30000,
       "salePrice": 1000,
       "discountRate": 97,
@@ -1684,7 +1684,7 @@
     {
       "id": "70010000139321",
       "title": "Pack it! Part-Time Master",
-      "publisher": "Nintendo eShop",
+      "publisher": "SAT-BOX",
       "originalPrice": 8000,
       "salePrice": 5000,
       "discountRate": 38,
@@ -1692,14 +1692,14 @@
       "genres": [
         "Nintendo Switch"
       ],
-      "koreanSupport": true,
+      "koreanSupport": false,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/5/c/5c8013dc6adeab485044385b913384667be27b60133dc7584570538282d318fc.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000139321"
     },
     {
       "id": "70010000136275",
       "title": "CitaDrill",
-      "publisher": "Nintendo eShop",
+      "publisher": "CobraTekku Games",
       "originalPrice": 13000,
       "salePrice": 11050,
       "discountRate": 15,
@@ -1707,14 +1707,14 @@
       "genres": [
         "Nintendo Switch"
       ],
-      "koreanSupport": true,
+      "koreanSupport": false,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/4/0/4071682bee8743a99c8c753b0170f1a7ec452219b02be44ff80df39ff0742371.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000136275"
     },
     {
       "id": "70010000040489",
       "title": "AMEL BROAT",
-      "publisher": "Nintendo eShop",
+      "publisher": "PLiCy",
       "originalPrice": 25000,
       "salePrice": 17500,
       "discountRate": 30,
@@ -1729,7 +1729,7 @@
     {
       "id": "70010000141168",
       "title": "LarsGadiel",
-      "publisher": "Nintendo eShop",
+      "publisher": "COWCAT",
       "originalPrice": 13000,
       "salePrice": 11700,
       "discountRate": 10,
@@ -1744,7 +1744,7 @@
     {
       "id": "70010000138993",
       "title": "Pup Champs: 퍼피 챔피언",
-      "publisher": "Nintendo eShop",
+      "publisher": "Afterburn",
       "originalPrice": 14500,
       "salePrice": 10750,
       "discountRate": 26,
@@ -1759,7 +1759,7 @@
     {
       "id": "70010000140451",
       "title": "Spectator 3",
-      "publisher": "Nintendo eShop",
+      "publisher": "Neko Machine",
       "originalPrice": 11900,
       "salePrice": 8330,
       "discountRate": 30,
@@ -1774,7 +1774,7 @@
     {
       "id": "70010000138653",
       "title": "Calculus of Rot",
-      "publisher": "Nintendo eShop",
+      "publisher": "Brainium Games",
       "originalPrice": 9500,
       "salePrice": 4750,
       "discountRate": 50,
@@ -1782,14 +1782,14 @@
       "genres": [
         "Nintendo Switch"
       ],
-      "koreanSupport": true,
+      "koreanSupport": false,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/8/1/81612d77224b32a5baefd4634d4470f599b7202d481f81b549320e744f7f9d8c.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000138653"
     },
     {
       "id": "70010000144149",
       "title": "Relaywardens",
-      "publisher": "Nintendo eShop",
+      "publisher": "Brainium Games",
       "originalPrice": 13500,
       "salePrice": 6750,
       "discountRate": 50,
@@ -1797,44 +1797,14 @@
       "genres": [
         "Nintendo Switch"
       ],
-      "koreanSupport": true,
+      "koreanSupport": false,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/2/2/22943d57591961d4cd2f13f3477759ee890b144e8da9a3b47cc720e7c2688bf2.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000144149"
     },
     {
-      "id": "70010000140207",
-      "title": "Feral Road",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 13500,
-      "salePrice": 6750,
-      "discountRate": 50,
-      "saleEndDate": "2027-01-18",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/d/7/d7838ee6f9aa9825606abc33a96fc41d54a25ca2cafc8a382fea7a83e0583206.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000140207"
-    },
-    {
-      "id": "70010000142135",
-      "title": "Gravity Switch",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 10600,
-      "salePrice": 5300,
-      "discountRate": 50,
-      "saleEndDate": "2027-01-18",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/c/8/c801fbea0ea0ec9f283933136ce6d0a18700b6630c7f1c26ec0509baf05c8f94.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000142135"
-    },
-    {
       "id": "70010000135403",
       "title": "Thrifty Business",
-      "publisher": "Nintendo eShop",
+      "publisher": "Spellgarden Games",
       "originalPrice": 14000,
       "salePrice": 12600,
       "discountRate": 10,
@@ -1849,7 +1819,7 @@
     {
       "id": "70010000144967",
       "title": "문 닫기 전 마지막 테이블 (The Last Table Before Closing)",
-      "publisher": "Nintendo eShop",
+      "publisher": "Lunaria Games",
       "originalPrice": 36000,
       "salePrice": 14400,
       "discountRate": 60,
@@ -1864,7 +1834,7 @@
     {
       "id": "70010000139619",
       "title": "제이든 인더스트리즈: 아늑한 자동화 퍼즐 게임 (JADEN INDUSTRIES: Cozy Automation Puzzler)",
-      "publisher": "Nintendo eShop",
+      "publisher": "PUSHKA INTERACTIVE SOFTWARE",
       "originalPrice": 8140,
       "salePrice": 7320,
       "discountRate": 10,
@@ -1879,7 +1849,7 @@
     {
       "id": "70010000136994",
       "title": "제이든 인더스트리즈: 아늑한 자동화 퍼즐 게임 (JADEN INDUSTRIES: Cozy Automation Puzzler)",
-      "publisher": "Nintendo eShop",
+      "publisher": "PUSHKA INTERACTIVE SOFTWARE",
       "originalPrice": 8140,
       "salePrice": 7320,
       "discountRate": 10,
@@ -1894,7 +1864,7 @@
     {
       "id": "70010000127598",
       "title": "Warhammer 40,000: Boltgun 2",
-      "publisher": "Nintendo eShop",
+      "publisher": "Devolver Digital",
       "originalPrice": 26500,
       "salePrice": 18550,
       "discountRate": 30,
@@ -1909,7 +1879,7 @@
     {
       "id": "70010000138016",
       "title": "갸루와 남국 바캉스 한여름의 추억",
-      "publisher": "Nintendo eShop",
+      "publisher": "MASK",
       "originalPrice": 3900,
       "salePrice": 3490,
       "discountRate": 11,
@@ -1924,7 +1894,7 @@
     {
       "id": "70010000139049",
       "title": "바나나를 찾아라!: 미소녀 두뇌 트레이닝",
-      "publisher": "Nintendo eShop",
+      "publisher": "MASK",
       "originalPrice": 3900,
       "salePrice": 3490,
       "discountRate": 11,
@@ -1939,7 +1909,7 @@
     {
       "id": "70010000140756",
       "title": "STEEL VANGUARD:Project ARES",
-      "publisher": "Nintendo eShop",
+      "publisher": "GZOE",
       "originalPrice": 8200,
       "salePrice": 6560,
       "discountRate": 20,
@@ -1954,7 +1924,7 @@
     {
       "id": "70010000139491",
       "title": "시티로드 퍼즐: 도시의 길을 잇는 두뇌 트레이닝",
-      "publisher": "Nintendo eShop",
+      "publisher": "TT",
       "originalPrice": 3900,
       "salePrice": 3490,
       "discountRate": 11,
@@ -1969,7 +1939,7 @@
     {
       "id": "70010000140201",
       "title": "The Abjuration Stand",
-      "publisher": "Nintendo eShop",
+      "publisher": "Brainium Games",
       "originalPrice": 13500,
       "salePrice": 6750,
       "discountRate": 50,
@@ -1977,14 +1947,14 @@
       "genres": [
         "Nintendo Switch"
       ],
-      "koreanSupport": true,
+      "koreanSupport": false,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/2/0/2043ab2044804634dd4f9e109dcaf0ab79c032e47b1018738029292c7ec580cb.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000140201"
     },
     {
       "id": "70010000141298",
       "title": "가볍게 즐기는 추리：1분 탐정 미스터리",
-      "publisher": "Nintendo eShop",
+      "publisher": "TT",
       "originalPrice": 3900,
       "salePrice": 3490,
       "discountRate": 11,
@@ -1999,7 +1969,7 @@
     {
       "id": "70010000138639",
       "title": "Ritebound",
-      "publisher": "Nintendo eShop",
+      "publisher": "Brainium Games",
       "originalPrice": 13500,
       "salePrice": 6750,
       "discountRate": 50,
@@ -2007,14 +1977,14 @@
       "genres": [
         "Nintendo Switch"
       ],
-      "koreanSupport": true,
+      "koreanSupport": false,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/8/d/8d5d94ded2992b7ed394c2d618c3397c08b07ff1ca794f59f316a35bbad4b0b0.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000138639"
     },
     {
       "id": "70010000140270",
       "title": "시험관 워터 소트 퀴즈〜최소 몇 수로 색을 맞출 수 있을까?〜",
-      "publisher": "Nintendo eShop",
+      "publisher": "TT",
       "originalPrice": 3900,
       "salePrice": 2900,
       "discountRate": 26,
@@ -2029,7 +1999,7 @@
     {
       "id": "70010000140641",
       "title": "진실을 알면 무서워지는 만화",
-      "publisher": "Nintendo eShop",
+      "publisher": "TT",
       "originalPrice": 3900,
       "salePrice": 2900,
       "discountRate": 26,
@@ -2044,7 +2014,7 @@
     {
       "id": "70010000140240",
       "title": "빙글빙글 여자친구! ~워터파크에서 비밀 데이트~",
-      "publisher": "Nintendo eShop",
+      "publisher": "MASK",
       "originalPrice": 3900,
       "salePrice": 3490,
       "discountRate": 11,
@@ -2059,7 +2029,7 @@
     {
       "id": "70010000140234",
       "title": "헤롱헤롱! 판타지 세계 몽타주 퍼즐 ~성녀부터 마물녀까지~",
-      "publisher": "Nintendo eShop",
+      "publisher": "MASK",
       "originalPrice": 3900,
       "salePrice": 2900,
       "discountRate": 26,
@@ -2074,7 +2044,7 @@
     {
       "id": "70010000136383",
       "title": "풀어보자! 배워보자! 초등 상식 퀴즈 배틀",
-      "publisher": "Nintendo eShop",
+      "publisher": "TT",
       "originalPrice": 8900,
       "salePrice": 7900,
       "discountRate": 11,
@@ -2089,7 +2059,7 @@
     {
       "id": "70010000138023",
       "title": "흑발 미녀의 여름 바캉스 틀린그림찾기",
-      "publisher": "Nintendo eShop",
+      "publisher": "MASK",
       "originalPrice": 3900,
       "salePrice": 3490,
       "discountRate": 11,
@@ -2104,7 +2074,7 @@
     {
       "id": "70010000142369",
       "title": "Gun Sprint",
-      "publisher": "Nintendo eShop",
+      "publisher": "KAYAC",
       "originalPrice": 7150,
       "salePrice": 5720,
       "discountRate": 20,
@@ -2112,14 +2082,14 @@
       "genres": [
         "Nintendo Switch"
       ],
-      "koreanSupport": true,
+      "koreanSupport": false,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/8/c/8c3f811a124eabc3a3d7a553797b41a55812ea0f20c829f75bae7a6c3f038428.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000142369"
     },
     {
       "id": "70010000141210",
       "title": "리미널 플랫",
-      "publisher": "Nintendo eShop",
+      "publisher": "Lunaria Games",
       "originalPrice": 32800,
       "salePrice": 13120,
       "discountRate": 60,
@@ -2134,7 +2104,7 @@
     {
       "id": "70010000138069",
       "title": "놀면서 배우는 나의 첫 영어",
-      "publisher": "Nintendo eShop",
+      "publisher": "TT",
       "originalPrice": 5900,
       "salePrice": 4420,
       "discountRate": 25,
@@ -2149,7 +2119,7 @@
     {
       "id": "70010000140099",
       "title": "숨은 냥이 찾기: 애니 미소녀",
-      "publisher": "Nintendo eShop",
+      "publisher": "MASK",
       "originalPrice": 3900,
       "salePrice": 3490,
       "discountRate": 11,
@@ -2164,7 +2134,7 @@
     {
       "id": "70010000138029",
       "title": "미녀 코디 체크! 오늘 옷차림 이게 정답일까?",
-      "publisher": "Nintendo eShop",
+      "publisher": "MASK",
       "originalPrice": 3900,
       "salePrice": 2900,
       "discountRate": 26,
@@ -2179,7 +2149,7 @@
     {
       "id": "70010000139601",
       "title": "Cielvia-Inherited By Defeat-",
-      "publisher": "Nintendo eShop",
+      "publisher": "MomomoGameWorks",
       "originalPrice": 9900,
       "salePrice": 8410,
       "discountRate": 15,
@@ -2187,14 +2157,14 @@
       "genres": [
         "Nintendo Switch"
       ],
-      "koreanSupport": true,
+      "koreanSupport": false,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/c/c/ccb8ea82b0070c887dbe9d99b57fe816ffbcd2653320e6ba3296c1b5e21ccb0e.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000139601"
     },
     {
       "id": "70010000140858",
       "title": "Charoite into the Deep",
-      "publisher": "Nintendo eShop",
+      "publisher": "Yonta Miki",
       "originalPrice": 5500,
       "salePrice": 3850,
       "discountRate": 30,
@@ -2202,14 +2172,14 @@
       "genres": [
         "Nintendo Switch"
       ],
-      "koreanSupport": true,
+      "koreanSupport": false,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/f/e/fe7d10fda976abc1e6500701bd724aa656eef7f670abf3a031bbc8f44f827718.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000140858"
     },
     {
       "id": "70010000127220",
       "title": "Gennady",
-      "publisher": "Nintendo eShop",
+      "publisher": "Sobaka Studio",
       "originalPrice": 24900,
       "salePrice": 18670,
       "discountRate": 25,
@@ -2217,14 +2187,14 @@
       "genres": [
         "Nintendo Switch"
       ],
-      "koreanSupport": true,
+      "koreanSupport": false,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/0/0/005296fb8b599af4c3e8fdd8ca3d1b373f04b230b7cfc04a66f10c2f3b0cd5c2.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000127220"
     },
     {
       "id": "70010000140065",
       "title": "할로윈 밤, 가장 친한 친구의 여자친구를 뺏는 방법 (How to Steal Your Best Friend's Girlfriend on Halloween)",
-      "publisher": "Nintendo eShop",
+      "publisher": "Lunaria Games",
       "originalPrice": 36000,
       "salePrice": 14400,
       "discountRate": 60,
@@ -2239,7 +2209,7 @@
     {
       "id": "70010000137504",
       "title": "알고 보면 섬뜩한 만화~ 오싹한 의미심장 미스터리 도시전설 괴담 게임 ~",
-      "publisher": "Nintendo eShop",
+      "publisher": "TT",
       "originalPrice": 3900,
       "salePrice": 2900,
       "discountRate": 26,
@@ -2254,7 +2224,7 @@
     {
       "id": "70010000138646",
       "title": "Ex-Master, Zombie",
-      "publisher": "Nintendo eShop",
+      "publisher": "Brainium Games",
       "originalPrice": 13250,
       "salePrice": 6620,
       "discountRate": 50,
@@ -2262,14 +2232,14 @@
       "genres": [
         "Nintendo Switch"
       ],
-      "koreanSupport": true,
+      "koreanSupport": false,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/b/f/bfdf606028edfdde2dbdcbb011c1ec6f88fa2f5765c5438cba21a30214520240.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000138646"
     },
     {
       "id": "70010000133644",
       "title": "SONIC PICO PARK",
-      "publisher": "Nintendo eShop",
+      "publisher": "PICO PARK",
       "originalPrice": 9900,
       "salePrice": 7920,
       "discountRate": 20,
@@ -2522,51 +2492,6 @@
       "storeUrl": "https://store.nintendo.co.kr/70010000139797"
     },
     {
-      "id": "70010000119221",
-      "title": "Marvel's Guardians of the Galaxy: Encore Edition",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 49800,
-      "salePrice": 37350,
-      "discountRate": 25,
-      "saleEndDate": "2027-01-10",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/4/c/4c94acb2fdb9a04de2b84bc145bea4d3cbcc70ca5975fee15fb1e0c8d4083c6c.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000119221"
-    },
-    {
-      "id": "70010000138136",
-      "title": "Catgirls: Neon City",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 26990,
-      "salePrice": 1000,
-      "discountRate": 96,
-      "saleEndDate": "2027-01-17",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/8/5/85699d4382b2bb8124619c5b3ee41a9a3bcf34e2bcc2712b6ad3169f56d213ff.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000138136"
-    },
-    {
-      "id": "70010000123037",
-      "title": "Hentai Panty: Dirty Little Secret",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 26990,
-      "salePrice": 1000,
-      "discountRate": 96,
-      "saleEndDate": "2027-01-17",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/8/1/8195e81c06a6b391194975bd75551d5b23089244ee84a5decc4fc04a083dafd8.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000123037"
-    },
-    {
       "id": "70010000141174",
       "title": "얀데레 핫라인 (Yandere Hotline)",
       "publisher": "Nintendo eShop",
@@ -2580,6 +2505,21 @@
       "koreanSupport": true,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/a/4/a47ea255a521b1deadeac25c39e472ec377826f5fa2a5f91bf0c551c993054fc.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000141174"
+    },
+    {
+      "id": "70010000126373",
+      "title": "Puppet of Pain",
+      "publisher": "Nintendo eShop",
+      "originalPrice": 3900,
+      "salePrice": 2140,
+      "discountRate": 45,
+      "saleEndDate": "2027-03-25",
+      "genres": [
+        "Nintendo Switch"
+      ],
+      "koreanSupport": true,
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/7/1/711636bc2bd7944c5a3e95db0296d096bc4c2a6099715768f8bb5323efabeb0e.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000126373"
     },
     {
       "id": "70010000133502",
@@ -2610,21 +2550,6 @@
       "koreanSupport": true,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/e/3/e3f68f45cf9d681bc8ebe2498f4a2a72849baa1dd846c6651a8f9cc13ae650e0.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000096683"
-    },
-    {
-      "id": "70010000126373",
-      "title": "Puppet of Pain",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 3900,
-      "salePrice": 2140,
-      "discountRate": 45,
-      "saleEndDate": "2027-03-25",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/7/1/711636bc2bd7944c5a3e95db0296d096bc4c2a6099715768f8bb5323efabeb0e.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000126373"
     },
     {
       "id": "70010000122513",
@@ -3407,6 +3332,21 @@
       "storeUrl": "https://store.nintendo.co.kr/70010000117099"
     },
     {
+      "id": "70010000138857",
+      "title": "Deep Rock Galactic: Survivor - Nintendo Switch 2 Edition",
+      "publisher": "Nintendo eShop",
+      "originalPrice": 19990,
+      "salePrice": 14990,
+      "discountRate": 25,
+      "saleEndDate": "2027-01-10",
+      "genres": [
+        "Nintendo Switch 2"
+      ],
+      "koreanSupport": true,
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/0/2/02c21f7fec9f56e3db967b62638512fefce48e043d4d6de9fd66a1c318fa3cde.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000138857"
+    },
+    {
       "id": "70010000129316",
       "title": "컬트의 유혹: 소년 호러 로맨스 (Cult Seduction: Boys Horror Romance)",
       "publisher": "Nintendo eShop",
@@ -3437,21 +3377,6 @@
       "storeUrl": "https://store.nintendo.co.kr/70010000137486"
     },
     {
-      "id": "70010000138857",
-      "title": "Deep Rock Galactic: Survivor - Nintendo Switch 2 Edition",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 19990,
-      "salePrice": 14990,
-      "discountRate": 25,
-      "saleEndDate": "2027-01-10",
-      "genres": [
-        "Nintendo Switch 2"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/0/2/02c21f7fec9f56e3db967b62638512fefce48e043d4d6de9fd66a1c318fa3cde.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000138857"
-    },
-    {
       "id": "70010000102761",
       "title": "포켓 미러～황금빛 꿈",
       "publisher": "Nintendo eShop",
@@ -3480,6 +3405,21 @@
       "koreanSupport": true,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/e/a/ea17574fe2f026ed996a132371b9b0cc5afc40036db706083b71be2663a631d6.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000110969"
+    },
+    {
+      "id": "70010000131161",
+      "title": "이하나시의 마녀",
+      "publisher": "Nintendo eShop",
+      "originalPrice": 27500,
+      "salePrice": 13750,
+      "discountRate": 50,
+      "saleEndDate": "2027-01-11",
+      "genres": [
+        "Nintendo Switch"
+      ],
+      "koreanSupport": true,
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/e/9/e95f46dcfd40c05625baa2e2a509901f38afc18f248cbebe4dbc5e90614162bb_1.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000131161"
     },
     {
       "id": "70010000138422",
@@ -3585,66 +3525,6 @@
       "koreanSupport": true,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/7/3/73f905069fd3af1ee259e9252178c940148a8050f38c0ccc84eba54737a7baa2.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000139630"
-    },
-    {
-      "id": "70010000132881",
-      "title": "컴뱃 밴딧(Combat Bandit)",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 19000,
-      "salePrice": 15200,
-      "discountRate": 20,
-      "saleEndDate": "2027-01-09",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/2/3/23ff7ee6163ff7925a5f9681c53393e6a89b7749bedb5dfd7addb453bfa6a2ea.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000132881"
-    },
-    {
-      "id": "70010000123949",
-      "title": "퍼피 구조대™: 디노 월드",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 54000,
-      "salePrice": 35100,
-      "discountRate": 35,
-      "saleEndDate": "2027-01-03",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/1/6/16957310c83eb07c21d76703ed1efd81575ad18d1bfcaa45228ad5fd6db904dc_2.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000123949"
-    },
-    {
-      "id": "70010000131161",
-      "title": "이하나시의 마녀",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 27500,
-      "salePrice": 13750,
-      "discountRate": 50,
-      "saleEndDate": "2027-01-11",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/e/9/e95f46dcfd40c05625baa2e2a509901f38afc18f248cbebe4dbc5e90614162bb_1.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000131161"
-    },
-    {
-      "id": "70010000140587",
-      "title": "Hitman: Absolution - Nintendo Switch 2 Edition",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 44900,
-      "salePrice": 40400,
-      "discountRate": 10,
-      "saleEndDate": "2026-12-31",
-      "genres": [
-        "Nintendo Switch 2"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/d/2/d24c211d3acf0226c7adcdaee7188436d1fd36cf15ac6aed96f1b4ae96cc354a.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000140587"
     },
     {
       "id": "70010000138521",
@@ -3842,6 +3722,21 @@
       "storeUrl": "https://store.nintendo.co.kr/70010000136169"
     },
     {
+      "id": "70010000110882",
+      "title": "테일즈 오브 이터니아 리마스터",
+      "publisher": "Nintendo eShop",
+      "originalPrice": 39800,
+      "salePrice": 33830,
+      "discountRate": 15,
+      "saleEndDate": "2027-01-10",
+      "genres": [
+        "Nintendo Switch"
+      ],
+      "koreanSupport": true,
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/3/1/31d6a4e1878d4a54da386d4e83e493d575d11b6e788076aca9b9f3fd0e9665f2_1.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000110882"
+    },
+    {
       "id": "70010000124293",
       "title": "고스트 데이팅: 영혼을 사냥해 다크 훈남으로 (Ghost Dating: Hunt Spirits to Create Dark Anime Boys)",
       "publisher": "Nintendo eShop",
@@ -3930,21 +3825,6 @@
       "koreanSupport": true,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/9/5/954347fc1cdc4eacb8a34cee70758a12da439cb596731a222f4f44999b280229.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000137369"
-    },
-    {
-      "id": "70010000110882",
-      "title": "테일즈 오브 이터니아 리마스터",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 39800,
-      "salePrice": 33830,
-      "discountRate": 15,
-      "saleEndDate": "2027-01-10",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/3/1/31d6a4e1878d4a54da386d4e83e493d575d11b6e788076aca9b9f3fd0e9665f2_1.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000110882"
     },
     {
       "id": "70010000112755",
@@ -4532,21 +4412,6 @@
       "storeUrl": "https://store.nintendo.co.kr/70010000108552"
     },
     {
-      "id": "70010000130822",
-      "title": "Viractal（비락탈）",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 29000,
-      "salePrice": 23200,
-      "discountRate": 20,
-      "saleEndDate": "2027-01-13",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/1/6/16eddf4f98c8550523d67564b4221cf40e720b37b9d4587e8c5ed9e0d183780a.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000130822"
-    },
-    {
       "id": "70010000134373",
       "title": "Viractal（비락탈） Nintendo Switch 2 Edition",
       "publisher": "Nintendo eShop",
@@ -4560,6 +4425,21 @@
       "koreanSupport": true,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/0/6/06c046418527e4705d2b704fd9279e7276bf8c8df4c614247482aac23dac9c7a.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000134373"
+    },
+    {
+      "id": "70010000130822",
+      "title": "Viractal（비락탈）",
+      "publisher": "Nintendo eShop",
+      "originalPrice": 29000,
+      "salePrice": 23200,
+      "discountRate": 20,
+      "saleEndDate": "2027-01-13",
+      "genres": [
+        "Nintendo Switch"
+      ],
+      "koreanSupport": true,
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/1/6/16eddf4f98c8550523d67564b4221cf40e720b37b9d4587e8c5ed9e0d183780a.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000130822"
     },
     {
       "id": "70010000130720",
@@ -5042,141 +4922,6 @@
       "storeUrl": "https://store.nintendo.co.kr/70010000120439"
     },
     {
-      "id": "70010000129711",
-      "title": "Boardwalk Builders 보드워크 빌더스",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 11000,
-      "salePrice": 4400,
-      "discountRate": 60,
-      "saleEndDate": "2027-01-06",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/1/f/1f8d5187ef9a0c23dac4c897d096d007f948096f884114366c7641d4d698a1c3.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000129711"
-    },
-    {
-      "id": "70010000136709",
-      "title": "Mel The Cat",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 9500,
-      "salePrice": 4750,
-      "discountRate": 50,
-      "saleEndDate": "2027-01-18",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/a/8/a8089bf456d0281349b4e21e3e8732d57dd62fcea214a6c2e88234a555f11b42.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000136709"
-    },
-    {
-      "id": "70010000116099",
-      "title": "푸푸의 어드벤처 파크",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 22000,
-      "salePrice": 17600,
-      "discountRate": 20,
-      "saleEndDate": "2027-01-12",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/a/b/ab0f6cfdc26751b7861a0d1a61f3f2e5f5888a87f64ff0caaceda52ac9bb8772.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000116099"
-    },
-    {
-      "id": "70010000123315",
-      "title": "JALECOlle Famicom Ver. SHATTERHAND",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 13000,
-      "salePrice": 10400,
-      "discountRate": 20,
-      "saleEndDate": "2027-01-08",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/5/5/55039c45498b8c512d8e3054ed6bbf7f1cb418b176533942f7388e5c5ef6c081.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000123315"
-    },
-    {
-      "id": "70010000136443",
-      "title": "Cozy Tea House",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 7050,
-      "salePrice": 1410,
-      "discountRate": 80,
-      "saleEndDate": "2026-12-27",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/0/e/0ecf2910812e071554039d583319c1a3d35276cbeb85a19501b25b12f3a3f7dc.jpeg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000136443"
-    },
-    {
-      "id": "70010000135902",
-      "title": "Rusty Prison: Horror",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 6000,
-      "salePrice": 4200,
-      "discountRate": 30,
-      "saleEndDate": "2027-01-07",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/b/7/b7c1623bac738c05e32e07900c73345182830fa8436085d777e8b254e460e78b.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000135902"
-    },
-    {
-      "id": "70010000099708",
-      "title": "LEGO® Batman™: 레거시 오브 더 다크나이트 / LEGO® Batman™: Legacy of the Dark Knight",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 89800,
-      "salePrice": 53880,
-      "discountRate": 40,
-      "saleEndDate": "2026-12-31",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/8/8/889f2cf934145fc3a1e1d125fa9d9a2d7575b7d9aab10857245af08675ce6ee7.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000099708"
-    },
-    {
-      "id": "70010000098058",
-      "title": "Flamecraft (플레임크래프트)",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 21500,
-      "salePrice": 19350,
-      "discountRate": 10,
-      "saleEndDate": "2027-01-14",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/4/f/4fc95e68134037a63080a6ed588978d0c2386186ad30d858a1fc9d214ff2c7b4.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000098058"
-    },
-    {
-      "id": "70010000110993",
-      "title": "Granblue Fantasy Versus: Rising Legendary Edition",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 58800,
-      "salePrice": 44100,
-      "discountRate": 25,
-      "saleEndDate": "2027-01-04",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/8/4/849d0b9e2c7a3b2c722d63304f35b2562871e369a0e5a9fc9c50bba15ee3fdd8.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000110993"
-    },
-    {
       "id": "70010000128231",
       "title": "Taxi Life Simulator",
       "publisher": "Nintendo eShop",
@@ -5267,21 +5012,6 @@
       "storeUrl": "https://store.nintendo.co.kr/70010000128640"
     },
     {
-      "id": "70010000129784",
-      "title": "Maestro 마에스트로",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 39800,
-      "salePrice": 27860,
-      "discountRate": 30,
-      "saleEndDate": "2027-01-11",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/6/0/60c0c6113bcb2a3d53fb0d296fac8af95bbd6c32593dcb4f521fd21723e05dbf.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000129784"
-    },
-    {
       "id": "70010000124967",
       "title": "Sweet Land Survival",
       "publisher": "Nintendo eShop",
@@ -5327,21 +5057,6 @@
       "storeUrl": "https://store.nintendo.co.kr/70010000134387"
     },
     {
-      "id": "70010000110146",
-      "title": "Maestro 마에스트로",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 39800,
-      "salePrice": 27860,
-      "discountRate": 30,
-      "saleEndDate": "2027-01-11",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/6/0/60c0c6113bcb2a3d53fb0d296fac8af95bbd6c32593dcb4f521fd21723e05dbf_1.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000110146"
-    },
-    {
       "id": "70010000114926",
       "title": "AKIBA LOST",
       "publisher": "Nintendo eShop",
@@ -5385,6 +5100,36 @@
       "koreanSupport": true,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/0/7/071dc9fc3cfbebbeda72968fb2b57b934e405bb5d6e82bed12421d435a130a73.jpeg",
       "storeUrl": "https://store.nintendo.co.kr/70010000135960"
+    },
+    {
+      "id": "70010000110146",
+      "title": "Maestro 마에스트로",
+      "publisher": "Nintendo eShop",
+      "originalPrice": 39800,
+      "salePrice": 27860,
+      "discountRate": 30,
+      "saleEndDate": "2027-01-11",
+      "genres": [
+        "Nintendo Switch"
+      ],
+      "koreanSupport": true,
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/6/0/60c0c6113bcb2a3d53fb0d296fac8af95bbd6c32593dcb4f521fd21723e05dbf_1.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000110146"
+    },
+    {
+      "id": "70010000118408",
+      "title": "Shape of Dreams",
+      "publisher": "Nintendo eShop",
+      "originalPrice": 28000,
+      "salePrice": 19600,
+      "discountRate": 30,
+      "saleEndDate": "2027-01-03",
+      "genres": [
+        "Nintendo Switch"
+      ],
+      "koreanSupport": true,
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/5/4/54ca1a70cf7e044c2f4af0b10fe08ca063c52d151ee5af42dee75fc3fb0eb7ed.jpeg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000118408"
     },
     {
       "id": "70010000133065",
@@ -5490,36 +5235,6 @@
       "koreanSupport": true,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/e/f/ef057d175cf93324c0407481654dc85463e9ba758b84c0abb6eaa52d0cbdcdba.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70050000079192"
-    },
-    {
-      "id": "70010000118408",
-      "title": "Shape of Dreams",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 28000,
-      "salePrice": 19600,
-      "discountRate": 30,
-      "saleEndDate": "2027-01-03",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/5/4/54ca1a70cf7e044c2f4af0b10fe08ca063c52d151ee5af42dee75fc3fb0eb7ed.jpeg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000118408"
-    },
-    {
-      "id": "70010000105774",
-      "title": "Another Eden Begins",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 46800,
-      "salePrice": 35100,
-      "discountRate": 25,
-      "saleEndDate": "2027-01-05",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/2/b/2b94d5046e4991e4e0783efd93a260939713aa7be2a7192a0fe43ca58397c516.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000105774"
     },
     {
       "id": "70010000133434",
@@ -5657,21 +5372,6 @@
       "storeUrl": "https://store.nintendo.co.kr/70010000125004"
     },
     {
-      "id": "70010000121599",
-      "title": "Woodo",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 20310,
-      "salePrice": 15230,
-      "discountRate": 25,
-      "saleEndDate": "2027-01-12",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/f/e/fe2da17664f5f7dc3455fe0bc7d9c6caf1b5c3f79fea387e693c9f568772a7a6.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000121599"
-    },
-    {
       "id": "70010000104368",
       "title": "디아블로® IV: 증오의 시대 컬렉션",
       "publisher": "Nintendo eShop",
@@ -5700,6 +5400,36 @@
       "koreanSupport": true,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/7/8/783247637f11956b97ef7fb07206bd7e3ab62286289256bab0330994c24985de_1.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000126486"
+    },
+    {
+      "id": "70010000124783",
+      "title": "동방홍마향: New Classic ～ the Embodiment of Scarlet Devil.",
+      "publisher": "Nintendo eShop",
+      "originalPrice": 19000,
+      "salePrice": 15200,
+      "discountRate": 20,
+      "saleEndDate": "2027-01-05",
+      "genres": [
+        "Nintendo Switch"
+      ],
+      "koreanSupport": true,
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/5/1/511a8da5b772c64053183dee7f4cc1f115423303d80d6881e4882108c2f670c9.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000124783"
+    },
+    {
+      "id": "70010000106988",
+      "title": "CRISIS CORE –FINAL FANTASY VII– REUNION",
+      "publisher": "Nintendo eShop",
+      "originalPrice": 49800,
+      "salePrice": 32370,
+      "discountRate": 35,
+      "saleEndDate": "2027-01-06",
+      "genres": [
+        "Nintendo Switch"
+      ],
+      "koreanSupport": true,
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/e/6/e6d0ed2d93e9cf649b0aa1771a859ff5ac2755486c4fb6934c8775ce95faafb5.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000106988"
     },
     {
       "id": "70010000132568",
@@ -5732,21 +5462,6 @@
       "storeUrl": "https://store.nintendo.co.kr/70010000134584"
     },
     {
-      "id": "70010000124783",
-      "title": "동방홍마향: New Classic ～ the Embodiment of Scarlet Devil.",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 19000,
-      "salePrice": 15200,
-      "discountRate": 20,
-      "saleEndDate": "2027-01-05",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/5/1/511a8da5b772c64053183dee7f4cc1f115423303d80d6881e4882108c2f670c9.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000124783"
-    },
-    {
       "id": "70010000127781",
       "title": "동방홍마향: New Classic ～ the Embodiment of Scarlet Devil.",
       "publisher": "Nintendo eShop",
@@ -5760,21 +5475,6 @@
       "koreanSupport": true,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/5/1/511a8da5b772c64053183dee7f4cc1f115423303d80d6881e4882108c2f670c9_1.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000127781"
-    },
-    {
-      "id": "70010000106988",
-      "title": "CRISIS CORE –FINAL FANTASY VII– REUNION",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 49800,
-      "salePrice": 32370,
-      "discountRate": 35,
-      "saleEndDate": "2027-01-06",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/e/6/e6d0ed2d93e9cf649b0aa1771a859ff5ac2755486c4fb6934c8775ce95faafb5.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000106988"
     },
     {
       "id": "70010000132859",
@@ -5850,21 +5550,6 @@
       "koreanSupport": true,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/3/d/3de41e09a1d94bfbe0d8d10fbe8cf753e409a225b786f3ce79d1a64f927e6171.jpeg",
       "storeUrl": "https://store.nintendo.co.kr/70010000135518"
-    },
-    {
-      "id": "70010000132401",
-      "title": "Circuit Flow",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 9900,
-      "salePrice": 5940,
-      "discountRate": 40,
-      "saleEndDate": "2027-01-12",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/2/e/2e2745700a728267ee0db8b2f41b92765afca691731f798b33eb8b98b06663b6.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000132401"
     },
     {
       "id": "70010000129228",
@@ -6167,21 +5852,6 @@
       "storeUrl": "https://store.nintendo.co.kr/70010000128503"
     },
     {
-      "id": "70010000112824",
-      "title": "귀무자 Way of the Sword (Onimusha: Way of the Sword)",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 79800,
-      "salePrice": 63840,
-      "discountRate": 20,
-      "saleEndDate": "2027-01-06",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/c/c/ccd6309cf2c73ce948f5c342b7352fea9df3fe7ef41e489df2bca1226b502bb5.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000112824"
-    },
-    {
       "id": "70010000116957",
       "title": "NBA 2K27",
       "publisher": "Nintendo eShop",
@@ -6332,154 +6002,364 @@
       "storeUrl": "https://store.nintendo.co.kr/70010000119038"
     },
     {
-      "id": "70010000136011",
-      "title": "Radon Blast 2",
+      "id": "70010000123599",
+      "title": "Home Rescue Clean And Restore Collector's Edition",
       "publisher": "Nintendo eShop",
-      "originalPrice": 3990,
-      "salePrice": 1990,
-      "discountRate": 50,
-      "saleEndDate": "2026-12-27",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/4/6/467f7a06c9604d052bc8554f3a060622ed543d5929d13a8ca42f74e3eb0f1654.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000136011"
-    },
-    {
-      "id": "70010000124711",
-      "title": "EXSTETRA",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 26500,
-      "salePrice": 13250,
-      "discountRate": 50,
-      "saleEndDate": "2027-01-14",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/5/9/59ff9a969003516ba51601e012dc7ce6c91b17ff220bb3443dc1c9b9a8027f73.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000124711"
-    },
-    {
-      "id": "70010000129165",
-      "title": "Gelatinous: Humanity Lost",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 13900,
-      "salePrice": 11120,
-      "discountRate": 20,
-      "saleEndDate": "2027-01-12",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/f/d/fd0cf8cd7285db4e4188ce6043152f794fedd5414c4c6f7fbd03113e6af8ba94.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000129165"
-    },
-    {
-      "id": "70010000107440",
-      "title": "Marsupilami 2 - Salsa Palombia",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 34800,
-      "salePrice": 24200,
+      "originalPrice": 8500,
+      "salePrice": 5950,
       "discountRate": 30,
-      "saleEndDate": "2027-01-01",
+      "saleEndDate": "2026-12-31",
       "genres": [
         "Nintendo Switch"
       ],
       "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/8/8/88434e7f723b67eafcceba0b64c44355603df664a3637d826e45b425a4ac559d.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000107440"
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/8/f/8f39e94d199177f45a9a73a481d37aee6b5511dc7d8b286404d261f6024b7674.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000123599"
     },
     {
-      "id": "70010000129267",
-      "title": "Wo Long: Fallen Dynasty Complete Edition",
+      "id": "70010000099947",
+      "title": "Tsugunohi -The Chamber of Phantom Name-",
       "publisher": "Nintendo eShop",
-      "originalPrice": 69800,
-      "salePrice": 41880,
+      "originalPrice": 5900,
+      "salePrice": 5010,
+      "discountRate": 15,
+      "saleEndDate": "2027-01-06",
+      "genres": [
+        "Nintendo Switch"
+      ],
+      "koreanSupport": true,
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/d/4/d451e6059e95a32084df1fab6440e00e0efdd6bf0bee038fc9f9b38fa54332ef.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000099947"
+    },
+    {
+      "id": "70010000122092",
+      "title": "Muv-Luv Unlimited: THE DAY AFTER - Episode 03 REMASTERED",
+      "publisher": "Nintendo eShop",
+      "originalPrice": 22800,
+      "salePrice": 18240,
+      "discountRate": 20,
+      "saleEndDate": "2027-01-07",
+      "genres": [
+        "Nintendo Switch"
+      ],
+      "koreanSupport": true,
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/a/2/a23416ed97ad3ee2f446ecdeb3fbcb3c48c32138a09b757c544a7f3497324b19.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000122092"
+    },
+    {
+      "id": "70010000123025",
+      "title": "Comfy Corners: Unpack and Decorate",
+      "publisher": "Nintendo eShop",
+      "originalPrice": 22500,
+      "salePrice": 13500,
       "discountRate": 40,
       "saleEndDate": "2027-01-04",
       "genres": [
         "Nintendo Switch"
       ],
       "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/3/1/31bcae2075173fb9e6017103e0bf4f0a568551564e81c3a3f2d30b26f544637e.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000129267"
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/f/1/f1cd26e4364703385b0020a987f5e06882137a452cc49d86c9eda9aea99404fd.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000123025"
     },
     {
-      "id": "70010000103759",
-      "title": "나의 히어로 아카데미아 올즈 저스티스",
+      "id": "70010000122148",
+      "title": "Train Plus mini 1",
       "publisher": "Nintendo eShop",
-      "originalPrice": 69800,
-      "salePrice": 46690,
-      "discountRate": 33,
+      "originalPrice": 9800,
+      "salePrice": 8820,
+      "discountRate": 10,
+      "saleEndDate": "2027-01-11",
+      "genres": [
+        "Nintendo Switch"
+      ],
+      "koreanSupport": true,
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/c/7/c750032dc3f84553a6c7814d9ecb7734a2dbb781c07f5059590e4861a48ef57e.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000122148"
+    },
+    {
+      "id": "70010000117488",
+      "title": "Night Club Manager Simulator",
+      "publisher": "Nintendo eShop",
+      "originalPrice": 11990,
+      "salePrice": 4480,
+      "discountRate": 63,
+      "saleEndDate": "2027-01-08",
+      "genres": [
+        "Nintendo Switch"
+      ],
+      "koreanSupport": true,
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/f/6/f61fe82372daeefe2e05669efd42e6b775baec170b73c06e7d4bc199f3fd78e5.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000117488"
+    },
+    {
+      "id": "70010000101013",
+      "title": "Eko and the Bewitched Lands",
+      "publisher": "Nintendo eShop",
+      "originalPrice": 18990,
+      "salePrice": 2990,
+      "discountRate": 84,
+      "saleEndDate": "2027-01-06",
+      "genres": [
+        "Nintendo Switch"
+      ],
+      "koreanSupport": true,
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/1/f/1f07a71778cc2c7b557d7c7a6ec97072af8331e4e1f1a44101fb056bd81656f4.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000101013"
+    },
+    {
+      "id": "70010000079800",
+      "title": "SHIKA-Q",
+      "publisher": "Nintendo eShop",
+      "originalPrice": 22380,
+      "salePrice": 4470,
+      "discountRate": 80,
+      "saleEndDate": "2027-01-11",
+      "genres": [
+        "Nintendo Switch"
+      ],
+      "koreanSupport": true,
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/5/2/52abf33d3e527f4d6879610ee9f2b9f09a9a7d6e1999bf4d110e4b57daae88f0.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000079800"
+    },
+    {
+      "id": "70010000119139",
+      "title": "메이드 카페 사마: 귀여운 애니 메이드 서비스 (Maid-Sama Cafe: Anime Girls Services in Cute Outfits)",
+      "publisher": "Nintendo eShop",
+      "originalPrice": 29990,
+      "salePrice": 11990,
+      "discountRate": 60,
+      "saleEndDate": "2026-12-29",
+      "genres": [
+        "Nintendo Switch"
+      ],
+      "koreanSupport": true,
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/8/d/8d29e18704b687ce2ab5af58341987e750bca4871fbe61fb536d9507fcca406f.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000119139"
+    },
+    {
+      "id": "70010000100288",
+      "title": "Veins of DARKNESS Horror",
+      "publisher": "Nintendo eShop",
+      "originalPrice": 14660,
+      "salePrice": 2930,
+      "discountRate": 80,
+      "saleEndDate": "2027-01-10",
+      "genres": [
+        "Nintendo Switch"
+      ],
+      "koreanSupport": true,
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/e/7/e7a6ba641f8fa5e5006d38f1552938751b22e2f7af4f35c072f179be6f6f08f7.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000100288"
+    },
+    {
+      "id": "70010000111671",
+      "title": "음계의 주인공들 (People of Note)",
+      "publisher": "Nintendo eShop",
+      "originalPrice": 26800,
+      "salePrice": 16080,
+      "discountRate": 40,
       "saleEndDate": "2027-01-04",
       "genres": [
         "Nintendo Switch"
       ],
       "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/5/0/50b9aaa4b56a1ca37389d7589d33a29267e5c022aadd8c21656eac24d20dbbb7.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000103759"
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/4/b/4b1db1e7e92aec47f458428449a7057fbfb86f0650ab90dd4631e7caaba299f2.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000111671"
     },
     {
-      "id": "70010000102740",
-      "title": "달려라 헤베레케: EX(HEBEREKE)",
+      "id": "70010000123286",
+      "title": "Jewel Match Solitaire X",
       "publisher": "Nintendo eShop",
-      "originalPrice": 29000,
-      "salePrice": 23200,
+      "originalPrice": 8500,
+      "salePrice": 5950,
+      "discountRate": 30,
+      "saleEndDate": "2026-12-31",
+      "genres": [
+        "Nintendo Switch"
+      ],
+      "koreanSupport": true,
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/a/7/a78472e1399ab05df9611e05072f1b6d6cc8a2fce1c94c7e7031ccc85b77d7b5.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000123286"
+    },
+    {
+      "id": "70010000115126",
+      "title": "MotionRec",
+      "publisher": "Nintendo eShop",
+      "originalPrice": 11000,
+      "salePrice": 8800,
+      "discountRate": 20,
+      "saleEndDate": "2027-01-04",
+      "genres": [
+        "Nintendo Switch"
+      ],
+      "koreanSupport": true,
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/9/8/9858c00847c853d856cddc3cc513f8c356d802c18cb5096280313eebc482417b.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000115126"
+    },
+    {
+      "id": "70010000118457",
+      "title": "Dangerous Superheroes After Dark: Heroines Behind the Mask",
+      "publisher": "Nintendo eShop",
+      "originalPrice": 34990,
+      "salePrice": 13990,
+      "discountRate": 60,
+      "saleEndDate": "2026-12-29",
+      "genres": [
+        "Nintendo Switch"
+      ],
+      "koreanSupport": true,
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/1/7/1793d1cb2736c7eaf0e37b4a7b3ac569de82acf7b48dd7bb1efbf67f2137946f.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000118457"
+    },
+    {
+      "id": "70010000116053",
+      "title": "Duck Battle Royale",
+      "publisher": "Nintendo eShop",
+      "originalPrice": 11710,
+      "salePrice": 2340,
+      "discountRate": 80,
+      "saleEndDate": "2027-01-10",
+      "genres": [
+        "Nintendo Switch"
+      ],
+      "koreanSupport": true,
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/3/e/3e2da0ab2aceabe6c5a160846f572a51b844bae12a2bd216fe8c783ff35ab4ea.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000116053"
+    },
+    {
+      "id": "70010000113181",
+      "title": "Fast Food Van Simulator",
+      "publisher": "Nintendo eShop",
+      "originalPrice": 14490,
+      "salePrice": 4340,
+      "discountRate": 70,
+      "saleEndDate": "2027-01-06",
+      "genres": [
+        "Nintendo Switch"
+      ],
+      "koreanSupport": true,
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/9/b/9be533dd6f54a836e7a262c68f7bb572a5028dbc35e13da38a682ea2bd8863cc.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000113181"
+    },
+    {
+      "id": "70010000110772",
+      "title": "Content Warning",
+      "publisher": "Nintendo eShop",
+      "originalPrice": 10700,
+      "salePrice": 8560,
       "discountRate": 20,
       "saleEndDate": "2027-01-07",
       "genres": [
         "Nintendo Switch"
       ],
       "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/5/5/557174f6b7f359884b5b3a905f8fee8fa2dc5bf2f77643895608fee994858f70.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000102740"
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/c/a/caa3b264d046131320f998064d8198e5ba49b91b475e931d236e02a55bfaac57_1.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000110772"
     },
     {
-      "id": "70010000121575",
-      "title": "수인 크러시：와일드 애니멀 보이즈 (Therian Crush: Wild Animal Boys)",
+      "id": "70010000117053",
+      "title": "Storage Hunter Bid War Simulator",
       "publisher": "Nintendo eShop",
-      "originalPrice": 34990,
-      "salePrice": 13990,
-      "discountRate": 60,
-      "saleEndDate": "2027-01-19",
+      "originalPrice": 19990,
+      "salePrice": 4600,
+      "discountRate": 77,
+      "saleEndDate": "2027-01-02",
       "genres": [
         "Nintendo Switch"
       ],
       "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/9/7/97f7ee9bfad04cdea76336954a3e01531eddd2c71b9fd9d254acc306cb6b34db.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000121575"
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/9/3/933b311bd93c071ae598c4b67bacbda3509d6ee713cbce9fc81bd95858998516.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000117053"
     },
     {
-      "id": "70010000107522",
-      "title": "Ghetto Zombies: Graffiti Squad",
+      "id": "70010000120296",
+      "title": "Living Dead House 리빙 데드 하우스",
       "publisher": "Nintendo eShop",
-      "originalPrice": 11000,
-      "salePrice": 7700,
-      "discountRate": 30,
+      "originalPrice": 7230,
+      "salePrice": 2890,
+      "discountRate": 60,
+      "saleEndDate": "2027-01-06",
+      "genres": [
+        "Nintendo Switch"
+      ],
+      "koreanSupport": true,
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/8/b/8bd4210af5ff5ddbd345bf1e099ddd8d49cd12685ef1a2d2af5fbc9173c5045b.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000120296"
+    },
+    {
+      "id": "70010000111135",
+      "title": "Morkull Ascend to the Gods",
+      "publisher": "Nintendo eShop",
+      "originalPrice": 21630,
+      "salePrice": 10810,
+      "discountRate": 50,
       "saleEndDate": "2027-01-03",
       "genres": [
         "Nintendo Switch"
       ],
       "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/6/8/6829194829d8ab49d7bb6fbf2cc557fa165b81f35fc2ab4bd54de245696d0c0e.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000107522"
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/0/3/034b2f8a39a3abca14cb1c1aec3c54265be73a7f22e1354db8177935f2be3db3.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000111135"
     },
     {
-      "id": "70010000131854",
-      "title": "Roots in the Sky - The Hand of Glory 2",
+      "id": "70010000118219",
+      "title": "Not Human Nightmare",
       "publisher": "Nintendo eShop",
-      "originalPrice": 21000,
-      "salePrice": 16800,
+      "originalPrice": 19030,
+      "salePrice": 3800,
+      "discountRate": 80,
+      "saleEndDate": "2027-01-10",
+      "genres": [
+        "Nintendo Switch"
+      ],
+      "koreanSupport": true,
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/7/4/74276b4770c5f6bcfff5f061426e8637aa3d984b234bbf746ece49c3f652802b.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000118219"
+    },
+    {
+      "id": "70010000118188",
+      "title": "Hotel Renovator Simulator",
+      "publisher": "Nintendo eShop",
+      "originalPrice": 21990,
+      "salePrice": 4390,
+      "discountRate": 80,
+      "saleEndDate": "2027-01-10",
+      "genres": [
+        "Nintendo Switch"
+      ],
+      "koreanSupport": true,
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/e/2/e26b0583d153fd510019bb94d0d6e6510502f68137e7a8c341743982d3b6f611.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000118188"
+    },
+    {
+      "id": "70010000118556",
+      "title": "Content Warning",
+      "publisher": "Nintendo eShop",
+      "originalPrice": 10700,
+      "salePrice": 8560,
+      "discountRate": 20,
+      "saleEndDate": "2027-01-18",
+      "genres": [
+        "Nintendo Switch"
+      ],
+      "koreanSupport": true,
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/c/a/caa3b264d046131320f998064d8198e5ba49b91b475e931d236e02a55bfaac57.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000118556"
+    },
+    {
+      "id": "70010000120767",
+      "title": "Haste",
+      "publisher": "Nintendo eShop",
+      "originalPrice": 21400,
+      "salePrice": 17120,
       "discountRate": 20,
       "saleEndDate": "2027-01-07",
       "genres": [
         "Nintendo Switch"
       ],
       "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/b/b/bb71f7c225d1858f7a75fa4a747fabd18f29ee1218e91c1aa949512b47209864.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000131854"
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/c/e/ce908f47103e044c0fb9df20fe85e27fc4f4ee01b88683306ec5370ea3f3c005.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000120767"
     },
     {
       "id": "70010000123415",
@@ -7907,21 +7787,6 @@
       "storeUrl": "https://store.nintendo.co.kr/70010000107400"
     },
     {
-      "id": "70010000113816",
-      "title": "다른 겨울의 우리들",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 5450,
-      "salePrice": 2720,
-      "discountRate": 50,
-      "saleEndDate": "2027-01-04",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/1/5/158e377dda3b8f54315db66714fab1cacb3ae562f1a1a5db7a105ffde5379082.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000113816"
-    },
-    {
       "id": "70010000104121",
       "title": "BLUE REFLECTION Quartet",
       "publisher": "Nintendo eShop",
@@ -7950,6 +7815,21 @@
       "koreanSupport": true,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/1/4/1494b8346c924fe7c87f98a8b79f9308886913f3034ef40158798a4cfdf334b7.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000107338"
+    },
+    {
+      "id": "70010000113816",
+      "title": "다른 겨울의 우리들",
+      "publisher": "Nintendo eShop",
+      "originalPrice": 5450,
+      "salePrice": 2720,
+      "discountRate": 50,
+      "saleEndDate": "2027-01-04",
+      "genres": [
+        "Nintendo Switch"
+      ],
+      "koreanSupport": true,
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/1/5/158e377dda3b8f54315db66714fab1cacb3ae562f1a1a5db7a105ffde5379082.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000113816"
     },
     {
       "id": "70010000118320",
@@ -12617,366 +12497,6 @@
       "storeUrl": "https://store.nintendo.co.kr/70010000110393"
     },
     {
-      "id": "70010000123599",
-      "title": "Home Rescue Clean And Restore Collector's Edition",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 8500,
-      "salePrice": 5950,
-      "discountRate": 30,
-      "saleEndDate": "2026-12-31",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/8/f/8f39e94d199177f45a9a73a481d37aee6b5511dc7d8b286404d261f6024b7674.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000123599"
-    },
-    {
-      "id": "70010000099947",
-      "title": "Tsugunohi -The Chamber of Phantom Name-",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 5900,
-      "salePrice": 5010,
-      "discountRate": 15,
-      "saleEndDate": "2027-01-06",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/d/4/d451e6059e95a32084df1fab6440e00e0efdd6bf0bee038fc9f9b38fa54332ef.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000099947"
-    },
-    {
-      "id": "70010000122092",
-      "title": "Muv-Luv Unlimited: THE DAY AFTER - Episode 03 REMASTERED",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 22800,
-      "salePrice": 18240,
-      "discountRate": 20,
-      "saleEndDate": "2027-01-07",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/a/2/a23416ed97ad3ee2f446ecdeb3fbcb3c48c32138a09b757c544a7f3497324b19.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000122092"
-    },
-    {
-      "id": "70010000123025",
-      "title": "Comfy Corners: Unpack and Decorate",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 22500,
-      "salePrice": 13500,
-      "discountRate": 40,
-      "saleEndDate": "2027-01-04",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/f/1/f1cd26e4364703385b0020a987f5e06882137a452cc49d86c9eda9aea99404fd.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000123025"
-    },
-    {
-      "id": "70010000122148",
-      "title": "Train Plus mini 1",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 9800,
-      "salePrice": 8820,
-      "discountRate": 10,
-      "saleEndDate": "2027-01-11",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/c/7/c750032dc3f84553a6c7814d9ecb7734a2dbb781c07f5059590e4861a48ef57e.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000122148"
-    },
-    {
-      "id": "70010000117488",
-      "title": "Night Club Manager Simulator",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 11990,
-      "salePrice": 4480,
-      "discountRate": 63,
-      "saleEndDate": "2027-01-08",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/f/6/f61fe82372daeefe2e05669efd42e6b775baec170b73c06e7d4bc199f3fd78e5.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000117488"
-    },
-    {
-      "id": "70010000101013",
-      "title": "Eko and the Bewitched Lands",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 18990,
-      "salePrice": 2990,
-      "discountRate": 84,
-      "saleEndDate": "2027-01-06",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/1/f/1f07a71778cc2c7b557d7c7a6ec97072af8331e4e1f1a44101fb056bd81656f4.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000101013"
-    },
-    {
-      "id": "70010000079800",
-      "title": "SHIKA-Q",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 22380,
-      "salePrice": 4470,
-      "discountRate": 80,
-      "saleEndDate": "2027-01-11",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/5/2/52abf33d3e527f4d6879610ee9f2b9f09a9a7d6e1999bf4d110e4b57daae88f0.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000079800"
-    },
-    {
-      "id": "70010000119139",
-      "title": "메이드 카페 사마: 귀여운 애니 메이드 서비스 (Maid-Sama Cafe: Anime Girls Services in Cute Outfits)",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 29990,
-      "salePrice": 11990,
-      "discountRate": 60,
-      "saleEndDate": "2026-12-29",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/8/d/8d29e18704b687ce2ab5af58341987e750bca4871fbe61fb536d9507fcca406f.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000119139"
-    },
-    {
-      "id": "70010000100288",
-      "title": "Veins of DARKNESS Horror",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 14660,
-      "salePrice": 2930,
-      "discountRate": 80,
-      "saleEndDate": "2027-01-10",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/e/7/e7a6ba641f8fa5e5006d38f1552938751b22e2f7af4f35c072f179be6f6f08f7.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000100288"
-    },
-    {
-      "id": "70010000111671",
-      "title": "음계의 주인공들 (People of Note)",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 26800,
-      "salePrice": 16080,
-      "discountRate": 40,
-      "saleEndDate": "2027-01-04",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/4/b/4b1db1e7e92aec47f458428449a7057fbfb86f0650ab90dd4631e7caaba299f2.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000111671"
-    },
-    {
-      "id": "70010000123286",
-      "title": "Jewel Match Solitaire X",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 8500,
-      "salePrice": 5950,
-      "discountRate": 30,
-      "saleEndDate": "2026-12-31",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/a/7/a78472e1399ab05df9611e05072f1b6d6cc8a2fce1c94c7e7031ccc85b77d7b5.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000123286"
-    },
-    {
-      "id": "70010000115126",
-      "title": "MotionRec",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 11000,
-      "salePrice": 8800,
-      "discountRate": 20,
-      "saleEndDate": "2027-01-04",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/9/8/9858c00847c853d856cddc3cc513f8c356d802c18cb5096280313eebc482417b.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000115126"
-    },
-    {
-      "id": "70010000118457",
-      "title": "Dangerous Superheroes After Dark: Heroines Behind the Mask",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 34990,
-      "salePrice": 13990,
-      "discountRate": 60,
-      "saleEndDate": "2026-12-29",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/1/7/1793d1cb2736c7eaf0e37b4a7b3ac569de82acf7b48dd7bb1efbf67f2137946f.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000118457"
-    },
-    {
-      "id": "70010000116053",
-      "title": "Duck Battle Royale",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 11710,
-      "salePrice": 2340,
-      "discountRate": 80,
-      "saleEndDate": "2027-01-10",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/3/e/3e2da0ab2aceabe6c5a160846f572a51b844bae12a2bd216fe8c783ff35ab4ea.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000116053"
-    },
-    {
-      "id": "70010000113181",
-      "title": "Fast Food Van Simulator",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 14490,
-      "salePrice": 4340,
-      "discountRate": 70,
-      "saleEndDate": "2027-01-06",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/9/b/9be533dd6f54a836e7a262c68f7bb572a5028dbc35e13da38a682ea2bd8863cc.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000113181"
-    },
-    {
-      "id": "70010000110772",
-      "title": "Content Warning",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 10700,
-      "salePrice": 8560,
-      "discountRate": 20,
-      "saleEndDate": "2027-01-07",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/c/a/caa3b264d046131320f998064d8198e5ba49b91b475e931d236e02a55bfaac57_1.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000110772"
-    },
-    {
-      "id": "70010000117053",
-      "title": "Storage Hunter Bid War Simulator",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 19990,
-      "salePrice": 4600,
-      "discountRate": 77,
-      "saleEndDate": "2027-01-02",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/9/3/933b311bd93c071ae598c4b67bacbda3509d6ee713cbce9fc81bd95858998516.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000117053"
-    },
-    {
-      "id": "70010000120296",
-      "title": "Living Dead House 리빙 데드 하우스",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 7230,
-      "salePrice": 2890,
-      "discountRate": 60,
-      "saleEndDate": "2027-01-06",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/8/b/8bd4210af5ff5ddbd345bf1e099ddd8d49cd12685ef1a2d2af5fbc9173c5045b.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000120296"
-    },
-    {
-      "id": "70010000111135",
-      "title": "Morkull Ascend to the Gods",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 21630,
-      "salePrice": 10810,
-      "discountRate": 50,
-      "saleEndDate": "2027-01-03",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/0/3/034b2f8a39a3abca14cb1c1aec3c54265be73a7f22e1354db8177935f2be3db3.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000111135"
-    },
-    {
-      "id": "70010000118219",
-      "title": "Not Human Nightmare",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 19030,
-      "salePrice": 3800,
-      "discountRate": 80,
-      "saleEndDate": "2027-01-10",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/7/4/74276b4770c5f6bcfff5f061426e8637aa3d984b234bbf746ece49c3f652802b.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000118219"
-    },
-    {
-      "id": "70010000118188",
-      "title": "Hotel Renovator Simulator",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 21990,
-      "salePrice": 4390,
-      "discountRate": 80,
-      "saleEndDate": "2027-01-10",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/e/2/e26b0583d153fd510019bb94d0d6e6510502f68137e7a8c341743982d3b6f611.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000118188"
-    },
-    {
-      "id": "70010000118556",
-      "title": "Content Warning",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 10700,
-      "salePrice": 8560,
-      "discountRate": 20,
-      "saleEndDate": "2027-01-18",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/c/a/caa3b264d046131320f998064d8198e5ba49b91b475e931d236e02a55bfaac57.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000118556"
-    },
-    {
-      "id": "70010000120767",
-      "title": "Haste",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 21400,
-      "salePrice": 17120,
-      "discountRate": 20,
-      "saleEndDate": "2027-01-07",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/c/e/ce908f47103e044c0fb9df20fe85e27fc4f4ee01b88683306ec5370ea3f3c005.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000120767"
-    },
-    {
       "id": "70010000118432",
       "title": "Dangerous Superheroes After Dark: Heroes Behind the Mask",
       "publisher": "Nintendo eShop",
@@ -14537,21 +14057,6 @@
       "storeUrl": "https://store.nintendo.co.kr/70010000115913"
     },
     {
-      "id": "70010000098539",
-      "title": "드래곤 퀘스트 VII Reimagined",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 69800,
-      "salePrice": 45370,
-      "discountRate": 35,
-      "saleEndDate": "2027-01-06",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/4/8/48781db6061be15e00f9baafad84ea4b5a58cc9a01dd830eb750c4608073195c_3.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000098539"
-    },
-    {
       "id": "70010000097432",
       "title": "4PGP",
       "publisher": "Nintendo eShop",
@@ -14580,6 +14085,21 @@
       "koreanSupport": true,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/f/1/f1532865fd49a6e2afcd1049a1e4b9b1ff18302adaf24eed822fb2f1e10f26b9.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000111413"
+    },
+    {
+      "id": "70010000098539",
+      "title": "드래곤 퀘스트 VII Reimagined",
+      "publisher": "Nintendo eShop",
+      "originalPrice": 69800,
+      "salePrice": 45370,
+      "discountRate": 35,
+      "saleEndDate": "2027-01-06",
+      "genres": [
+        "Nintendo Switch"
+      ],
+      "koreanSupport": true,
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/4/8/48781db6061be15e00f9baafad84ea4b5a58cc9a01dd830eb750c4608073195c_3.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000098539"
     },
     {
       "id": "70050000067091",
@@ -16022,21 +15542,6 @@
       "storeUrl": "https://store.nintendo.co.kr/70010000061886"
     },
     {
-      "id": "70010000087755",
-      "title": "Terminator 2D: NO FATE",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 34800,
-      "salePrice": 24360,
-      "discountRate": 30,
-      "saleEndDate": "2027-01-10",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/9/3/93edf7aad50b4cf4bb99c12b816ec933b7860a7ad808a5c9da482a416bfc2dbd.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000087755"
-    },
-    {
       "id": "70010000088980",
       "title": "the Game of LIFE for Nintendo Switch",
       "publisher": "Nintendo eShop",
@@ -16050,6 +15555,21 @@
       "koreanSupport": true,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/6/b/6b747bbe9cb8400a1a5759fa9278011d1df08a64f9ff2defdda454f3d69f8356.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000088980"
+    },
+    {
+      "id": "70010000087755",
+      "title": "Terminator 2D: NO FATE",
+      "publisher": "Nintendo eShop",
+      "originalPrice": 34800,
+      "salePrice": 24360,
+      "discountRate": 30,
+      "saleEndDate": "2027-01-10",
+      "genres": [
+        "Nintendo Switch"
+      ],
+      "koreanSupport": true,
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/9/3/93edf7aad50b4cf4bb99c12b816ec933b7860a7ad808a5c9da482a416bfc2dbd.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000087755"
     },
     {
       "id": "70010000111180",
@@ -17597,21 +17117,6 @@
       "storeUrl": "https://store.nintendo.co.kr/70010000091403"
     },
     {
-      "id": "70010000100104",
-      "title": "라이자의 아틀리에 ~어둠의 여왕과 비밀의 은신처~ DX",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 49800,
-      "salePrice": 29880,
-      "discountRate": 40,
-      "saleEndDate": "2027-01-04",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/a/8/a80de05cea947cb71b3d7effdef5e0eb3d1319551081a64e47c1e184f004f239_1.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000100104"
-    },
-    {
       "id": "70010000092462",
       "title": "드래곤볼 스파킹! 제로 (DRAGON BALL: Sparking! ZERO)",
       "publisher": "Nintendo eShop",
@@ -17625,6 +17130,21 @@
       "koreanSupport": true,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/2/f/2f7b264f4551fcfb004945809e216d35dfb1fb3e140467d7ab1a8373114f9930_3.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000092462"
+    },
+    {
+      "id": "70010000100104",
+      "title": "라이자의 아틀리에 ~어둠의 여왕과 비밀의 은신처~ DX",
+      "publisher": "Nintendo eShop",
+      "originalPrice": 49800,
+      "salePrice": 29880,
+      "discountRate": 40,
+      "saleEndDate": "2027-01-04",
+      "genres": [
+        "Nintendo Switch"
+      ],
+      "koreanSupport": true,
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/a/8/a80de05cea947cb71b3d7effdef5e0eb3d1319551081a64e47c1e184f004f239_1.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000100104"
     },
     {
       "id": "70010000098497",
@@ -21497,21 +21017,6 @@
       "storeUrl": "https://store.nintendo.co.kr/70010000094950"
     },
     {
-      "id": "70010000095836",
-      "title": "소닉×섀도우 제너레이션즈",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 49800,
-      "salePrice": 19920,
-      "discountRate": 60,
-      "saleEndDate": "2027-01-05",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/9/3/93e7139cc7dfe1b57442f1762f47a40c17751339b050aafcc1cc688d97080b4c_4.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000095836"
-    },
-    {
       "id": "70010000095332",
       "title": "뿌요뿌요™테트리스®2S",
       "publisher": "Nintendo eShop",
@@ -21525,6 +21030,21 @@
       "koreanSupport": true,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/8/e/8ed80d46be604312a1e957c982c3533e5c3369495eda428e458530329d86f4c6_1.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000095332"
+    },
+    {
+      "id": "70010000095836",
+      "title": "소닉×섀도우 제너레이션즈",
+      "publisher": "Nintendo eShop",
+      "originalPrice": 49800,
+      "salePrice": 19920,
+      "discountRate": 60,
+      "saleEndDate": "2027-01-05",
+      "genres": [
+        "Nintendo Switch"
+      ],
+      "koreanSupport": true,
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/9/3/93e7139cc7dfe1b57442f1762f47a40c17751339b050aafcc1cc688d97080b4c_4.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000095836"
     },
     {
       "id": "70010000095419",
@@ -21812,21 +21332,6 @@
       "storeUrl": "https://store.nintendo.co.kr/70010000099218"
     },
     {
-      "id": "70010000090832",
-      "title": "夏目友人帳 ～葉月の記～（나츠메 우인장 ～하즈키의 기록～）",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 53000,
-      "salePrice": 37100,
-      "discountRate": 30,
-      "saleEndDate": "2027-01-04",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/0/3/03699e9df50effbff236981b76aacde52a6d0af195b1997101e52bfeff7d6876.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000090832"
-    },
-    {
       "id": "70010000098622",
       "title": "FANTASY LIFE i : 빙글빙글 용과 시간을 훔치는 소녀 Nintendo Switch 2 Edition",
       "publisher": "Nintendo eShop",
@@ -21840,6 +21345,21 @@
       "koreanSupport": true,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/2/d/2dc03a97b9e539d5db33fe69392d37ac8b7a033fcc63bc02b3d3c0fa8cbece1a.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000098622"
+    },
+    {
+      "id": "70010000090832",
+      "title": "夏目友人帳 ～葉月の記～（나츠메 우인장 ～하즈키의 기록～）",
+      "publisher": "Nintendo eShop",
+      "originalPrice": 53000,
+      "salePrice": 37100,
+      "discountRate": 30,
+      "saleEndDate": "2027-01-04",
+      "genres": [
+        "Nintendo Switch"
+      ],
+      "koreanSupport": true,
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/0/3/03699e9df50effbff236981b76aacde52a6d0af195b1997101e52bfeff7d6876.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000090832"
     },
     {
       "id": "70010000090412",
@@ -27512,21 +27032,6 @@
       "storeUrl": "https://store.nintendo.co.kr/70010000087223"
     },
     {
-      "id": "70010000086590",
-      "title": "The Case of the Golden Idol: Complete Edition",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 34800,
-      "salePrice": 17400,
-      "discountRate": 50,
-      "saleEndDate": "2027-01-03",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/8/a/8a19c2d436be26740423307edffbb7aaa9ef418cceab6b3046b34dc8f460d9f4.jpeg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000086590"
-    },
-    {
       "id": "70010000085192",
       "title": "Wizards Owl: Magic Delivery",
       "publisher": "Nintendo eShop",
@@ -27540,6 +27045,21 @@
       "koreanSupport": true,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/9/1/9124c7c89d9ff2534460a3b0a5635a5ac54d79daf52a0ab055cbd5d8c872d8bf.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000085192"
+    },
+    {
+      "id": "70010000086590",
+      "title": "The Case of the Golden Idol: Complete Edition",
+      "publisher": "Nintendo eShop",
+      "originalPrice": 34800,
+      "salePrice": 17400,
+      "discountRate": 50,
+      "saleEndDate": "2027-01-03",
+      "genres": [
+        "Nintendo Switch"
+      ],
+      "koreanSupport": true,
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/8/a/8a19c2d436be26740423307edffbb7aaa9ef418cceab6b3046b34dc8f460d9f4.jpeg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000086590"
     },
     {
       "id": "70010000081788",
@@ -35777,21 +35297,6 @@
       "storeUrl": "https://store.nintendo.co.kr/70010000064267"
     },
     {
-      "id": "70010000066393",
-      "title": "Sentry City",
-      "publisher": "Nintendo eShop",
-      "originalPrice": 6600,
-      "salePrice": 2640,
-      "discountRate": 60,
-      "saleEndDate": "2027-01-06",
-      "genres": [
-        "Nintendo Switch"
-      ],
-      "koreanSupport": true,
-      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/0/e/0e077c84cd9f94bf910d0007b672016b5a0a95ebd7f29c34428b590f63e0124f_1685088819.jpg",
-      "storeUrl": "https://store.nintendo.co.kr/70010000066393"
-    },
-    {
       "id": "70010000065160",
       "title": "Pizza Possum",
       "publisher": "Nintendo eShop",
@@ -35820,6 +35325,21 @@
       "koreanSupport": true,
       "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/c/e/ce7d7e323388bbfab530915b8770813ea3cb4377abea913a253a792be7fda23d_1695153800.jpg",
       "storeUrl": "https://store.nintendo.co.kr/70010000071018"
+    },
+    {
+      "id": "70010000066393",
+      "title": "Sentry City",
+      "publisher": "Nintendo eShop",
+      "originalPrice": 6600,
+      "salePrice": 2640,
+      "discountRate": 60,
+      "saleEndDate": "2027-01-06",
+      "genres": [
+        "Nintendo Switch"
+      ],
+      "koreanSupport": true,
+      "thumbnail": "https://store.nintendo.co.kr/media/catalog/product/cache/55351146f864384e20b16a2043f3a323/0/e/0e077c84cd9f94bf910d0007b672016b5a0a95ebd7f29c34428b590f63e0124f_1685088819.jpg",
+      "storeUrl": "https://store.nintendo.co.kr/70010000066393"
     },
     {
       "id": "70010000069621",
