@@ -140,21 +140,31 @@ const BROWSER_EXTRACTOR_SCRIPT = `(async () => {
   }
 })();`;
 
-const PLAYWRIGHT_AUTOMATION_SCRIPT = `// 매일 1회 GitHub Actions 등에서 실행하는 2단계 수집 스크립트 예시 (Node.js + Playwright)
-// 1단계: Playwright로 store.nintendo.co.kr/digital/sale 의 NSUID·제목·썸네일 수집
-// 2단계: 수집한 NSUID를 50개씩 묶어 공식 가격 API(api.ec.nintendo.com)로 정확한 가격·마감일 동기화
-import { chromium } from 'playwright';
-import fs from 'fs';
+const PLAYWRIGHT_AUTOMATION_SCRIPT = `# 프로젝트에 포함된 완성본 스크립트: scripts/daily-sync-playwright.mjs
+# 1단계: Playwright(Chromium)로 store.nintendo.co.kr/digital/sale 전체 수집
+# 2단계: 닌텐도 공식 가격 API(api.ec.nintendo.com)로 정확한 가격·마감일(D-day) 동기화
 
-const browser = await chromium.launch({ headless: true });
-const page = await browser.newPage({ locale: 'ko-KR' });
-await page.goto('https://store.nintendo.co.kr/digital/sale?p=1', { waitUntil: 'networkidle' });
+# [로컬 PC / 시놀로지 Docker 실행]
+npm install -D playwright
+npx playwright install chromium
+node scripts/daily-sync-playwright.mjs --out public/sales.json
 
-// 페이지네이션 순회 후 public/sales.json 으로 저장
-// (브라우저 추출 탭의 파싱 로직을 page.evaluate로 실행하면 동일하게 동작합니다)
-const updatedAt = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 16).replace('T', ' ');
-fs.writeFileSync('public/sales.json', JSON.stringify({ updatedAt, games: [] }, null, 2));
-await browser.close();`;
+# [GitHub Actions 매일 오전 6시(KST) 자동 실행 워크플로 예시]
+# .github/workflows/daily-sales-sync.yml
+name: Daily Switch eShop KR Sales Sync
+on:
+  schedule:
+    - cron: '0 21 * * *' # 매일 06:00 KST
+  workflow_dispatch:
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: npm install playwright --no-save && npx playwright install chromium
+      - run: node scripts/daily-sync-playwright.mjs --out public/sales.json`;
 
 export const DataExtractModal: React.FC<DataExtractModalProps> = ({
   isOpen,
