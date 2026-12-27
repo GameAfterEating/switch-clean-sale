@@ -13,7 +13,10 @@ import {
   X,
   AlertCircle,
 } from 'lucide-react';
-import { BlockManagerModal } from './components/BlockManagerModal';
+import {
+  BlockManagerModal,
+  BlockedGameRecord,
+} from './components/BlockManagerModal';
 import { DataExtractModal } from './components/DataExtractModal';
 import { FilterPanel } from './components/FilterPanel';
 import { GameCard } from './components/GameCard';
@@ -46,6 +49,7 @@ const STORAGE_KEYS = {
   blockedPublishers: 'eshop_clean_blocked_publishers',
   keywordBlacklist: 'eshop_clean_keyword_blacklist',
   hiddenGameIds: 'eshop_clean_hidden_game_ids',
+  blockedGamesText: 'eshop_clean_blocked_games_txt',
   favoriteGameIds: 'eshop_clean_favorite_game_ids',
   filterSettings: 'eshop_clean_filter_settings',
   keywordsV2Migrated: 'eshop_clean_keywords_v2_added',
@@ -54,6 +58,72 @@ const STORAGE_KEYS = {
 const PAGE_SIZE = 48;
 const REMOTE_SALES_URL =
   'https://raw.githubusercontent.com/GameAfterEating/switch-clean-sale/main/public/sales.json';
+
+const BLOCKED_ID_PATTERN = /^[A-Za-z0-9._-]{1,120}$/;
+
+function sanitizeBlockTitle(raw: string): string {
+  return raw
+    .replace(/[\r\n\t]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 220);
+}
+
+function serializeBlockedEntriesClient(entries: BlockedGameRecord[]): string {
+  if (entries.length === 0) return '';
+  return (
+    entries
+      .map((entry) => (entry.title ? `${entry.id}\t${entry.title}` : entry.id))
+      .join('\n') + '\n'
+  );
+}
+
+function parseBlockedTextClient(rawText: string): BlockedGameRecord[] {
+  const map = new Map<string, BlockedGameRecord>();
+  for (const rawLine of rawText.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith('#')) continue;
+    const tabIdx = line.indexOf('\t');
+    const id = (tabIdx === -1 ? line : line.slice(0, tabIdx)).trim();
+    const title = tabIdx === -1 ? '' : sanitizeBlockTitle(line.slice(tabIdx + 1));
+    if (!BLOCKED_ID_PATTERN.test(id)) continue;
+    if (!map.has(id)) {
+      map.set(id, { id, title });
+    }
+  }
+  return Array.from(map.values());
+}
+
+function readLocalBlockedEntries(fallbackIds: string[]): BlockedGameRecord[] {
+  const map = new Map<string, BlockedGameRecord>();
+  try {
+    const storedText = window.localStorage.getItem(STORAGE_KEYS.blockedGamesText);
+    if (storedText) {
+      for (const entry of parseBlockedTextClient(storedText)) {
+        map.set(entry.id, entry);
+      }
+    }
+  } catch {
+    // Ignore storage read errors
+  }
+  for (const id of fallbackIds) {
+    if (BLOCKED_ID_PATTERN.test(id) && !map.has(id)) {
+      map.set(id, { id, title: '' });
+    }
+  }
+  return Array.from(map.values());
+}
+
+function writeLocalBlockedText(entries: BlockedGameRecord[]): void {
+  try {
+    window.localStorage.setItem(
+      STORAGE_KEYS.blockedGamesText,
+      serializeBlockedEntriesClient(entries),
+    );
+  } catch {
+    // Ignore storage quota errors
+  }
+}
 
 interface ToastState {
   message: string;
@@ -90,6 +160,9 @@ export default function App() {
     DEFAULT_FILTER_SETTINGS,
   );
 
+  const [blockedGameEntries, setBlockedGameEntries] = useState<BlockedGameRecord[]>(
+    () => readLocalBlockedEntries(hiddenGameIds),
+  );
   const [dataset, setDataset] = useState<SalesDataset>(SAMPLE_SALES_DATA);
   const [dataSourceLabel, setDataSourceLabel] = useState<
     'sample' | 'live' | 'server' | 'server-shared' | 'upload'
@@ -106,6 +179,11 @@ export default function App() {
   const [visibleCleanLimit, setVisibleCleanLimit] = useState<number>(PAGE_SIZE);
   const [visibleHiddenLimit, setVisibleHiddenLimit] = useState<number>(PAGE_SIZE);
   const [toast, setToast] = useState<ToastState | null>(null);
+
+  const blockedGamesRawText = useMemo(
+    () => serializeBlockedEntriesClient(blockedGameEntries),
+    [blockedGameEntries],
+  );
 
   const salesFileInputRef = useRef<HTMLInputElement>(null);
   const toastTimerRef = useRef<number | null>(null);
@@ -140,6 +218,44 @@ export default function App() {
       return cleaned.length === prev.length ? prev : cleaned;
     });
   }, [setBlockedPublishers]);
+
+  // Sync blocked games from internal server text storage (data/blocked-games.txt) on mount
+  useEffect(() => {
+    let cancelled = false;
+    async function loadServerBlockedGames() {
+      try {
+        const res = await fetch('/api/blocked-games', { cache: 'no-store' });
+        const ct = res.headers.get('content-type') || '';
+        if (!res.ok || !ct.includes('application/json')) return;
+        const payload = (await res.json()) as {
+          ids?: unknown;
+          entries?: unknown;
+        };
+        if (cancelled || !Array.isArray(payload.entries)) return;
+        const sanitized: BlockedGameRecord[] = [];
+        const seen = new Set<string>();
+        for (const item of payload.entries) {
+          if (!item || typeof item !== 'object') continue;
+          const rec = item as Record<string, unknown>;
+          const id = typeof rec.id === 'string' ? rec.id.trim() : '';
+          const title =
+            typeof rec.title === 'string' ? sanitizeBlockTitle(rec.title) : '';
+          if (!BLOCKED_ID_PATTERN.test(id) || seen.has(id)) continue;
+          seen.add(id);
+          sanitized.push({ id, title });
+        }
+        setBlockedGameEntries(sanitized);
+        setHiddenGameIds(sanitized.map((e) => e.id));
+        writeLocalBlockedText(sanitized);
+      } catch {
+        // Offline / static host: keep localStorage text mirror
+      }
+    }
+    loadServerBlockedGames();
+    return () => {
+      cancelled = true;
+    };
+  }, [setHiddenGameIds]);
 
   // Observe inline filter panel to collapse/show floating filter trigger when scrolled down
   useEffect(() => {
@@ -556,10 +672,13 @@ export default function App() {
       brandClickTimestampsRef.current = [];
       setAdminToolsVisible((prev) => {
         const next = !prev;
+        if (!next) {
+          setIsBlockModalOpen(false);
+        }
         showToast(
           next
-            ? '숨겨진 관리 버튼(JSON 불러오기 · 차단 관리 · 추출 도우미)을 표시했습니다.'
-            : '관리 버튼을 다시 숨겼습니다.',
+            ? '관리자 모드가 활성화되었습니다. (차단 해제 · 차단 관리 · JSON 불러오기 · 추출 도우미)'
+            : '관리자 모드를 종료하고 관리 버튼을 숨겼습니다.',
         );
         return next;
       });
@@ -567,29 +686,120 @@ export default function App() {
   }, [showToast]);
 
   const handleUnhideGame = useCallback(
-    (gameId: string) => {
+    async (gameId: string) => {
+      if (!adminToolsVisible) {
+        showToast(
+          '관리자 모드(스위치 알짜딜 10회 연속 클릭)에서만 차단을 해제할 수 있습니다.',
+          'error',
+        );
+        return;
+      }
+
       setHiddenGameIds((prev) => prev.filter((id) => id !== gameId));
-      showToast('숨긴 게임을 목록에 복구했습니다.');
+      setBlockedGameEntries((prev) => {
+        const next = prev.filter((entry) => entry.id !== gameId);
+        writeLocalBlockedText(next);
+        return next;
+      });
+
+      try {
+        const res = await fetch(
+          `/api/blocked-games?id=${encodeURIComponent(gameId)}`,
+          {
+            method: 'DELETE',
+            headers: {
+              'X-Requested-With': 'SwitchCleanSale',
+              'X-Admin-Unlock': '1',
+            },
+          },
+        );
+        const ct = res.headers.get('content-type') || '';
+        if (res.ok && ct.includes('application/json')) {
+          const payload = (await res.json()) as {
+            entries?: BlockedGameRecord[];
+            ids?: string[];
+          };
+          if (Array.isArray(payload.entries) && Array.isArray(payload.ids)) {
+            setBlockedGameEntries(payload.entries);
+            setHiddenGameIds(payload.ids);
+            writeLocalBlockedText(payload.entries);
+          }
+        }
+      } catch {
+        // Local text storage already updated
+      }
+
+      showToast('차단된 게임을 목록에 복구했습니다.');
     },
-    [setHiddenGameIds, showToast],
+    [adminToolsVisible, setHiddenGameIds, showToast],
   );
 
   const handleHideGame = useCallback(
-    (gameId: string) => {
+    async (gameId: string) => {
+      if (!BLOCKED_ID_PATTERN.test(gameId)) return;
       if (hiddenGameIds.includes(gameId)) return;
       const target = dataset.games.find((g) => g.id === gameId);
-      setHiddenGameIds((prev) => [...prev, gameId]);
+      const cleanTitle = sanitizeBlockTitle(target ? target.title : '');
+
+      setHiddenGameIds((prev) => (prev.includes(gameId) ? prev : [...prev, gameId]));
+      setBlockedGameEntries((prev) => {
+        if (prev.some((e) => e.id === gameId)) return prev;
+        const next = [...prev, { id: gameId, title: cleanTitle }];
+        writeLocalBlockedText(next);
+        return next;
+      });
       setFilterSettings((prev) => ({ ...prev, cleanFilterEnabled: true }));
+
+      try {
+        const res = await fetch('/api/blocked-games', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Requested-With': 'SwitchCleanSale',
+          },
+          body: JSON.stringify({
+            id: gameId,
+            title: cleanTitle,
+          }),
+        });
+        const ct = res.headers.get('content-type') || '';
+        if (res.ok && ct.includes('application/json')) {
+          const payload = (await res.json()) as {
+            entries?: BlockedGameRecord[];
+            ids?: string[];
+          };
+          if (Array.isArray(payload.entries) && Array.isArray(payload.ids)) {
+            setBlockedGameEntries(payload.entries);
+            setHiddenGameIds(payload.ids);
+            writeLocalBlockedText(payload.entries);
+          }
+        }
+      } catch {
+        // Offline / static host: local text storage mirror already saved
+      }
+
       showToast(
-        `'${target ? target.title : '선택한 게임'}'을(를) 숨김 처리했습니다.`,
+        `'${cleanTitle || '선택한 게임'}'을(를) 차단 텍스트 저장소에 기록했습니다.`,
         'success',
-        {
-          label: '실행 취소',
-          onClick: () => handleUnhideGame(gameId),
-        },
+        adminToolsVisible
+          ? {
+              label: '실행 취소',
+              onClick: () => {
+                void handleUnhideGame(gameId);
+              },
+            }
+          : undefined,
       );
     },
-    [hiddenGameIds, dataset.games, setHiddenGameIds, setFilterSettings, showToast, handleUnhideGame],
+    [
+      adminToolsVisible,
+      hiddenGameIds,
+      dataset.games,
+      setHiddenGameIds,
+      setFilterSettings,
+      showToast,
+      handleUnhideGame,
+    ],
   );
 
   const handleToggleFavorite = useCallback(
@@ -603,10 +813,33 @@ export default function App() {
     [setFavoriteGameIds],
   );
 
-  const handleClearHiddenGames = useCallback(() => {
+  const handleClearHiddenGames = useCallback(async () => {
+    if (!adminToolsVisible) {
+      showToast(
+        '관리자 모드(스위치 알짜딜 10회 연속 클릭)에서만 차단을 해제할 수 있습니다.',
+        'error',
+      );
+      return;
+    }
+
     setHiddenGameIds([]);
-    showToast('개별 숨김 게임을 모두 복구했습니다.');
-  }, [setHiddenGameIds, showToast]);
+    setBlockedGameEntries([]);
+    writeLocalBlockedText([]);
+
+    try {
+      await fetch('/api/blocked-games?all=1', {
+        method: 'DELETE',
+        headers: {
+          'X-Requested-With': 'SwitchCleanSale',
+          'X-Admin-Unlock': '1',
+        },
+      });
+    } catch {
+      // Local text storage already cleared
+    }
+
+    showToast('차단된 게임을 모두 해제했습니다.');
+  }, [adminToolsVisible, setHiddenGameIds, showToast]);
 
   const handleImportSettings = useCallback(
     (backup: Partial<CleanSettingsBackup>) => {
@@ -618,6 +851,14 @@ export default function App() {
       }
       if (backup.hiddenGameIds) {
         setHiddenGameIds(backup.hiddenGameIds);
+        const importedEntries = backup.hiddenGameIds
+          .filter((id) => BLOCKED_ID_PATTERN.test(id))
+          .map((id) => {
+            const found = dataset.games.find((g) => g.id === id);
+            return { id, title: found ? sanitizeBlockTitle(found.title) : '' };
+          });
+        setBlockedGameEntries(importedEntries);
+        writeLocalBlockedText(importedEntries);
       }
       if (backup.favoriteGameIds) {
         setFavoriteGameIds(backup.favoriteGameIds);
@@ -630,6 +871,7 @@ export default function App() {
       }
     },
     [
+      dataset.games,
       setBlockedPublishers,
       setKeywordBlacklist,
       setHiddenGameIds,
@@ -638,13 +880,34 @@ export default function App() {
     ],
   );
 
-  const handleResetAllCleanRules = useCallback(() => {
+  const handleResetAllCleanRules = useCallback(async () => {
+    if (!adminToolsVisible) {
+      showToast(
+        '관리자 모드(스위치 알짜딜 10회 연속 클릭)에서만 초기화할 수 있습니다.',
+        'error',
+      );
+      return;
+    }
     setBlockedPublishers([]);
     setHiddenGameIds([]);
+    setBlockedGameEntries([]);
+    writeLocalBlockedText([]);
     setKeywordBlacklist(DEFAULT_KEYWORDS);
     setFilterSettings(DEFAULT_FILTER_SETTINGS);
+    try {
+      await fetch('/api/blocked-games?all=1', {
+        method: 'DELETE',
+        headers: {
+          'X-Requested-With': 'SwitchCleanSale',
+          'X-Admin-Unlock': '1',
+        },
+      });
+    } catch {
+      // Ignore network errors when offline
+    }
     showToast('차단 규칙과 필터 설정을 기본값으로 초기화했습니다.');
   }, [
+    adminToolsVisible,
     setBlockedPublishers,
     setHiddenGameIds,
     setKeywordBlacklist,
@@ -1017,8 +1280,8 @@ export default function App() {
                           item={item}
                           isFavorite={favoriteGameIds.includes(item.game.id)}
                           showAsHidden={false}
+                          isAdminUnlocked={adminToolsVisible}
                           onToggleFavorite={handleToggleFavorite}
-                          onBlockPublisher={handleBlockPublisher}
                           onUnblockPublisher={handleUnblockPublisher}
                           onHideGame={handleHideGame}
                           onUnhideGame={handleUnhideGame}
@@ -1049,7 +1312,9 @@ export default function App() {
                       필터로 숨겨진 게임 ({visibleHiddenGames.length}개)
                     </h2>
                     <p className="mt-0.5 text-xs text-[#6B7280] dark:text-[#9CA3AF]">
-                      카드 상단의 사유 뱃지(정가 미만 · 금지 키워드 · 차단 배급사 · 개별 숨김)를 클릭하면 즉시 해제하거나 복구할 수 있습니다.
+                      {adminToolsVisible
+                        ? '관리자 모드 활성화됨: 카드 상단 사유 뱃지 또는 [차단 해제] 버튼으로 즉시 복구할 수 있습니다.'
+                        : '개별 차단한 게임은 내부 텍스트 저장소에 보관되며, 관리자 모드에서만 차단을 해제할 수 있습니다.'}
                     </p>
                   </div>
                 </div>
@@ -1069,8 +1334,8 @@ export default function App() {
                             item={item}
                             isFavorite={favoriteGameIds.includes(item.game.id)}
                             showAsHidden={true}
+                            isAdminUnlocked={adminToolsVisible}
                             onToggleFavorite={handleToggleFavorite}
-                            onBlockPublisher={handleBlockPublisher}
                             onUnblockPublisher={handleUnblockPublisher}
                             onHideGame={handleHideGame}
                             onUnhideGame={handleUnhideGame}
@@ -1097,7 +1362,7 @@ export default function App() {
       <footer className="mt-12 border-t border-[#E5E7EB] py-6 dark:border-[#2A313C]">
         <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-2 px-4 text-xs text-[#6B7280] sm:flex-row sm:items-center sm:px-6 dark:text-[#9CA3AF]">
           <p>
-            스위치 알짜딜 · 업로드한 sales.json은 서버에 저장되어 모든 기기에서 함께 볼 수 있으며, 차단·키워드·찜 설정은 각 브라우저에 저장됩니다.
+            스위치 알짜딜 · 차단한 게임은 내부 텍스트 저장소(blocked-games.txt)에 보관되며, 차단 해제는 관리자 모드에서만 가능합니다.
           </p>
           {adminToolsVisible && (
             <button
@@ -1184,14 +1449,16 @@ export default function App() {
         </>
       )}
 
-      {/* Blocklist Manager Modal */}
+      {/* Blocklist Manager Modal (Admin-only) */}
       <BlockManagerModal
-        isOpen={isBlockModalOpen}
+        isOpen={isBlockModalOpen && adminToolsVisible}
         onClose={() => setIsBlockModalOpen(false)}
         allGames={dataset.games}
         blockedPublishers={blockedPublishers}
         keywordBlacklist={keywordBlacklist}
         hiddenGameIds={hiddenGameIds}
+        blockedGameEntries={blockedGameEntries}
+        blockedGamesRawText={blockedGamesRawText}
         favoriteGameIds={favoriteGameIds}
         filterSettings={filterSettings}
         onAddPublisher={handleBlockPublisher}

@@ -11,6 +11,13 @@ import {
   readSharedSales,
   writeSharedSales,
 } from './src/server/sharedSales.ts';
+import {
+  MAX_BLOCKED_BODY_BYTES,
+  addBlockedGame,
+  clearBlockedGames,
+  readBlockedGames,
+  removeBlockedGame,
+} from './src/server/blockedGames.ts';
 
 export default defineConfig(() => {
   return {
@@ -20,6 +27,124 @@ export default defineConfig(() => {
       {
         name: 'kr-eshop-live-price-api',
         configureServer(server) {
+          server.middlewares.use('/api/blocked-games', (req, res, next) => {
+            const setJson = () => res.setHeader('Content-Type', 'application/json');
+
+            if (req.method === 'GET') {
+              setJson();
+              res.end(JSON.stringify(readBlockedGames()));
+              return;
+            }
+
+            if (req.method === 'POST' || req.method === 'DELETE') {
+              const allowed = isSameOriginOrCustomHeader(
+                req.headers.origin,
+                req.headers.host,
+                typeof req.headers['x-forwarded-host'] === 'string'
+                  ? req.headers['x-forwarded-host']
+                  : undefined,
+                typeof req.headers['x-requested-with'] === 'string'
+                  ? req.headers['x-requested-with']
+                  : undefined,
+              );
+              if (!allowed) {
+                setJson();
+                res.statusCode = 403;
+                res.end(JSON.stringify({ error: '허용되지 않은 요청 출처입니다.' }));
+                return;
+              }
+            }
+
+            if (req.method === 'DELETE') {
+              setJson();
+              if (req.headers['x-admin-unlock'] !== '1') {
+                res.statusCode = 403;
+                res.end(
+                  JSON.stringify({ error: '관리자 모드에서만 차단을 해제할 수 있습니다.' }),
+                );
+                return;
+              }
+              try {
+                const parsedUrl = new URL(req.url || '/', 'http://localhost');
+                if (parsedUrl.searchParams.get('all') === '1') {
+                  res.end(JSON.stringify(clearBlockedGames()));
+                  return;
+                }
+                const id = parsedUrl.searchParams.get('id') || '';
+                res.end(JSON.stringify(removeBlockedGame(id)));
+              } catch (error) {
+                const err = error as Error;
+                res.statusCode = err.message === 'INVALID_ID' ? 400 : 500;
+                res.end(
+                  JSON.stringify({
+                    error:
+                      res.statusCode === 400
+                        ? '올바른 게임 ID가 아닙니다.'
+                        : '차단 해제 중 오류가 발생했습니다.',
+                  }),
+                );
+              }
+              return;
+            }
+
+            if (req.method === 'POST') {
+              const chunks: Buffer[] = [];
+              let totalBytes = 0;
+              let aborted = false;
+
+              req.on('data', (chunk: Buffer) => {
+                if (aborted) return;
+                totalBytes += chunk.length;
+                if (totalBytes > MAX_BLOCKED_BODY_BYTES) {
+                  aborted = true;
+                  setJson();
+                  res.statusCode = 413;
+                  res.end(JSON.stringify({ error: '요청 크기가 너무 큽니다.' }));
+                  req.destroy();
+                  return;
+                }
+                chunks.push(chunk);
+              });
+
+              req.on('end', () => {
+                if (aborted) return;
+                setJson();
+                try {
+                  const parsed: unknown = JSON.parse(
+                    Buffer.concat(chunks).toString('utf-8'),
+                  );
+                  const body =
+                    parsed && typeof parsed === 'object'
+                      ? (parsed as Record<string, unknown>)
+                      : {};
+                  res.end(JSON.stringify(addBlockedGame(body.id, body.title)));
+                } catch (error) {
+                  const err = error as Error;
+                  if (err.message === 'LIMIT_REACHED') {
+                    res.statusCode = 429;
+                    res.end(
+                      JSON.stringify({ error: '차단 목록 최대 한도에 도달했습니다.' }),
+                    );
+                    return;
+                  }
+                  res.statusCode =
+                    err.message === 'INVALID_ID' || err instanceof SyntaxError ? 400 : 500;
+                  res.end(
+                    JSON.stringify({
+                      error:
+                        res.statusCode === 400
+                          ? '올바른 게임 ID가 아닙니다.'
+                          : '차단 게임을 저장하지 못했습니다.',
+                    }),
+                  );
+                }
+              });
+              return;
+            }
+
+            return next();
+          });
+
           server.middlewares.use('/api/sales/shared', (req, res, next) => {
             const setJson = () => res.setHeader('Content-Type', 'application/json');
 

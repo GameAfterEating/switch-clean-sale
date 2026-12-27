@@ -28,7 +28,8 @@ const PAGE_CONCURRENCY = Math.max(1, Number(process.env.PAGE_CONCURRENCY) || 4);
 const PAGE_DELAY_MS = Math.max(50, Number(process.env.PAGE_DELAY_MS) || 220);
 const DETAIL_CONCURRENCY = Math.max(1, Number(process.env.DETAIL_CONCURRENCY) || 6);
 const DETAIL_DELAY_MS = Math.max(40, Number(process.env.DETAIL_DELAY_MS) || 100);
-const PUBLISHER_FETCH_LIMIT = Math.max(0, Number(process.env.PUBLISHER_FETCH_LIMIT ?? 4000));
+// 기본값 0: 상세 페이지 3,400건 개별 조회를 생략해 전체 동기화를 2~3분대로 빠르게 유지
+const PUBLISHER_FETCH_LIMIT = Math.max(0, Number(process.env.PUBLISHER_FETCH_LIMIT ?? 0));
 const PRICE_BATCH_SIZE = 50;
 const PRICE_DELAY_MS = Math.max(50, Number(process.env.PRICE_DELAY_MS) || 150);
 const MAX_PAGES_LIMIT = Math.max(1, Number(process.env.MAX_PAGES_LIMIT) || 300);

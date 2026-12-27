@@ -177,11 +177,11 @@ export function evaluateGame(
     });
   }
 
-  // 4) 개별 숨김 게임 체크
+  // 4) 개별 차단 게임 체크
   if (hiddenGameIds.includes(game.id)) {
     reasons.push({
       type: 'hiddenGame',
-      label: '개별 숨김',
+      label: '차단된 게임',
       value: game.id,
     });
   }

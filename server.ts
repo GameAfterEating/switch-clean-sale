@@ -10,13 +10,98 @@ import {
   readSharedSales,
   writeSharedSales,
 } from './src/server/sharedSales.ts';
+import {
+  MAX_BLOCKED_BODY_BYTES,
+  addBlockedGame,
+  clearBlockedGames,
+  readBlockedGames,
+  removeBlockedGame,
+} from './src/server/blockedGames.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 async function startServer() {
   const app = express();
+  app.use('/api/blocked-games', express.json({ limit: MAX_BLOCKED_BODY_BYTES }));
   app.use(express.json({ limit: MAX_SHARED_BODY_BYTES }));
+
+  app.get('/api/blocked-games', (_req, res) => {
+    res.json(readBlockedGames());
+  });
+
+  app.post('/api/blocked-games', (req, res) => {
+    const allowed = isSameOriginOrCustomHeader(
+      req.headers.origin,
+      req.headers.host,
+      typeof req.headers['x-forwarded-host'] === 'string'
+        ? req.headers['x-forwarded-host']
+        : undefined,
+      typeof req.headers['x-requested-with'] === 'string'
+        ? req.headers['x-requested-with']
+        : undefined,
+    );
+    if (!allowed) {
+      res.status(403).json({ error: '허용되지 않은 요청 출처입니다.' });
+      return;
+    }
+
+    try {
+      const body =
+        req.body && typeof req.body === 'object'
+          ? (req.body as Record<string, unknown>)
+          : {};
+      const snapshot = addBlockedGame(body.id, body.title);
+      res.json(snapshot);
+    } catch (error) {
+      const err = error as Error;
+      if (err.message === 'INVALID_ID') {
+        res.status(400).json({ error: '올바른 게임 ID가 아닙니다.' });
+        return;
+      }
+      if (err.message === 'LIMIT_REACHED') {
+        res.status(429).json({ error: '차단 목록 최대 한도에 도달했습니다.' });
+        return;
+      }
+      res.status(500).json({ error: '차단 게임을 저장하지 못했습니다.' });
+    }
+  });
+
+  app.delete('/api/blocked-games', (req, res) => {
+    const allowed = isSameOriginOrCustomHeader(
+      req.headers.origin,
+      req.headers.host,
+      typeof req.headers['x-forwarded-host'] === 'string'
+        ? req.headers['x-forwarded-host']
+        : undefined,
+      typeof req.headers['x-requested-with'] === 'string'
+        ? req.headers['x-requested-with']
+        : undefined,
+    );
+    if (!allowed || req.headers['x-admin-unlock'] !== '1') {
+      res.status(403).json({ error: '관리자 모드에서만 차단을 해제할 수 있습니다.' });
+      return;
+    }
+
+    try {
+      if (req.query.all === '1') {
+        res.json(clearBlockedGames());
+        return;
+      }
+      const id =
+        typeof req.query.id === 'string'
+          ? req.query.id
+          : (req.body as Record<string, unknown> | undefined)?.id;
+      res.json(removeBlockedGame(id));
+    } catch (error) {
+      const err = error as Error;
+      if (err.message === 'INVALID_ID') {
+        res.status(400).json({ error: '올바른 게임 ID가 아닙니다.' });
+        return;
+      }
+      res.status(500).json({ error: '차단 해제 중 오류가 발생했습니다.' });
+    }
+  });
 
   app.get('/api/sales/shared', (_req, res) => {
     const shared = readSharedSales();

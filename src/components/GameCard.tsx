@@ -2,8 +2,8 @@ import React from 'react';
 import {
   Ban,
   ExternalLink,
-  EyeOff,
   Heart,
+  Lock,
   RotateCcw,
 } from 'lucide-react';
 import { EvaluatedGame, HideReason } from '../types/game';
@@ -19,8 +19,8 @@ interface GameCardProps {
   item: EvaluatedGame;
   isFavorite: boolean;
   showAsHidden: boolean;
+  isAdminUnlocked: boolean;
   onToggleFavorite: (gameId: string) => void;
-  onBlockPublisher: (publisher: string) => void;
   onUnblockPublisher: (publisher: string) => void;
   onHideGame: (gameId: string) => void;
   onUnhideGame: (gameId: string) => void;
@@ -32,8 +32,8 @@ export const GameCard: React.FC<GameCardProps> = ({
   item,
   isFavorite,
   showAsHidden,
+  isAdminUnlocked,
   onToggleFavorite,
-  onBlockPublisher,
   onUnblockPublisher,
   onHideGame,
   onUnhideGame,
@@ -43,12 +43,14 @@ export const GameCard: React.FC<GameCardProps> = ({
   const { game, dDay, reasons } = item;
   const isSwitch2 = isSwitch2Game(game);
   const genericPublisher = isGenericPublisher(game.publisher);
+  const isGameBlocked = reasons.some((r) => r.type === 'hiddenGame');
   const isUrgent = dDay >= 0 && dDay <= 3;
   const isExpired = dDay < 0;
   const dDayLabel = formatDDayLabel(dDay);
 
   const handleReasonRestore = (reason: HideReason) => {
     if (reason.type === 'hiddenGame' && reason.value) {
+      if (!isAdminUnlocked) return;
       onUnhideGame(reason.value);
     } else if (reason.type === 'publisher' && reason.value) {
       onUnblockPublisher(reason.value);
@@ -111,18 +113,33 @@ export const GameCard: React.FC<GameCardProps> = ({
         {/* Filter reason strip when previewing hidden games */}
         {showAsHidden && reasons.length > 0 && (
           <div className="flex flex-wrap items-center gap-1.5 pb-0.5">
-            {reasons.map((reason, idx) => (
-              <button
-                key={`${reason.type}-${idx}`}
-                type="button"
-                onClick={() => handleReasonRestore(reason)}
-                title="클릭하여 이 필터 조건을 해제하거나 복구합니다"
-                className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-amber-500/40 bg-amber-100/80 px-2 py-0.5 text-[11px] font-medium text-amber-900 transition-colors hover:bg-amber-200 dark:border-amber-500/40 dark:bg-amber-900/40 dark:text-amber-200 dark:hover:bg-amber-800/60"
-              >
-                <RotateCcw className="h-2.5 w-2.5 shrink-0" />
-                <span>{reason.label}</span>
-              </button>
-            ))}
+            {reasons.map((reason, idx) => {
+              const isLockedBlock = reason.type === 'hiddenGame' && !isAdminUnlocked;
+              if (isLockedBlock) {
+                return (
+                  <span
+                    key={`${reason.type}-${idx}`}
+                    title="관리자 모드에서만 차단을 해제할 수 있습니다"
+                    className="inline-flex items-center gap-1 rounded-md border border-amber-500/40 bg-amber-100/70 px-2 py-0.5 text-[11px] font-medium text-amber-900 dark:border-amber-500/40 dark:bg-amber-900/35 dark:text-amber-200"
+                  >
+                    <Lock className="h-2.5 w-2.5 shrink-0" />
+                    <span>{reason.label}</span>
+                  </span>
+                );
+              }
+              return (
+                <button
+                  key={`${reason.type}-${idx}`}
+                  type="button"
+                  onClick={() => handleReasonRestore(reason)}
+                  title="클릭하여 이 필터 조건을 해제하거나 복구합니다"
+                  className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-amber-500/40 bg-amber-100/80 px-2 py-0.5 text-[11px] font-medium text-amber-900 transition-colors hover:bg-amber-200 dark:border-amber-500/40 dark:bg-amber-900/40 dark:text-amber-200 dark:hover:bg-amber-800/60"
+                >
+                  <RotateCcw className="h-2.5 w-2.5 shrink-0" />
+                  <span>{reason.label}</span>
+                </button>
+              );
+            })}
           </div>
         )}
 
@@ -133,19 +150,14 @@ export const GameCard: React.FC<GameCardProps> = ({
 
         {/* Clean unboxed metadata row */}
         <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-[#6B7280] dark:text-[#9CA3AF]">
-          <span
-            className={`truncate max-w-[140px] ${
-              genericPublisher ? 'text-[#9CA3AF] dark:text-[#6B7280]' : ''
-            }`}
-            title={
-              genericPublisher
-                ? '목록 수집 시 개별 배급사 정보가 포함되지 않은 항목입니다'
-                : game.publisher
-            }
-          >
-            {genericPublisher ? '배급사 미확인' : game.publisher}
-          </span>
-          <span aria-hidden="true">·</span>
+          {!genericPublisher && (
+            <>
+              <span className="truncate max-w-[150px]" title={game.publisher}>
+                {game.publisher}
+              </span>
+              <span aria-hidden="true">·</span>
+            </>
+          )}
           <span
             className={
               game.koreanSupport
@@ -176,7 +188,7 @@ export const GameCard: React.FC<GameCardProps> = ({
       </div>
 
       {/* Bottom Action Bar */}
-      <div className="grid grid-cols-[auto_1fr_auto_auto] items-center divide-x divide-[#F3F4F6] border-t border-[#E5E7EB] text-xs dark:divide-[#21262D] dark:border-[#2A313C]">
+      <div className="grid grid-cols-[auto_1fr_auto] items-center divide-x divide-[#F3F4F6] border-t border-[#E5E7EB] text-xs dark:divide-[#21262D] dark:border-[#2A313C]">
         {/* 찜하기 */}
         <button
           type="button"
@@ -192,57 +204,37 @@ export const GameCard: React.FC<GameCardProps> = ({
           <Heart className={`h-3.5 w-3.5 ${isFavorite ? 'fill-current' : ''}`} />
         </button>
 
-        {/* 배급사 숨김 / 해제 */}
-        {reasons.some((r) => r.type === 'publisher') ? (
-          <button
-            type="button"
-            onClick={() => onUnblockPublisher(game.publisher)}
-            className="flex h-9 cursor-pointer items-center justify-center gap-1 px-2 font-medium text-amber-700 transition-colors hover:bg-amber-100/70 whitespace-nowrap dark:text-amber-300 dark:hover:bg-amber-900/30"
-          >
-            <RotateCcw className="h-3 w-3 shrink-0" />
-            <span>배급사 복구</span>
-          </button>
-        ) : (
-          <button
-            type="button"
-            onClick={() => onBlockPublisher(game.publisher)}
-            title={
-              genericPublisher
-                ? '이 게임은 공통 표기(Nintendo eShop)로 되어 있어 개별 배급사 차단이 제한됩니다'
-                : `'${game.publisher}' 배급사의 모든 게임 숨기기`
-            }
-            className={`flex h-9 cursor-pointer items-center justify-center gap-1 px-2 transition-colors whitespace-nowrap ${
-              genericPublisher
-                ? 'text-[#9CA3AF] hover:bg-[#F3F4F6] hover:text-[#6B7280] dark:text-[#6B7280] dark:hover:bg-[#1F2630] dark:hover:text-[#9CA3AF]'
-                : 'text-[#6B7280] hover:bg-red-50 hover:text-[#DC2626] dark:text-[#9CA3AF] dark:hover:bg-red-950/30 dark:hover:text-[#F87171]'
-            }`}
-          >
-            <Ban className="h-3 w-3 shrink-0" />
-            <span>배급사 숨김</span>
-          </button>
-        )}
-
-        {/* 개별 게임 숨김 / 복구 */}
-        {reasons.some((r) => r.type === 'hiddenGame') ? (
-          <button
-            type="button"
-            onClick={() => onUnhideGame(game.id)}
-            title="이 게임 숨김 해제"
-            className="flex h-9 cursor-pointer items-center justify-center gap-1 px-2.5 font-medium text-amber-700 transition-colors hover:bg-amber-100/70 whitespace-nowrap dark:text-amber-300 dark:hover:bg-amber-900/30"
-          >
-            <RotateCcw className="h-3 w-3 shrink-0" />
-            <span>복구</span>
-          </button>
+        {/* 개별 게임 차단 / (관리자 전용) 차단 해제 */}
+        {isGameBlocked ? (
+          isAdminUnlocked ? (
+            <button
+              type="button"
+              onClick={() => onUnhideGame(game.id)}
+              title="이 게임 차단 해제 (관리자)"
+              className="flex h-9 cursor-pointer items-center justify-center gap-1.5 px-2.5 font-medium text-amber-700 transition-colors hover:bg-amber-100/70 whitespace-nowrap dark:text-amber-300 dark:hover:bg-amber-900/30"
+            >
+              <RotateCcw className="h-3 w-3 shrink-0" />
+              <span>차단 해제</span>
+            </button>
+          ) : (
+            <span
+              title="관리자 모드에서만 차단을 해제할 수 있습니다"
+              className="flex h-9 items-center justify-center gap-1.5 px-2.5 font-medium text-[#9CA3AF] select-none whitespace-nowrap dark:text-[#6B7280]"
+            >
+              <Lock className="h-3 w-3 shrink-0" />
+              <span>차단됨</span>
+            </span>
+          )
         ) : (
           <button
             type="button"
             onClick={() => onHideGame(game.id)}
-            aria-label="이 게임 숨김"
-            title="이 게임 숨김"
-            className="flex h-9 cursor-pointer items-center justify-center gap-1 px-2.5 text-[#6B7280] transition-colors hover:bg-[#F3F4F6] hover:text-[#111827] whitespace-nowrap dark:text-[#9CA3AF] dark:hover:bg-[#1F2630] dark:hover:text-white"
+            aria-label="이 게임 차단"
+            title="클릭 시 이 게임을 내부 텍스트 저장소에 차단 등록합니다"
+            className="flex h-9 cursor-pointer items-center justify-center gap-1.5 px-2.5 text-[#6B7280] transition-colors hover:bg-red-50 hover:text-[#DC2626] whitespace-nowrap dark:text-[#9CA3AF] dark:hover:bg-red-950/30 dark:hover:text-[#F87171]"
           >
-            <EyeOff className="h-3.5 w-3.5 shrink-0" />
-            <span className="sr-only sm:not-sr-only">숨김</span>
+            <Ban className="h-3 w-3 shrink-0" />
+            <span>게임 차단</span>
           </button>
         )}
 

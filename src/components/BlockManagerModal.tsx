@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   Ban,
   Download,
-  EyeOff,
+  FileText,
   Plus,
   RotateCcw,
   ShieldCheck,
@@ -14,7 +14,12 @@ import {
 import { CleanSettingsBackup, SaleGame } from '../types/game';
 import { isValidSettingsBackup } from '../utils/filters';
 
-type ModalTab = 'publishers' | 'keywords' | 'games' | 'backup';
+type ModalTab = 'games' | 'keywords' | 'publishers' | 'backup';
+
+export interface BlockedGameRecord {
+  id: string;
+  title: string;
+}
 
 interface BlockManagerModalProps {
   isOpen: boolean;
@@ -23,6 +28,8 @@ interface BlockManagerModalProps {
   blockedPublishers: string[];
   keywordBlacklist: string[];
   hiddenGameIds: string[];
+  blockedGameEntries: BlockedGameRecord[];
+  blockedGamesRawText: string;
   favoriteGameIds: string[];
   filterSettings: CleanSettingsBackup['filterSettings'];
   onAddPublisher: (publisher: string) => void;
@@ -44,6 +51,8 @@ export const BlockManagerModal: React.FC<BlockManagerModalProps> = ({
   blockedPublishers,
   keywordBlacklist,
   hiddenGameIds,
+  blockedGameEntries,
+  blockedGamesRawText,
   favoriteGameIds,
   filterSettings,
   onAddPublisher,
@@ -57,9 +66,10 @@ export const BlockManagerModal: React.FC<BlockManagerModalProps> = ({
   onResetAllCleanRules,
   onNotify,
 }) => {
-  const [activeTab, setActiveTab] = useState<ModalTab>('publishers');
+  const [activeTab, setActiveTab] = useState<ModalTab>('games');
   const [publisherInput, setPublisherInput] = useState('');
   const [keywordInput, setKeywordInput] = useState('');
+  const [showRawText, setShowRawText] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -73,14 +83,37 @@ export const BlockManagerModal: React.FC<BlockManagerModalProps> = ({
 
   if (!isOpen) return null;
 
+  const entryTitleById = new Map<string, string>();
+  for (const entry of blockedGameEntries) {
+    if (entry.title) {
+      entryTitleById.set(entry.id, entry.title);
+    }
+  }
+
   const hiddenGamesList = hiddenGameIds.map((id) => {
     const found = allGames.find((g) => g.id === id);
+    const savedTitle = entryTitleById.get(id);
     return {
       id,
-      title: found ? found.title : `알 수 없는 게임 (${id})`,
-      publisher: found ? found.publisher : '데이터에 없음',
+      title: found ? found.title : savedTitle || `게임 ID (${id})`,
+      inCurrentSale: Boolean(found),
     };
   });
+
+  const handleDownloadBlockedText = () => {
+    const blob = new Blob([blockedGamesRawText], {
+      type: 'text/plain;charset=utf-8',
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'blocked-games.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    onNotify('차단 게임 텍스트 파일(blocked-games.txt)을 다운로드했습니다.');
+  };
 
   const handleExportBackup = () => {
     const payload: CleanSettingsBackup = {
@@ -162,7 +195,7 @@ export const BlockManagerModal: React.FC<BlockManagerModalProps> = ({
               id="block-manager-title"
               className="text-base font-bold text-[#111827] dark:text-white"
             >
-              차단 관리
+              관리자 차단 관리
             </h2>
           </div>
           <button
@@ -180,8 +213,8 @@ export const BlockManagerModal: React.FC<BlockManagerModalProps> = ({
           {(
             [
               {
-                id: 'publishers',
-                label: `차단 배급사 (${blockedPublishers.length})`,
+                id: 'games',
+                label: `차단 게임 (${hiddenGameIds.length})`,
                 icon: Ban,
               },
               {
@@ -190,9 +223,9 @@ export const BlockManagerModal: React.FC<BlockManagerModalProps> = ({
                 icon: Tag,
               },
               {
-                id: 'games',
-                label: `숨김 게임 (${hiddenGameIds.length})`,
-                icon: EyeOff,
+                id: 'publishers',
+                label: `차단 배급사 (${blockedPublishers.length})`,
+                icon: ShieldCheck,
               },
               {
                 id: 'backup',
@@ -223,61 +256,91 @@ export const BlockManagerModal: React.FC<BlockManagerModalProps> = ({
 
         {/* Tab Content */}
         <div className="flex-1 overflow-y-auto p-5">
-          {activeTab === 'publishers' && (
+          {activeTab === 'games' && (
             <div className="space-y-4">
-              <form onSubmit={handleAddPublisherSubmit} className="flex gap-2">
-                <input
-                  type="text"
-                  value={publisherInput}
-                  onChange={(e) => setPublisherInput(e.target.value)}
-                  placeholder="차단할 배급사명 직접 입력..."
-                  className="h-9 flex-1 rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] px-3 text-sm text-[#111827] outline-none focus:border-[#E60012] dark:border-[#2A313C] dark:bg-[#0D1117] dark:text-[#F3F4F6]"
-                />
-                <button
-                  type="submit"
-                  className="inline-flex h-9 cursor-pointer items-center gap-1 rounded-lg bg-[#111827] px-3.5 text-xs font-medium text-white hover:bg-[#374151] whitespace-nowrap dark:bg-[#F3F4F6] dark:text-[#111827] dark:hover:bg-white"
-                >
-                  <Plus className="h-3.5 w-3.5" />
-                  <span>차단 추가</span>
-                </button>
-              </form>
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] px-3.5 py-2.5 dark:border-[#2A313C] dark:bg-[#0D1117]">
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]">
+                    내부 텍스트 저장소 (blocked-games.txt)
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-[#6B7280] dark:text-[#9CA3AF]">
+                    게임 카드에서 차단한 항목이 자동 기록되며, 관리자 모드에서만 해제할 수 있습니다.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setShowRawText((prev) => !prev)}
+                    className="inline-flex h-7.5 cursor-pointer items-center gap-1 rounded-md border border-[#E5E7EB] bg-white px-2.5 text-xs font-medium text-[#374151] transition-colors hover:bg-[#F3F4F6] whitespace-nowrap dark:border-[#374151] dark:bg-[#161B22] dark:text-[#D1D5DB] dark:hover:bg-[#1F2630]"
+                  >
+                    <FileText className="h-3 w-3" />
+                    <span>{showRawText ? '텍스트 닫기' : '텍스트 보기'}</span>
+                  </button>
+                  {hiddenGamesList.length > 0 && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={handleDownloadBlockedText}
+                        className="inline-flex h-7.5 cursor-pointer items-center gap-1 rounded-md border border-[#E5E7EB] bg-white px-2.5 text-xs font-medium text-[#374151] transition-colors hover:bg-[#F3F4F6] whitespace-nowrap dark:border-[#374151] dark:bg-[#161B22] dark:text-[#D1D5DB] dark:hover:bg-[#1F2630]"
+                      >
+                        <Download className="h-3 w-3" />
+                        <span>.txt 저장</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={onClearHiddenGames}
+                        className="inline-flex h-7.5 cursor-pointer items-center gap-1 rounded-md border border-red-200 bg-white px-2.5 text-xs font-medium text-[#DC2626] transition-colors hover:bg-red-50 whitespace-nowrap dark:border-red-900/60 dark:bg-[#161B22] dark:text-[#F87171] dark:hover:bg-red-950/40"
+                      >
+                        <RotateCcw className="h-3 w-3" />
+                        <span>전체 해제</span>
+                      </button>
+                    </>
+                  )}
+                </div>
+              </div>
 
-              {blockedPublishers.length === 0 ? (
+              {showRawText && (
+                <pre className="max-h-44 overflow-auto rounded-lg border border-[#E5E7EB] bg-[#0D1117] p-3 font-mono text-[11px] leading-relaxed text-[#E5E7EB] dark:border-[#2A313C]">
+                  {blockedGamesRawText.trim().length > 0
+                    ? blockedGamesRawText
+                    : '(저장된 차단 게임이 없습니다)'}
+                </pre>
+              )}
+
+              {hiddenGamesList.length === 0 ? (
                 <div className="rounded-lg border border-dashed border-[#D1D5DB] py-10 text-center text-sm text-[#6B7280] dark:border-[#374151] dark:text-[#9CA3AF]">
-                  차단된 배급사가 없습니다.
+                  차단된 게임이 없습니다.
                   <br />
                   <span className="mt-1 block text-xs">
-                    게임 카드 하단의 [배급사 숨김] 버튼을 누르면 즉시 추가됩니다.
+                    게임 카드 하단의 [게임 차단] 버튼을 누르면 텍스트 저장소에 즉시 추가됩니다.
                   </span>
                 </div>
               ) : (
                 <ul className="divide-y divide-[#F3F4F6] rounded-lg border border-[#E5E7EB] dark:divide-[#21262D] dark:border-[#2A313C]">
-                  {blockedPublishers.map((pub) => {
-                    const count = allGames.filter((g) => g.publisher === pub).length;
-                    return (
-                      <li
-                        key={pub}
-                        className="flex items-center justify-between gap-3 px-4 py-2.5 text-sm"
+                  {hiddenGamesList.map((g) => (
+                    <li
+                      key={g.id}
+                      className="flex items-center justify-between gap-3 px-4 py-2.5 text-sm"
+                    >
+                      <div className="min-w-0">
+                        <p className="truncate font-medium text-[#111827] dark:text-[#F3F4F6]">
+                          {g.title}
+                        </p>
+                        <p className="truncate font-mono text-[11px] text-[#6B7280] dark:text-[#9CA3AF]">
+                          ID: {g.id}
+                          {!g.inCurrentSale ? ' · 현재 세일 목록 외' : ''}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => onUnhideGame(g.id)}
+                        className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-[#E5E7EB] px-2.5 py-1 text-xs font-medium text-[#374151] transition-colors hover:bg-[#F3F4F6] whitespace-nowrap dark:border-[#374151] dark:text-[#D1D5DB] dark:hover:bg-[#1F2630]"
                       >
-                        <div className="min-w-0">
-                          <p className="truncate font-medium text-[#111827] dark:text-[#F3F4F6]">
-                            {pub}
-                          </p>
-                          <p className="text-xs text-[#6B7280] tabular-nums dark:text-[#9CA3AF]">
-                            현재 목록 내 게임 {count}개
-                          </p>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => onUnblockPublisher(pub)}
-                          className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-[#E5E7EB] px-2.5 py-1 text-xs font-medium text-[#374151] transition-colors hover:bg-[#F3F4F6] whitespace-nowrap dark:border-[#374151] dark:text-[#D1D5DB] dark:hover:bg-[#1F2630]"
-                        >
-                          <RotateCcw className="h-3 w-3" />
-                          <span>차단 해제</span>
-                        </button>
-                      </li>
-                    );
-                  })}
+                        <RotateCcw className="h-3 w-3" />
+                        <span>차단 해제</span>
+                      </button>
+                    </li>
+                  ))}
                 </ul>
               )}
             </div>
@@ -339,50 +402,61 @@ export const BlockManagerModal: React.FC<BlockManagerModalProps> = ({
             </div>
           )}
 
-          {activeTab === 'games' && (
+          {activeTab === 'publishers' && (
             <div className="space-y-4">
-              {hiddenGamesList.length > 0 && (
-                <div className="flex justify-end">
-                  <button
-                    type="button"
-                    onClick={onClearHiddenGames}
-                    className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-[#6B7280] hover:text-[#111827] dark:text-[#9CA3AF] dark:hover:text-white"
-                  >
-                    <RotateCcw className="h-3 w-3" />
-                    <span>숨김 게임 전체 복구</span>
-                  </button>
-                </div>
-              )}
+              <form onSubmit={handleAddPublisherSubmit} className="flex gap-2">
+                <input
+                  type="text"
+                  value={publisherInput}
+                  onChange={(e) => setPublisherInput(e.target.value)}
+                  placeholder="차단할 배급사명 직접 입력..."
+                  className="h-9 flex-1 rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] px-3 text-sm text-[#111827] outline-none focus:border-[#E60012] dark:border-[#2A313C] dark:bg-[#0D1117] dark:text-[#F3F4F6]"
+                />
+                <button
+                  type="submit"
+                  className="inline-flex h-9 cursor-pointer items-center gap-1 rounded-lg bg-[#111827] px-3.5 text-xs font-medium text-white hover:bg-[#374151] whitespace-nowrap dark:bg-[#F3F4F6] dark:text-[#111827] dark:hover:bg-white"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  <span>차단 추가</span>
+                </button>
+              </form>
 
-              {hiddenGamesList.length === 0 ? (
+              {blockedPublishers.length === 0 ? (
                 <div className="rounded-lg border border-dashed border-[#D1D5DB] py-10 text-center text-sm text-[#6B7280] dark:border-[#374151] dark:text-[#9CA3AF]">
-                  개별 숨김 처리한 게임이 없습니다.
+                  차단된 배급사가 없습니다.
+                  <br />
+                  <span className="mt-1 block text-xs">
+                    위 입력창에서 배급사명을 직접 추가해 차단할 수 있습니다.
+                  </span>
                 </div>
               ) : (
                 <ul className="divide-y divide-[#F3F4F6] rounded-lg border border-[#E5E7EB] dark:divide-[#21262D] dark:border-[#2A313C]">
-                  {hiddenGamesList.map((g) => (
-                    <li
-                      key={g.id}
-                      className="flex items-center justify-between gap-3 px-4 py-2.5 text-sm"
-                    >
-                      <div className="min-w-0">
-                        <p className="truncate font-medium text-[#111827] dark:text-[#F3F4F6]">
-                          {g.title}
-                        </p>
-                        <p className="text-xs text-[#6B7280] dark:text-[#9CA3AF]">
-                          {g.publisher}
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => onUnhideGame(g.id)}
-                        className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-[#E5E7EB] px-2.5 py-1 text-xs font-medium text-[#374151] hover:bg-[#F3F4F6] whitespace-nowrap dark:border-[#374151] dark:text-[#D1D5DB] dark:hover:bg-[#1F2630]"
+                  {blockedPublishers.map((pub) => {
+                    const count = allGames.filter((g) => g.publisher === pub).length;
+                    return (
+                      <li
+                        key={pub}
+                        className="flex items-center justify-between gap-3 px-4 py-2.5 text-sm"
                       >
-                        <RotateCcw className="h-3 w-3" />
-                        <span>복구</span>
-                      </button>
-                    </li>
-                  ))}
+                        <div className="min-w-0">
+                          <p className="truncate font-medium text-[#111827] dark:text-[#F3F4F6]">
+                            {pub}
+                          </p>
+                          <p className="text-xs text-[#6B7280] tabular-nums dark:text-[#9CA3AF]">
+                            현재 목록 내 게임 {count}개
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => onUnblockPublisher(pub)}
+                          className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-[#E5E7EB] px-2.5 py-1 text-xs font-medium text-[#374151] transition-colors hover:bg-[#F3F4F6] whitespace-nowrap dark:border-[#374151] dark:text-[#D1D5DB] dark:hover:bg-[#1F2630]"
+                        >
+                          <RotateCcw className="h-3 w-3" />
+                          <span>차단 해제</span>
+                        </button>
+                      </li>
+                    );
+                  })}
                 </ul>
               )}
             </div>
@@ -392,12 +466,12 @@ export const BlockManagerModal: React.FC<BlockManagerModalProps> = ({
             <div className="space-y-5">
               <div className="rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-4 dark:border-[#2A313C] dark:bg-[#0D1117]">
                 <h3 className="text-sm font-semibold text-[#111827] dark:text-white">
-                  현재 브라우저에 자동 저장된 설정
+                  현재 저장된 차단 및 필터 설정
                 </h3>
                 <p className="mt-1.5 text-xs leading-relaxed text-[#6B7280] tabular-nums dark:text-[#9CA3AF]">
-                  차단 배급사 {blockedPublishers.length}개 · 금지 키워드{' '}
-                  {keywordBlacklist.length}개 · 개별 숨김 게임{' '}
-                  {hiddenGameIds.length}개 · 찜한 게임 {favoriteGameIds.length}개
+                  차단 게임 {hiddenGameIds.length}개 · 금지 키워드{' '}
+                  {keywordBlacklist.length}개 · 차단 배급사{' '}
+                  {blockedPublishers.length}개 · 찜한 게임 {favoriteGameIds.length}개
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   <button
@@ -433,7 +507,7 @@ export const BlockManagerModal: React.FC<BlockManagerModalProps> = ({
                     차단 규칙 초기화
                   </h3>
                   <p className="mt-0.5 text-xs text-[#7F1D1D]/80 dark:text-[#FECACA]/75">
-                    차단 배급사·개별 숨김 목록을 비우고 금지 키워드와 필터를 기본값으로 되돌립니다.
+                    차단 게임·차단 배급사 목록을 비우고 금지 키워드와 필터를 기본값으로 되돌립니다.
                   </p>
                 </div>
                 <button
