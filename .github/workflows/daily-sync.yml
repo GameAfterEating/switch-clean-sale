@@ -20,7 +20,7 @@ jobs:
         with:
           node-version: '20'
 
-- name: Playwright 및 Chromium 설치
+      - name: Playwright 및 Chromium 설치
         run: |
           npm install --no-save --legacy-peer-deps playwright
           npx playwright install chromium --with-deps
