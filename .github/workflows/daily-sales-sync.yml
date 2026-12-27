@@ -2,8 +2,8 @@ name: Daily Switch eShop KR Sales Sync
 
 on:
   schedule:
-    # 매일 오전 6시 (한국 시간 KST, UTC+9) 자동 실행
-    - cron: '0 21 * * *'
+    # 매일 오전 3시 23분 (한국 시간 KST, UTC+9) 자동 실행 — 정각 혼잡 회피
+    - cron: '23 18 * * *'
   # GitHub Actions 탭에서 수동으로 즉시 실행 가능
   workflow_dispatch:
 
