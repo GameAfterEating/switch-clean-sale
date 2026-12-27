@@ -1,0 +1,6 @@
+{
+  "name": "스위치 알짜딜",
+  "description": "한국 닌텐도 스위치 e숍 양산형 게임을 4중 클린 필터로 걸러내고 알짜 할인 게임만 깔끔하게 보여주는 반응형 대시보드",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
