@@ -1,0 +1,50 @@
+name: Daily Switch eShop KR Sales Sync
+
+on:
+  schedule:
+    # 매일 오전 6시 (한국 시간 KST, UTC+9) 자동 실행
+    - cron: '0 21 * * *'
+  # GitHub Actions 탭에서 수동으로 즉시 실행 가능
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-sales-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Playwright and Chromium
+        run: |
+          npm install playwright --no-save
+          npx playwright install --with-deps chromium
+
+      - name: Sync Korean Nintendo eShop sales
+        run: node scripts/daily-sync-playwright.mjs --out public/sales.json
+
+      - name: Commit and push updated public/sales.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/sales.json
+          if git diff --cached --quiet; then
+            echo "No changes in public/sales.json"
+          else
+            git commit -m "chore: update public/sales.json ($(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M KST'))"
+            git push
+          fi

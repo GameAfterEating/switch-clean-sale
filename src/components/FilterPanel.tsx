@@ -34,6 +34,8 @@ interface FilterPanelProps {
   onRemoveKeyword: (keyword: string) => void;
   onResetKeywords: () => void;
   favoriteCount: number;
+  isFloating?: boolean;
+  onCloseFloating?: () => void;
 }
 
 export const FilterPanel: React.FC<FilterPanelProps> = ({
@@ -50,6 +52,8 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
   onRemoveKeyword,
   onResetKeywords,
   favoriteCount,
+  isFloating = false,
+  onCloseFloating,
 }) => {
   const [keywordsOpen, setKeywordsOpen] = useState(true);
   const [mobileExpanded, setMobileExpanded] = useState(true);
@@ -94,8 +98,26 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
   return (
     <section
       aria-label="필터 및 정렬"
-      className="rounded-xl border border-[#E5E7EB] bg-white dark:border-[#2A313C] dark:bg-[#161B22]"
+      className={`rounded-xl border border-[#E5E7EB] bg-white dark:border-[#2A313C] dark:bg-[#161B22] ${
+        isFloating ? 'shadow-2xl ring-1 ring-black/5 dark:ring-white/10' : ''
+      }`}
     >
+      {isFloating && onCloseFloating && (
+        <div className="flex items-center justify-between border-b border-[#E5E7EB] bg-[#F9FAFB] px-3.5 py-2 rounded-t-xl md:px-4 dark:border-[#2A313C] dark:bg-[#0D1117]">
+          <div className="flex items-center gap-1.5 text-xs font-bold text-[#111827] dark:text-white">
+            <SlidersHorizontal className="h-3.5 w-3.5 text-[#E60012]" />
+            <span>필터 · 검색</span>
+          </div>
+          <button
+            type="button"
+            onClick={onCloseFloating}
+            className="inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-[#6B7280] transition-colors hover:bg-[#E5E7EB]/60 hover:text-[#111827] dark:text-[#9CA3AF] dark:hover:bg-[#1F2630] dark:hover:text-white"
+          >
+            <span>접기</span>
+            <X className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      )}
       {/* Top Row: Search, Sort, Toggles */}
       <div className="flex flex-col gap-3 p-3.5 md:flex-row md:items-center md:justify-between md:p-4">
         <div className="relative flex-1 md:max-w-md">

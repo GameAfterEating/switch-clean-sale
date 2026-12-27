@@ -7,7 +7,12 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import { EvaluatedGame, HideReason } from '../types/game';
-import { formatDDayLabel, formatKRW, isSwitch2Game } from '../utils/filters';
+import {
+  formatDDayLabel,
+  formatKRW,
+  isGenericPublisher,
+  isSwitch2Game,
+} from '../utils/filters';
 import { GameCover } from './GameCover';
 
 interface GameCardProps {
@@ -37,6 +42,7 @@ export const GameCard: React.FC<GameCardProps> = ({
 }) => {
   const { game, dDay, reasons } = item;
   const isSwitch2 = isSwitch2Game(game);
+  const genericPublisher = isGenericPublisher(game.publisher);
   const isUrgent = dDay >= 0 && dDay <= 3;
   const isExpired = dDay < 0;
   const dDayLabel = formatDDayLabel(dDay);
@@ -127,8 +133,17 @@ export const GameCard: React.FC<GameCardProps> = ({
 
         {/* Clean unboxed metadata row */}
         <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-[#6B7280] dark:text-[#9CA3AF]">
-          <span className="truncate max-w-[140px]" title={game.publisher}>
-            {game.publisher}
+          <span
+            className={`truncate max-w-[140px] ${
+              genericPublisher ? 'text-[#9CA3AF] dark:text-[#6B7280]' : ''
+            }`}
+            title={
+              genericPublisher
+                ? '목록 수집 시 개별 배급사 정보가 포함되지 않은 항목입니다'
+                : game.publisher
+            }
+          >
+            {genericPublisher ? '배급사 미확인' : game.publisher}
           </span>
           <span aria-hidden="true">·</span>
           <span
@@ -191,8 +206,16 @@ export const GameCard: React.FC<GameCardProps> = ({
           <button
             type="button"
             onClick={() => onBlockPublisher(game.publisher)}
-            title={`'${game.publisher}' 배급사의 모든 게임 숨기기`}
-            className="flex h-9 cursor-pointer items-center justify-center gap-1 px-2 text-[#6B7280] transition-colors hover:bg-red-50 hover:text-[#DC2626] whitespace-nowrap dark:text-[#9CA3AF] dark:hover:bg-red-950/30 dark:hover:text-[#F87171]"
+            title={
+              genericPublisher
+                ? '이 게임은 공통 표기(Nintendo eShop)로 되어 있어 개별 배급사 차단이 제한됩니다'
+                : `'${game.publisher}' 배급사의 모든 게임 숨기기`
+            }
+            className={`flex h-9 cursor-pointer items-center justify-center gap-1 px-2 transition-colors whitespace-nowrap ${
+              genericPublisher
+                ? 'text-[#9CA3AF] hover:bg-[#F3F4F6] hover:text-[#6B7280] dark:text-[#6B7280] dark:hover:bg-[#1F2630] dark:hover:text-[#9CA3AF]'
+                : 'text-[#6B7280] hover:bg-red-50 hover:text-[#DC2626] dark:text-[#9CA3AF] dark:hover:bg-red-950/30 dark:hover:text-[#F87171]'
+            }`}
           >
             <Ban className="h-3 w-3 shrink-0" />
             <span>배급사 숨김</span>

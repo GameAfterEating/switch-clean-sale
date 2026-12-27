@@ -8,6 +8,7 @@ import {
   Moon,
   RotateCcw,
   ShieldCheck,
+  SlidersHorizontal,
   Sun,
   X,
   AlertCircle,
@@ -30,6 +31,7 @@ import {
   DEFAULT_KEYWORDS,
   EXTRA_DEFAULT_KEYWORDS_V2,
   evaluateGame,
+  isGenericPublisher,
   isValidSalesDataset,
   sortEvaluatedGames,
 } from './utils/filters';
@@ -50,6 +52,8 @@ const STORAGE_KEYS = {
 };
 
 const PAGE_SIZE = 48;
+const REMOTE_SALES_URL =
+  'https://raw.githubusercontent.com/GameAfterEating/switch-clean-sale/main/public/sales.json';
 
 interface ToastState {
   message: string;
@@ -96,12 +100,17 @@ export default function App() {
   const [showHiddenGames, setShowHiddenGames] = useState<boolean>(false);
   const [isBlockModalOpen, setIsBlockModalOpen] = useState<boolean>(false);
   const [isExtractModalOpen, setIsExtractModalOpen] = useState<boolean>(false);
+  const [adminToolsVisible, setAdminToolsVisible] = useState<boolean>(false);
+  const [isScrolledPastFilter, setIsScrolledPastFilter] = useState<boolean>(false);
+  const [isFloatingFilterOpen, setIsFloatingFilterOpen] = useState<boolean>(false);
   const [visibleCleanLimit, setVisibleCleanLimit] = useState<number>(PAGE_SIZE);
   const [visibleHiddenLimit, setVisibleHiddenLimit] = useState<number>(PAGE_SIZE);
   const [toast, setToast] = useState<ToastState | null>(null);
 
   const salesFileInputRef = useRef<HTMLInputElement>(null);
   const toastTimerRef = useRef<number | null>(null);
+  const inlineFilterRef = useRef<HTMLDivElement>(null);
+  const brandClickTimestampsRef = useRef<number[]>([]);
 
   // One-time merge of newly added default keywords ('sexy', 'dirty', '헨타이') for existing localStorage users
   useEffect(() => {
@@ -123,6 +132,47 @@ export default function App() {
       // Ignore storage access errors
     }
   }, [setKeywordBlacklist]);
+
+  // Clean up any accidentally saved generic placeholder publisher (e.g. 'Nintendo eShop')
+  useEffect(() => {
+    setBlockedPublishers((prev) => {
+      const cleaned = prev.filter((p) => !isGenericPublisher(p));
+      return cleaned.length === prev.length ? prev : cleaned;
+    });
+  }, [setBlockedPublishers]);
+
+  // Observe inline filter panel to collapse/show floating filter trigger when scrolled down
+  useEffect(() => {
+    const node = inlineFilterRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const scrolledPast = !entry.isIntersecting && entry.boundingClientRect.top < 56;
+        setIsScrolledPastFilter(scrolledPast);
+        if (!scrolledPast) {
+          setIsFloatingFilterOpen(false);
+        }
+      },
+      {
+        rootMargin: '-56px 0px 0px 0px',
+        threshold: 0,
+      },
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  // Close floating filter drawer on Escape key
+  useEffect(() => {
+    if (!isFloatingFilterOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsFloatingFilterOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isFloatingFilterOpen]);
 
   // Sync Tailwind dark mode class on <html>
   useEffect(() => {
@@ -154,9 +204,8 @@ export default function App() {
   const loadRemoteOrSampleSales = useCallback(
     async (isCancelled: () => boolean = () => false) => {
       try {
-        const res = await fetch('/sales.json', { cache: 'no-store' });
-        const contentType = res.headers.get('content-type') || '';
-        if (res.ok && contentType.includes('application/json')) {
+        const res = await fetch(REMOTE_SALES_URL, { cache: 'no-store' });
+        if (res.ok) {
           const parsed: unknown = await res.json();
           if (!isCancelled() && isValidSalesDataset(parsed)) {
             setDataset(parsed);
@@ -196,12 +245,28 @@ export default function App() {
     [],
   );
 
-  // Initial load: check server-shared sales.json first (synced across PC & phone), then static /sales.json, then local IndexedDB backup, then live API, else built-in verified dataset
+  // Initial load: fetch GitHub raw sales.json first, then fall back to server-shared / IndexedDB / live API / built-in snapshot
   useEffect(() => {
     let cancelled = false;
     async function loadInitialSales() {
       try {
-        // 1) Server-shared uploaded file (cross-device sync)
+        // 1) Remote GitHub raw sales.json (raw.githubusercontent.com returns text/plain, so parse JSON directly)
+        try {
+          const remoteRes = await fetch(REMOTE_SALES_URL, { cache: 'no-store' });
+          if (remoteRes.ok) {
+            const parsed: unknown = await remoteRes.json();
+            if (!cancelled && isValidSalesDataset(parsed)) {
+              setDataset(parsed);
+              setDataSourceLabel('server');
+              setUploadedFileName(null);
+              return;
+            }
+          }
+        } catch {
+          // Fall through to server-shared or local backup
+        }
+
+        // 2) Server-shared uploaded file (cross-device sync)
         try {
           const sharedRes = await fetch('/api/sales/shared', { cache: 'no-store' });
           const ct = sharedRes.headers.get('content-type') || '';
@@ -218,25 +283,7 @@ export default function App() {
               setDataset(payload.dataset);
               setDataSourceLabel('server-shared');
               setUploadedFileName(name);
-              // Keep local IndexedDB backup updated for offline resilience
               saveUploadedDataset(payload.dataset, name).catch(() => {});
-              return;
-            }
-          }
-        } catch {
-          // Fall through to static /sales.json or local backup
-        }
-
-        // 2) Static /sales.json (e.g., placed directly in web root / Synology Web Station)
-        try {
-          const staticRes = await fetch('/sales.json', { cache: 'no-store' });
-          const contentType = staticRes.headers.get('content-type') || '';
-          if (staticRes.ok && contentType.includes('application/json')) {
-            const parsed: unknown = await staticRes.json();
-            if (!cancelled && isValidSalesDataset(parsed)) {
-              setDataset(parsed);
-              setDataSourceLabel('server');
-              setUploadedFileName(null);
               return;
             }
           }
@@ -460,7 +507,10 @@ export default function App() {
 
   const handleUnblockPublisher = useCallback(
     (publisher: string) => {
-      setBlockedPublishers((prev) => prev.filter((p) => p !== publisher));
+      const normalized = publisher.trim().toLowerCase();
+      setBlockedPublishers((prev) =>
+        prev.filter((p) => p.trim().toLowerCase() !== normalized),
+      );
       showToast(`'${publisher}' 배급사 차단을 해제했습니다.`);
     },
     [setBlockedPublishers, showToast],
@@ -468,16 +518,53 @@ export default function App() {
 
   const handleBlockPublisher = useCallback(
     (publisher: string) => {
-      if (blockedPublishers.includes(publisher)) return;
-      setBlockedPublishers((prev) => [...prev, publisher]);
+      const trimmed = publisher.trim();
+      if (isGenericPublisher(trimmed)) {
+        showToast(
+          '현재 데이터에 개별 배급사 정보가 없는 게임(공통 표기)이라 배급사 단위 차단이 제한됩니다. [숨김] 버튼이나 금지 키워드를 사용해 주세요.',
+          'error',
+        );
+        return;
+      }
+      const normalized = trimmed.toLowerCase();
+      let alreadyBlocked = false;
+      setBlockedPublishers((prev) => {
+        if (prev.some((p) => p.trim().toLowerCase() === normalized)) {
+          alreadyBlocked = true;
+          return prev;
+        }
+        return [...prev, trimmed];
+      });
+      if (alreadyBlocked) return;
       setFilterSettings((prev) => ({ ...prev, cleanFilterEnabled: true }));
-      showToast(`'${publisher}' 배급사의 모든 게임을 숨겼습니다.`, 'success', {
+      showToast(`'${trimmed}' 배급사의 모든 게임을 숨기고 브라우저에 저장했습니다.`, 'success', {
         label: '실행 취소',
-        onClick: () => handleUnblockPublisher(publisher),
+        onClick: () => handleUnblockPublisher(trimmed),
       });
     },
-    [blockedPublishers, setBlockedPublishers, setFilterSettings, showToast, handleUnblockPublisher],
+    [setBlockedPublishers, setFilterSettings, showToast, handleUnblockPublisher],
   );
+
+  // Secret unlock: click '스위치 알짜딜' 10 times within 4 seconds to reveal/hide admin tools
+  const handleBrandClick = useCallback(() => {
+    const now = Date.now();
+    const recent = brandClickTimestampsRef.current.filter((ts) => now - ts <= 4000);
+    recent.push(now);
+    brandClickTimestampsRef.current = recent;
+
+    if (recent.length >= 10) {
+      brandClickTimestampsRef.current = [];
+      setAdminToolsVisible((prev) => {
+        const next = !prev;
+        showToast(
+          next
+            ? '숨겨진 관리 버튼(JSON 불러오기 · 차단 관리 · 추출 도우미)을 표시했습니다.'
+            : '관리 버튼을 다시 숨겼습니다.',
+        );
+        return next;
+      });
+    }
+  }, [showToast]);
 
   const handleUnhideGame = useCallback(
     (gameId: string) => {
@@ -685,8 +772,11 @@ export default function App() {
       {/* Sticky Top Header */}
       <header className="sticky top-0 z-30 border-b border-[#E5E7EB] bg-white/95 backdrop-blur-sm dark:border-[#2A313C] dark:bg-[#161B22]/95">
         <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6">
-          {/* Brand */}
-          <div className="flex items-center gap-2.5 min-w-0">
+          {/* Brand (10 clicks within 4s unlocks hidden admin buttons) */}
+          <div
+            onClick={handleBrandClick}
+            className="flex items-center gap-2.5 min-w-0 select-none"
+          >
             <span
               className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#E60012] text-xs font-bold text-white"
               aria-hidden="true"
@@ -707,29 +797,33 @@ export default function App() {
               onChange={handleSalesFileUpload}
               className="hidden"
             />
-            <button
-              type="button"
-              onClick={() => salesFileInputRef.current?.click()}
-              className="inline-flex h-8.5 cursor-pointer items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-2.5 text-xs font-medium text-[#111827] transition-colors hover:bg-[#F3F4F6] whitespace-nowrap shrink-0 sm:px-3 dark:border-[#2A313C] dark:bg-[#0D1117] dark:text-[#E5E7EB] dark:hover:bg-[#1F2630]"
-            >
-              <FileJson className="h-3.5 w-3.5 text-[#6B7280] dark:text-[#9CA3AF]" />
-              <span className="hidden sm:inline">JSON 파일 불러오기</span>
-              <span className="sm:hidden">JSON</span>
-            </button>
+            {adminToolsVisible && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => salesFileInputRef.current?.click()}
+                  className="inline-flex h-8.5 cursor-pointer items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-2.5 text-xs font-medium text-[#111827] transition-colors hover:bg-[#F3F4F6] whitespace-nowrap shrink-0 sm:px-3 dark:border-[#2A313C] dark:bg-[#0D1117] dark:text-[#E5E7EB] dark:hover:bg-[#1F2630]"
+                >
+                  <FileJson className="h-3.5 w-3.5 text-[#6B7280] dark:text-[#9CA3AF]" />
+                  <span className="hidden sm:inline">JSON 파일 불러오기</span>
+                  <span className="sm:hidden">JSON</span>
+                </button>
 
-            <button
-              type="button"
-              onClick={() => setIsBlockModalOpen(true)}
-              className="inline-flex h-8.5 cursor-pointer items-center gap-1.5 rounded-lg bg-[#111827] px-2.5 text-xs font-medium text-white transition-colors hover:bg-[#374151] whitespace-nowrap shrink-0 sm:px-3 dark:bg-[#F3F4F6] dark:text-[#111827] dark:hover:bg-white"
-            >
-              <ShieldCheck className="h-3.5 w-3.5" />
-              <span>차단 관리</span>
-              {managedBlockCount > 0 && (
-                <span className="tabular-nums text-white/80 dark:text-[#111827]/75">
-                  ({managedBlockCount})
-                </span>
-              )}
-            </button>
+                <button
+                  type="button"
+                  onClick={() => setIsBlockModalOpen(true)}
+                  className="inline-flex h-8.5 cursor-pointer items-center gap-1.5 rounded-lg bg-[#111827] px-2.5 text-xs font-medium text-white transition-colors hover:bg-[#374151] whitespace-nowrap shrink-0 sm:px-3 dark:bg-[#F3F4F6] dark:text-[#111827] dark:hover:bg-white"
+                >
+                  <ShieldCheck className="h-3.5 w-3.5" />
+                  <span>차단 관리</span>
+                  {managedBlockCount > 0 && (
+                    <span className="tabular-nums text-white/80 dark:text-[#111827]/75">
+                      ({managedBlockCount})
+                    </span>
+                  )}
+                </button>
+              </>
+            )}
 
             <button
               type="button"
@@ -764,7 +858,7 @@ export default function App() {
               마지막 업데이트 {dataset.updatedAt}
               {dataSourceLabel === 'live' && ' · e숍 실시간 가격'}
               {dataSourceLabel === 'sample' && ' · e숍 검증 가격'}
-              {dataSourceLabel === 'server' && ' · 서버 sales.json'}
+              {dataSourceLabel === 'server' && ' · GitHub 최신 데이터'}
               {dataSourceLabel === 'server-shared' &&
                 ` · 서버 공유됨${uploadedFileName ? ` (${uploadedFileName})` : ''}`}
               {dataSourceLabel === 'upload' &&
@@ -781,15 +875,17 @@ export default function App() {
                 <span>파일 해제</span>
               </button>
             )}
-            <button
-              type="button"
-              onClick={() => setIsExtractModalOpen(true)}
-              title="store.nintendo.co.kr 전체 세일 3,443건을 30초 만에 추출해 불러오는 방법"
-              className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-md border border-[#D1D5DB] bg-white px-2.5 text-xs font-medium text-[#374151] transition-colors hover:border-[#111827] hover:text-[#111827] whitespace-nowrap shrink-0 dark:border-[#374151] dark:bg-[#161B22] dark:text-[#D1D5DB] dark:hover:border-[#9CA3AF] dark:hover:text-white"
-            >
-              <Download className="h-3 w-3 shrink-0" />
-              <span>전체 추출 도우미</span>
-            </button>
+            {adminToolsVisible && (
+              <button
+                type="button"
+                onClick={() => setIsExtractModalOpen(true)}
+                title="store.nintendo.co.kr 전체 세일 3,443건을 30초 만에 추출해 불러오는 방법"
+                className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-md border border-[#D1D5DB] bg-white px-2.5 text-xs font-medium text-[#374151] transition-colors hover:border-[#111827] hover:text-[#111827] whitespace-nowrap shrink-0 dark:border-[#374151] dark:bg-[#161B22] dark:text-[#D1D5DB] dark:hover:border-[#9CA3AF] dark:hover:text-white"
+              >
+                <Download className="h-3 w-3 shrink-0" />
+                <span>전체 추출 도우미</span>
+              </button>
+            )}
             <span className="hidden text-[#D1D5DB] sm:inline dark:text-[#374151]" aria-hidden="true">
               |
             </span>
@@ -842,22 +938,24 @@ export default function App() {
           </button>
         </section>
 
-        {/* Filter & Clean Shield Controls */}
-        <FilterPanel
-          searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
-          filterSettings={filterSettings}
-          isCleanShieldActive={isCleanShieldActive}
-          cleanFilterEnabled={cleanFilterEnabled}
-          onToggleCleanShield={handleToggleCleanShield}
-          onUpdateFilters={handleUpdateFilters}
-          onResetFilters={handleResetFilters}
-          keywordBlacklist={keywordBlacklist}
-          onAddKeyword={handleAddKeyword}
-          onRemoveKeyword={handleRemoveKeyword}
-          onResetKeywords={handleResetKeywords}
-          favoriteCount={favoriteGameIds.length}
-        />
+        {/* Filter & Clean Shield Controls (inline at top; collapses automatically on scroll) */}
+        <div ref={inlineFilterRef}>
+          <FilterPanel
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
+            filterSettings={filterSettings}
+            isCleanShieldActive={isCleanShieldActive}
+            cleanFilterEnabled={cleanFilterEnabled}
+            onToggleCleanShield={handleToggleCleanShield}
+            onUpdateFilters={handleUpdateFilters}
+            onResetFilters={handleResetFilters}
+            keywordBlacklist={keywordBlacklist}
+            onAddKeyword={handleAddKeyword}
+            onRemoveKeyword={handleRemoveKeyword}
+            onResetKeywords={handleResetKeywords}
+            favoriteCount={favoriteGameIds.length}
+          />
+        </div>
 
         {/* Loading skeleton on initial fetch */}
         {isLoadingInitial ? (
@@ -1001,15 +1099,90 @@ export default function App() {
           <p>
             스위치 알짜딜 · 업로드한 sales.json은 서버에 저장되어 모든 기기에서 함께 볼 수 있으며, 차단·키워드·찜 설정은 각 브라우저에 저장됩니다.
           </p>
-          <button
-            type="button"
-            onClick={() => setIsBlockModalOpen(true)}
-            className="cursor-pointer font-medium text-[#374151] underline-offset-4 hover:underline dark:text-[#D1D5DB]"
-          >
-            차단 관리 및 백업
-          </button>
+          {adminToolsVisible && (
+            <button
+              type="button"
+              onClick={() => setIsBlockModalOpen(true)}
+              className="cursor-pointer font-medium text-[#374151] underline-offset-4 hover:underline dark:text-[#D1D5DB]"
+            >
+              차단 관리 및 백업
+            </button>
+          )}
         </div>
       </footer>
+
+      {/* Floating Filter Backdrop & Slide-Down Panel (when scrolled past inline filter) */}
+      {isScrolledPastFilter && (
+        <>
+          <div
+            aria-hidden="true"
+            onClick={() => setIsFloatingFilterOpen(false)}
+            className={`fixed inset-0 top-14 z-30 bg-black/25 backdrop-blur-[1px] transition-opacity duration-200 ${
+              isFloatingFilterOpen
+                ? 'opacity-100 pointer-events-auto'
+                : 'opacity-0 pointer-events-none'
+            }`}
+          />
+
+          <div
+            className={`fixed inset-x-0 top-14 z-40 px-4 pt-3 sm:px-6 transition-all duration-200 ease-out ${
+              isFloatingFilterOpen
+                ? 'translate-y-0 opacity-100 scale-100 pointer-events-auto'
+                : '-translate-y-4 opacity-0 scale-[0.98] pointer-events-none'
+            }`}
+          >
+            <div className="mx-auto max-h-[calc(100vh-5.5rem)] max-w-[1440px] overflow-y-auto rounded-xl">
+              <FilterPanel
+                searchQuery={searchQuery}
+                onSearchChange={setSearchQuery}
+                filterSettings={filterSettings}
+                isCleanShieldActive={isCleanShieldActive}
+                cleanFilterEnabled={cleanFilterEnabled}
+                onToggleCleanShield={handleToggleCleanShield}
+                onUpdateFilters={handleUpdateFilters}
+                onResetFilters={handleResetFilters}
+                keywordBlacklist={keywordBlacklist}
+                onAddKeyword={handleAddKeyword}
+                onRemoveKeyword={handleRemoveKeyword}
+                onResetKeywords={handleResetKeywords}
+                favoriteCount={favoriteGameIds.length}
+                isFloating={true}
+                onCloseFloating={() => setIsFloatingFilterOpen(false)}
+              />
+            </div>
+          </div>
+
+          {/* Floating Open / Close Toggle Button */}
+          <button
+            type="button"
+            onClick={() => setIsFloatingFilterOpen((prev) => !prev)}
+            aria-expanded={isFloatingFilterOpen}
+            aria-label={isFloatingFilterOpen ? '필터 및 검색 접기' : '필터 및 검색 열기'}
+            className={`fixed right-4 bottom-5 z-40 inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border px-4 text-xs font-semibold shadow-lg transition-all duration-200 hover:-translate-y-0.5 sm:right-6 ${
+              isFloatingFilterOpen
+                ? 'border-[#374151] bg-[#111827] text-white dark:border-[#D1D5DB] dark:bg-[#F3F4F6] dark:text-[#111827]'
+                : 'border-[#E60012] bg-[#E60012] text-white hover:bg-[#CC0010]'
+            }`}
+          >
+            {isFloatingFilterOpen ? (
+              <>
+                <X className="h-4 w-4 shrink-0" />
+                <span>필터 접기</span>
+              </>
+            ) : (
+              <>
+                <SlidersHorizontal className="h-4 w-4 shrink-0" />
+                <span>필터 · 검색</span>
+                {hasGeneralFilterActive && (
+                  <span className="rounded-full bg-white/20 px-1.5 py-0.5 text-[10px] font-bold">
+                    적용중
+                  </span>
+                )}
+              </>
+            )}
+          </button>
+        </>
+      )}
 
       {/* Blocklist Manager Modal */}
       <BlockManagerModal
@@ -1046,7 +1219,9 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed right-4 bottom-4 z-50 flex max-w-sm items-center gap-2.5 rounded-lg border border-[#E5E7EB] bg-[#111827] px-3.5 py-2.5 text-xs font-medium text-white shadow-lg dark:border-[#374151] dark:bg-[#F3F4F6] dark:text-[#111827]"
+          className={`fixed right-4 z-50 flex max-w-sm items-center gap-2.5 rounded-lg border border-[#E5E7EB] bg-[#111827] px-3.5 py-2.5 text-xs font-medium text-white shadow-lg transition-all dark:border-[#374151] dark:bg-[#F3F4F6] dark:text-[#111827] ${
+            isScrolledPastFilter ? 'bottom-20 sm:right-6' : 'bottom-4'
+          }`}
         >
           {toast.tone === 'error' ? (
             <AlertCircle className="h-4 w-4 shrink-0 text-[#F87171] dark:text-[#DC2626]" />

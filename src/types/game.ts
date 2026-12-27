@@ -20,8 +20,9 @@ export interface SalesDataset {
 export type SortOption =
   | 'endingSoon'
   | 'discountDesc'
-  | 'originalPriceDesc'
-  | 'salePriceAsc';
+  | 'salePriceDesc'
+  | 'salePriceAsc'
+  | 'originalPriceDesc';
 
 export interface FilterSettings {
   cleanFilterEnabled: boolean; // 저품질 게임 제외 일괄 토글 (기본값 true)

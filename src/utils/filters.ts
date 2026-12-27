@@ -38,6 +38,18 @@ export function isSwitch2Game(game: SaleGame): boolean {
   return false;
 }
 
+const GENERIC_PUBLISHERS = new Set([
+  '',
+  'nintendo eshop',
+  '배급사 미상',
+  '배급사 정보 없음',
+  'unknown',
+]);
+
+export function isGenericPublisher(publisher: string): boolean {
+  return GENERIC_PUBLISHERS.has(publisher.trim().toLowerCase());
+}
+
 export const DEFAULT_FILTER_SETTINGS: FilterSettings = {
   cleanFilterEnabled: true,
   minOriginalPrice: 10000,
@@ -73,8 +85,9 @@ export const MAX_SALE_PRICE_PRESETS = [
 export const SORT_OPTIONS: { label: string; value: SortOption }[] = [
   { label: '할인 마감 임박순 (D-day)', value: 'endingSoon' },
   { label: '할인율 높은순', value: 'discountDesc' },
+  { label: '가격 높은순 (할인가)', value: 'salePriceDesc' },
+  { label: '가격 낮은순 (할인가)', value: 'salePriceAsc' },
   { label: '정가 높은순 (대작 우선)', value: 'originalPriceDesc' },
-  { label: '할인가 낮은순', value: 'salePriceAsc' },
 ];
 
 export function formatKRW(amount: number): string {
@@ -151,8 +164,12 @@ export function evaluateGame(
     }
   }
 
-  // 3) 차단된 배급사 체크
-  if (blockedPublishers.includes(game.publisher)) {
+  // 3) 차단된 배급사 체크 (대소문자/공백 무시, 공통 기본 표기인 Nintendo eShop은 전체 숨김 방지)
+  const normalizedPub = game.publisher.trim().toLowerCase();
+  if (
+    !isGenericPublisher(game.publisher) &&
+    blockedPublishers.some((p) => p.trim().toLowerCase() === normalizedPub)
+  ) {
     reasons.push({
       type: 'publisher',
       label: '차단 배급사',
@@ -202,6 +219,11 @@ export function sortEvaluatedGames(
           return b.game.originalPrice - a.game.originalPrice;
         }
         return b.game.discountRate - a.game.discountRate;
+      case 'salePriceDesc':
+        if (b.game.salePrice !== a.game.salePrice) {
+          return b.game.salePrice - a.game.salePrice;
+        }
+        return b.game.originalPrice - a.game.originalPrice;
       case 'salePriceAsc':
         if (a.game.salePrice !== b.game.salePrice) {
           return a.game.salePrice - b.game.salePrice;

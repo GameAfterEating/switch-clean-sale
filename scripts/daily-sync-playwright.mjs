@@ -26,9 +26,39 @@ const PRICE_API_BASE_URL = 'https://api.ec.nintendo.com/v1/price';
 
 const PAGE_CONCURRENCY = Math.max(1, Number(process.env.PAGE_CONCURRENCY) || 4);
 const PAGE_DELAY_MS = Math.max(50, Number(process.env.PAGE_DELAY_MS) || 220);
+const DETAIL_CONCURRENCY = Math.max(1, Number(process.env.DETAIL_CONCURRENCY) || 6);
+const DETAIL_DELAY_MS = Math.max(40, Number(process.env.DETAIL_DELAY_MS) || 100);
+const PUBLISHER_FETCH_LIMIT = Math.max(0, Number(process.env.PUBLISHER_FETCH_LIMIT ?? 4000));
 const PRICE_BATCH_SIZE = 50;
 const PRICE_DELAY_MS = Math.max(50, Number(process.env.PRICE_DELAY_MS) || 150);
 const MAX_PAGES_LIMIT = Math.max(1, Number(process.env.MAX_PAGES_LIMIT) || 300);
+
+function loadCachedDetails(outputPath) {
+  const cache = {};
+  try {
+    if (!fs.existsSync(outputPath)) return cache;
+    const raw = JSON.parse(fs.readFileSync(outputPath, 'utf-8'));
+    if (Array.isArray(raw?.games)) {
+      for (const g of raw.games) {
+        if (
+          typeof g?.id === 'string' &&
+          typeof g?.publisher === 'string' &&
+          g.publisher.trim() &&
+          g.publisher.trim().toLowerCase() !== 'nintendo eshop'
+        ) {
+          cache[g.id] = {
+            publisher: g.publisher.trim(),
+            koreanSupport: typeof g.koreanSupport === 'boolean' ? g.koreanSupport : true,
+            genres: Array.isArray(g.genres) ? g.genres : undefined,
+          };
+        }
+      }
+    }
+  } catch {
+    // Ignore invalid existing file
+  }
+  return cache;
+}
 
 function parseOutputPath() {
   const args = process.argv.slice(2);
@@ -79,7 +109,7 @@ function sanitizeHttpUrl(raw) {
 /**
  * 1단계: Playwright 브라우저 세션 안에서 store.nintendo.co.kr/digital/sale 전체 페이지 수집
  */
-async function scrapeNintendoKrStore() {
+async function scrapeNintendoKrStore(cachedDetails = {}) {
   console.log('[1단계] Chromium 브라우저 시작 및 한국 닌텐도 스토어 접속 중...');
   const browser = await chromium.launch({
     headless: process.env.HEADLESS !== 'false',
@@ -118,7 +148,16 @@ async function scrapeNintendoKrStore() {
     console.log('[1단계] 스토어 접속 성공. 전체 세일 페이지 병렬 수집을 시작합니다...');
 
     const scraped = await page.evaluate(
-      async ({ baseUrl, concurrency, delayMs, maxPagesLimit }) => {
+      async ({
+        baseUrl,
+        concurrency,
+        delayMs,
+        detailConcurrency,
+        detailDelayMs,
+        maxPagesLimit,
+        cachedDetailMap,
+        publisherFetchLimit,
+      }) => {
         const parsePrice = (txt) =>
           Number(String(txt || '').replace(/[^\d]/g, '')) || 0;
 
@@ -266,22 +305,159 @@ async function scrapeNintendoKrStore() {
           await new Promise((r) => setTimeout(r, delayMs));
         }
 
+        const allGames = Array.from(map.values());
+
+        // 기존에 확보된 배급사·지원 언어·장르 캐시 적용
+        for (const g of allGames) {
+          const cached = cachedDetailMap[g.id];
+          if (g.publisher === 'Nintendo eShop' && cached?.publisher) {
+            g.publisher = cached.publisher;
+            if (typeof cached.koreanSupport === 'boolean') {
+              g.koreanSupport = cached.koreanSupport;
+            }
+            if (Array.isArray(cached.genres) && cached.genres.length > 0) {
+              const isSw2 = g.genres.includes('Nintendo Switch 2');
+              const mergedGenres = [...cached.genres];
+              if (isSw2 && !mergedGenres.includes('Nintendo Switch 2')) {
+                mergedGenres.unshift('Nintendo Switch 2');
+              }
+              g.genres = mergedGenres;
+            }
+          }
+        }
+
+        // 배급사가 아직 공통 표기('Nintendo eShop')인 항목은 상품 상세 페이지에서
+        // 한국 닌텐도 스토어(Magento 2)의 .publisher .product-attribute-val 등 실제 속성 추출
+        const extractDetailFromPage = (doc) => {
+          let publisher = '';
+          let koreanSupport = null;
+
+          // 1) 한국 닌텐도 스토어 공식 Magento 2 속성 셀렉터 우선 조회
+          const directPubNode = doc.querySelector(
+            '.publisher .product-attribute-val, .product-attribute.publisher .product-attribute-val, [class*="publisher"] .product-attribute-val, .product-attribute-publisher .product-attribute-val',
+          );
+          const directPub = cleanText(directPubNode);
+          if (directPub && directPub.length <= 80) {
+            publisher = directPub;
+          }
+
+          // 2) 일반 속성 행(메이커 / 발매원 / 배급사 / 판매원) 탐색
+          if (!publisher) {
+            const rows = doc.querySelectorAll(
+              '.product-attribute, tr, .product-attribute-list-item, .product-attribute-item, dl',
+            );
+            for (const row of rows) {
+              const labelNode = row.querySelector(
+                '.product-attribute-title, .product-attribute-label, th, dt, .attribute-label, .label, h3, strong',
+              );
+              const valNode = row.querySelector(
+                '.product-attribute-val, .product-attribute-value, td, dd, .attribute-value, .value',
+              );
+              const label = cleanText(labelNode);
+              if (
+                /메이커|배급사|발매원|판매원|제작사|퍼블리셔|소프트웨어\s*회사|publisher|manufacturer/i.test(
+                  label,
+                )
+              ) {
+                const val = cleanText(valNode);
+                if (val && val.length <= 80) {
+                  publisher = val;
+                  break;
+                }
+              }
+            }
+          }
+
+          // 3) JSON-LD fallback
+          if (!publisher) {
+            const ldScripts = doc.querySelectorAll('script[type="application/ld+json"]');
+            for (const sc of ldScripts) {
+              try {
+                const data = JSON.parse(sc.textContent || '');
+                const brand =
+                  (typeof data?.brand === 'string' ? data.brand : data?.brand?.name) ||
+                  (typeof data?.publisher === 'string' ? data.publisher : data?.publisher?.name);
+                if (typeof brand === 'string' && brand.trim() && brand.trim().length <= 80) {
+                  publisher = brand.trim();
+                  break;
+                }
+              } catch {
+                // Ignore malformed JSON-LD
+              }
+            }
+          }
+
+          // 4) 대응 언어에서 한국어 지원 여부 확인
+          const langNode = doc.querySelector(
+            '.supported_languages .product-attribute-val, .product-attribute.supported_languages .product-attribute-val, [class*="language"] .product-attribute-val',
+          );
+          const langText = cleanText(langNode);
+          if (langText) {
+            koreanSupport = /한국어|korean/i.test(langText);
+          }
+
+          return { publisher, koreanSupport };
+        };
+
+        const missingPublisherGames = allGames
+          .filter((g) => g.publisher === 'Nintendo eShop' && g.storeUrl)
+          .slice(0, publisherFetchLimit);
+
+        let enrichedPublisherCount = 0;
+        const samplePublishers = [];
+        for (let i = 0; i < missingPublisherGames.length; i += detailConcurrency) {
+          const chunk = missingPublisherGames.slice(i, i + detailConcurrency);
+          await Promise.all(
+            chunk.map(async (g) => {
+              try {
+                const res = await fetch(g.storeUrl, { credentials: 'include' });
+                if (!res.ok) return;
+                const html = await res.text();
+                const doc = new DOMParser().parseFromString(html, 'text/html');
+                const detail = extractDetailFromPage(doc);
+                if (
+                  detail.publisher &&
+                  detail.publisher.toLowerCase() !== 'nintendo eshop'
+                ) {
+                  g.publisher = detail.publisher;
+                  enrichedPublisherCount++;
+                  if (samplePublishers.length < 8 && !samplePublishers.includes(detail.publisher)) {
+                    samplePublishers.push(detail.publisher);
+                  }
+                }
+                if (typeof detail.koreanSupport === 'boolean') {
+                  g.koreanSupport = detail.koreanSupport;
+                }
+              } catch {
+                // Keep fallback publisher
+              }
+            }),
+          );
+          await new Promise((r) => setTimeout(r, detailDelayMs));
+        }
+
         return {
           totalCount,
           totalPages,
-          games: Array.from(map.values()),
+          enrichedPublisherCount,
+          samplePublishers,
+          games: allGames,
         };
       },
       {
         baseUrl: SALE_BASE_URL,
         concurrency: PAGE_CONCURRENCY,
         delayMs: PAGE_DELAY_MS,
+        detailConcurrency: DETAIL_CONCURRENCY,
+        detailDelayMs: DETAIL_DELAY_MS,
         maxPagesLimit: MAX_PAGES_LIMIT,
+        cachedDetailMap: cachedDetails,
+        publisherFetchLimit: PUBLISHER_FETCH_LIMIT,
       },
     );
 
     console.log(
-      `[1단계] 완료: 스토어 표기 ${scraped.totalCount}건 / ${scraped.totalPages}페이지에서 ${scraped.games.length}개 수집`,
+      `[1단계] 완료: 스토어 표기 ${scraped.totalCount}건 / ${scraped.totalPages}페이지에서 ${scraped.games.length}개 수집 (신규 배급사 확인 ${scraped.enrichedPublisherCount}개${scraped.samplePublishers.length ? ` · 예시: ${scraped.samplePublishers.join(', ')}` : ''})`,
     );
     return scraped.games;
   } finally {
@@ -415,8 +591,9 @@ function writeAtomicJson(targetPath, payload) {
 async function main() {
   const startedAt = Date.now();
   const outputPath = parseOutputPath();
+  const cachedDetails = loadCachedDetails(outputPath);
 
-  const scrapedGames = await scrapeNintendoKrStore();
+  const scrapedGames = await scrapeNintendoKrStore(cachedDetails);
   if (scrapedGames.length === 0) {
     throw new Error('스토어에서 수집된 게임이 0개입니다. 기존 sales.json을 덮어쓰지 않고 종료합니다.');
   }

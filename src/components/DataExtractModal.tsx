@@ -140,31 +140,20 @@ const BROWSER_EXTRACTOR_SCRIPT = `(async () => {
   }
 })();`;
 
-const PLAYWRIGHT_AUTOMATION_SCRIPT = `# 프로젝트에 포함된 완성본 스크립트: scripts/daily-sync-playwright.mjs
-# 1단계: Playwright(Chromium)로 store.nintendo.co.kr/digital/sale 전체 수집
-# 2단계: 닌텐도 공식 가격 API(api.ec.nintendo.com)로 정확한 가격·마감일(D-day) 동기화
+const PLAYWRIGHT_AUTOMATION_SCRIPT = `# 프로젝트에 자동화 파일 2개가 모두 포함되어 있습니다:
+# 1) scripts/daily-sync-playwright.mjs (스토어 전체 수집 + 공식 가격 API 마감일 동기화)
+# 2) .github/workflows/daily-sales-sync.yml (매일 06:00 KST 자동 실행 + public/sales.json 자동 커밋·푸시)
 
-# [로컬 PC / 시놀로지 Docker 실행]
+# [로컬 PC / 시놀로지 Docker 수동 실행]
 npm install -D playwright
 npx playwright install chromium
 node scripts/daily-sync-playwright.mjs --out public/sales.json
 
-# [GitHub Actions 매일 오전 6시(KST) 자동 실행 워크플로 예시]
-# .github/workflows/daily-sales-sync.yml
-name: Daily Switch eShop KR Sales Sync
-on:
-  schedule:
-    - cron: '0 21 * * *' # 매일 06:00 KST
-  workflow_dispatch:
-jobs:
-  sync:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: '22' }
-      - run: npm install playwright --no-save && npx playwright install chromium
-      - run: node scripts/daily-sync-playwright.mjs --out public/sales.json`;
+# [GitHub Actions 활성화 방법]
+# 1. 이 프로젝트를 GitHub 저장소에 푸시합니다.
+# 2. GitHub 저장소 -> Settings -> Actions -> General -> Workflow permissions에서
+#    "Read and write permissions"가 허용되어 있는지 확인합니다.
+# 3. Actions 탭 -> "Daily Switch eShop KR Sales Sync" -> "Run workflow"로 바로 테스트할 수 있습니다.`;
 
 export const DataExtractModal: React.FC<DataExtractModalProps> = ({
   isOpen,
