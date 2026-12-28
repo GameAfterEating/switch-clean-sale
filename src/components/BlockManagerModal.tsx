@@ -39,7 +39,10 @@ interface BlockManagerModalProps {
   onResetKeywords: () => void;
   onUnhideGame: (gameId: string) => void;
   onClearHiddenGames: () => void;
-  onImportSettings: (backup: Partial<CleanSettingsBackup>) => void;
+  onImportSettings: (
+    backup: Partial<CleanSettingsBackup>,
+    options?: { merge?: boolean },
+  ) => void;
   onResetAllCleanRules: () => void;
   onNotify: (msg: string, tone?: 'success' | 'error') => void;
 }
@@ -70,6 +73,7 @@ export const BlockManagerModal: React.FC<BlockManagerModalProps> = ({
   const [publisherInput, setPublisherInput] = useState('');
   const [keywordInput, setKeywordInput] = useState('');
   const [showRawText, setShowRawText] = useState(false);
+  const [mergeOnImport, setMergeOnImport] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -116,12 +120,21 @@ export const BlockManagerModal: React.FC<BlockManagerModalProps> = ({
   };
 
   const handleExportBackup = () => {
+    const entriesForExport = hiddenGameIds.map((id) => {
+      const found = allGames.find((g) => g.id === id);
+      const savedTitle = entryTitleById.get(id);
+      return {
+        id,
+        title: found ? found.title : savedTitle || '',
+      };
+    });
     const payload: CleanSettingsBackup = {
-      version: 1,
+      version: 2,
       exportedAt: new Date().toISOString(),
       blockedPublishers,
       keywordBlacklist,
       hiddenGameIds,
+      blockedGameEntries: entriesForExport,
       favoriteGameIds,
       filterSettings,
     };
@@ -150,8 +163,12 @@ export const BlockManagerModal: React.FC<BlockManagerModalProps> = ({
         onNotify('올바른 차단 설정 백업 JSON 형식이 아닙니다.', 'error');
         return;
       }
-      onImportSettings(parsed);
-      onNotify('백업 파일에서 차단 및 필터 설정을 복원했습니다.');
+      onImportSettings(parsed, { merge: mergeOnImport });
+      onNotify(
+        mergeOnImport
+          ? '백업 JSON의 차단·찜 목록을 현재 브라우저에 병합했습니다.'
+          : '백업 파일에서 차단 및 필터 설정을 복원했습니다.',
+      );
     } catch {
       onNotify('JSON 파일을 읽는 중 오류가 발생했습니다.', 'error');
     } finally {
@@ -261,10 +278,10 @@ export const BlockManagerModal: React.FC<BlockManagerModalProps> = ({
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] px-3.5 py-2.5 dark:border-[#2A313C] dark:bg-[#0D1117]">
                 <div className="min-w-0">
                   <p className="text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]">
-                    내부 텍스트 저장소 (blocked-games.txt)
+                    브라우저 저장소 (localStorage)
                   </p>
                   <p className="mt-0.5 text-[11px] text-[#6B7280] dark:text-[#9CA3AF]">
-                    게임 카드에서 차단한 항목이 자동 기록되며, 관리자 모드에서만 해제할 수 있습니다.
+                    이 브라우저에만 저장되며, JSON 백업으로 다른 브라우저·기기에 가져올 수 있습니다.
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-1.5">
@@ -274,10 +291,18 @@ export const BlockManagerModal: React.FC<BlockManagerModalProps> = ({
                     className="inline-flex h-7.5 cursor-pointer items-center gap-1 rounded-md border border-[#E5E7EB] bg-white px-2.5 text-xs font-medium text-[#374151] transition-colors hover:bg-[#F3F4F6] whitespace-nowrap dark:border-[#374151] dark:bg-[#161B22] dark:text-[#D1D5DB] dark:hover:bg-[#1F2630]"
                   >
                     <FileText className="h-3 w-3" />
-                    <span>{showRawText ? '텍스트 닫기' : '텍스트 보기'}</span>
+                    <span>{showRawText ? '목록 닫기' : '텍스트 보기'}</span>
                   </button>
                   {hiddenGamesList.length > 0 && (
                     <>
+                      <button
+                        type="button"
+                        onClick={handleExportBackup}
+                        className="inline-flex h-7.5 cursor-pointer items-center gap-1 rounded-md bg-[#111827] px-2.5 text-xs font-medium text-white transition-colors hover:bg-[#374151] whitespace-nowrap dark:bg-[#F3F4F6] dark:text-[#111827] dark:hover:bg-white"
+                      >
+                        <Download className="h-3 w-3" />
+                        <span>JSON 백업</span>
+                      </button>
                       <button
                         type="button"
                         onClick={handleDownloadBlockedText}
@@ -312,7 +337,7 @@ export const BlockManagerModal: React.FC<BlockManagerModalProps> = ({
                   차단된 게임이 없습니다.
                   <br />
                   <span className="mt-1 block text-xs">
-                    게임 카드 하단의 [게임 차단] 버튼을 누르면 텍스트 저장소에 즉시 추가됩니다.
+                    게임 카드 하단의 차단 버튼을 누르면 이 브라우저(localStorage)에 즉시 저장됩니다.
                   </span>
                 </div>
               ) : (
@@ -473,7 +498,19 @@ export const BlockManagerModal: React.FC<BlockManagerModalProps> = ({
                   {keywordBlacklist.length}개 · 차단 배급사{' '}
                   {blockedPublishers.length}개 · 찜한 게임 {favoriteGameIds.length}개
                 </p>
-                <div className="mt-4 flex flex-wrap gap-2">
+                <p className="mt-1 text-[11px] text-[#6B7280] dark:text-[#9CA3AF]">
+                  차단 게임 제목·ID, 금지 키워드, 차단 배급사, 찜 목록, 필터 설정을 JSON 파일로 내보내 다른 브라우저·PC·모바일에서 그대로 가져올 수 있습니다.
+                </p>
+                <label className="mt-3 inline-flex cursor-pointer items-center gap-2 text-xs text-[#374151] dark:text-[#D1D5DB]">
+                  <input
+                    type="checkbox"
+                    checked={mergeOnImport}
+                    onChange={(e) => setMergeOnImport(e.target.checked)}
+                    className="h-3.5 w-3.5 rounded border-[#D1D5DB] accent-[#E60012]"
+                  />
+                  <span>가져올 때 기존 차단·찜 목록과 병합하기 (체크 해제 시 덮어쓰기)</span>
+                </label>
+                <div className="mt-3 flex flex-wrap gap-2">
                   <button
                     type="button"
                     onClick={handleExportBackup}

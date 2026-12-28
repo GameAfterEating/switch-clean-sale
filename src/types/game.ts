@@ -47,14 +47,22 @@ export interface EvaluatedGame {
   isFilteredByCleanShield: boolean;
 }
 
+export interface BlockedGameEntry {
+  id: string;
+  title: string;
+}
+
 export interface CleanSettingsBackup {
   version: number;
   exportedAt: string;
   blockedPublishers: string[];
   keywordBlacklist: string[];
   hiddenGameIds: string[];
+  blockedGameEntries?: BlockedGameEntry[];
   favoriteGameIds: string[];
   filterSettings: FilterSettings;
 }
 
 export type ThemeMode = 'light' | 'dark';
+
+export type ViewMode = 'default' | 'grid3' | 'grid4';

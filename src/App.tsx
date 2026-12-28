@@ -5,11 +5,16 @@ import {
   Eye,
   EyeOff,
   FileJson,
+  Grid2x2,
+  Grid3x3,
+  Info,
+  LayoutGrid,
   Moon,
   RotateCcw,
   ShieldCheck,
   SlidersHorizontal,
   Sun,
+  Tag,
   X,
   AlertCircle,
 } from 'lucide-react';
@@ -18,16 +23,19 @@ import {
   BlockedGameRecord,
 } from './components/BlockManagerModal';
 import { DataExtractModal } from './components/DataExtractModal';
+import { DealsBriefingSection } from './components/DealsBriefingSection';
 import { FilterPanel } from './components/FilterPanel';
 import { GameCard } from './components/GameCard';
 import { InfiniteScrollSentinel } from './components/InfiniteScrollSentinel';
 import { SAMPLE_SALES_DATA } from './data/sampleSales';
+import { useIsMobile } from './hooks/useIsMobile';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import {
   CleanSettingsBackup,
   FilterSettings,
   SalesDataset,
   ThemeMode,
+  ViewMode,
 } from './types/game';
 import {
   DEFAULT_FILTER_SETTINGS,
@@ -35,6 +43,7 @@ import {
   EXTRA_DEFAULT_KEYWORDS_V2,
   evaluateGame,
   isGenericPublisher,
+  isPubliclySafeGame,
   isValidSalesDataset,
   sortEvaluatedGames,
 } from './utils/filters';
@@ -46,6 +55,7 @@ import {
 
 const STORAGE_KEYS = {
   theme: 'eshop_clean_theme',
+  viewMode: 'eshop_clean_view_mode',
   blockedPublishers: 'eshop_clean_blocked_publishers',
   keywordBlacklist: 'eshop_clean_keyword_blacklist',
   hiddenGameIds: 'eshop_clean_hidden_game_ids',
@@ -139,6 +149,11 @@ export default function App() {
     STORAGE_KEYS.theme,
     'light',
   );
+  const isMobile = useIsMobile();
+  const [viewMode, setViewMode] = useLocalStorage<ViewMode>(
+    STORAGE_KEYS.viewMode,
+    'default',
+  );
   const [blockedPublishers, setBlockedPublishers] = useLocalStorage<string[]>(
     STORAGE_KEYS.blockedPublishers,
     [],
@@ -173,6 +188,7 @@ export default function App() {
   const [showHiddenGames, setShowHiddenGames] = useState<boolean>(false);
   const [isBlockModalOpen, setIsBlockModalOpen] = useState<boolean>(false);
   const [isExtractModalOpen, setIsExtractModalOpen] = useState<boolean>(false);
+  const [isInfoMenuOpen, setIsInfoMenuOpen] = useState<boolean>(false);
   const [adminToolsVisible, setAdminToolsVisible] = useState<boolean>(false);
   const [isScrolledPastFilter, setIsScrolledPastFilter] = useState<boolean>(false);
   const [isFloatingFilterOpen, setIsFloatingFilterOpen] = useState<boolean>(false);
@@ -188,6 +204,7 @@ export default function App() {
   const salesFileInputRef = useRef<HTMLInputElement>(null);
   const toastTimerRef = useRef<number | null>(null);
   const inlineFilterRef = useRef<HTMLDivElement>(null);
+  const infoMenuRef = useRef<HTMLDivElement>(null);
   const brandClickTimestampsRef = useRef<number[]>([]);
 
   // One-time merge of newly added default keywords ('sexy', 'dirty', '헨타이') for existing localStorage users
@@ -219,43 +236,27 @@ export default function App() {
     });
   }, [setBlockedPublishers]);
 
-  // Sync blocked games from internal server text storage (data/blocked-games.txt) on mount
+  // Sync blocked games mirror text into localStorage whenever hiddenGameIds changes
   useEffect(() => {
-    let cancelled = false;
-    async function loadServerBlockedGames() {
-      try {
-        const res = await fetch('/api/blocked-games', { cache: 'no-store' });
-        const ct = res.headers.get('content-type') || '';
-        if (!res.ok || !ct.includes('application/json')) return;
-        const payload = (await res.json()) as {
-          ids?: unknown;
-          entries?: unknown;
-        };
-        if (cancelled || !Array.isArray(payload.entries)) return;
-        const sanitized: BlockedGameRecord[] = [];
-        const seen = new Set<string>();
-        for (const item of payload.entries) {
-          if (!item || typeof item !== 'object') continue;
-          const rec = item as Record<string, unknown>;
-          const id = typeof rec.id === 'string' ? rec.id.trim() : '';
-          const title =
-            typeof rec.title === 'string' ? sanitizeBlockTitle(rec.title) : '';
-          if (!BLOCKED_ID_PATTERN.test(id) || seen.has(id)) continue;
-          seen.add(id);
-          sanitized.push({ id, title });
+    setBlockedGameEntries((prev) => {
+      const existingById = new Map(prev.map((e) => [e.id, e]));
+      const next: BlockedGameRecord[] = [];
+      let changed = prev.length !== hiddenGameIds.length;
+      for (const id of hiddenGameIds) {
+        if (!BLOCKED_ID_PATTERN.test(id)) continue;
+        const found = existingById.get(id);
+        if (found) {
+          next.push(found);
+        } else {
+          changed = true;
+          next.push({ id, title: '' });
         }
-        setBlockedGameEntries(sanitized);
-        setHiddenGameIds(sanitized.map((e) => e.id));
-        writeLocalBlockedText(sanitized);
-      } catch {
-        // Offline / static host: keep localStorage text mirror
       }
-    }
-    loadServerBlockedGames();
-    return () => {
-      cancelled = true;
-    };
-  }, [setHiddenGameIds]);
+      if (!changed) return prev;
+      writeLocalBlockedText(next);
+      return next;
+    });
+  }, [hiddenGameIds]);
 
   // Observe inline filter panel to collapse/show floating filter trigger when scrolled down
   useEffect(() => {
@@ -289,6 +290,25 @@ export default function App() {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isFloatingFilterOpen]);
+
+  // Close header info menu on outside click or Escape key
+  useEffect(() => {
+    if (!isInfoMenuOpen) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (infoMenuRef.current && !infoMenuRef.current.contains(e.target as Node)) {
+        setIsInfoMenuOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsInfoMenuOpen(false);
+    };
+    window.addEventListener('mousedown', onPointerDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('mousedown', onPointerDown);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isInfoMenuOpen]);
 
   // Sync Tailwind dark mode class on <html>
   useEffect(() => {
@@ -686,7 +706,7 @@ export default function App() {
   }, [showToast]);
 
   const handleUnhideGame = useCallback(
-    async (gameId: string) => {
+    (gameId: string) => {
       if (!adminToolsVisible) {
         showToast(
           '관리자 모드(스위치 알짜딜 10회 연속 클릭)에서만 차단을 해제할 수 있습니다.',
@@ -702,40 +722,13 @@ export default function App() {
         return next;
       });
 
-      try {
-        const res = await fetch(
-          `/api/blocked-games?id=${encodeURIComponent(gameId)}`,
-          {
-            method: 'DELETE',
-            headers: {
-              'X-Requested-With': 'SwitchCleanSale',
-              'X-Admin-Unlock': '1',
-            },
-          },
-        );
-        const ct = res.headers.get('content-type') || '';
-        if (res.ok && ct.includes('application/json')) {
-          const payload = (await res.json()) as {
-            entries?: BlockedGameRecord[];
-            ids?: string[];
-          };
-          if (Array.isArray(payload.entries) && Array.isArray(payload.ids)) {
-            setBlockedGameEntries(payload.entries);
-            setHiddenGameIds(payload.ids);
-            writeLocalBlockedText(payload.entries);
-          }
-        }
-      } catch {
-        // Local text storage already updated
-      }
-
       showToast('차단된 게임을 목록에 복구했습니다.');
     },
     [adminToolsVisible, setHiddenGameIds, showToast],
   );
 
   const handleHideGame = useCallback(
-    async (gameId: string) => {
+    (gameId: string) => {
       if (!BLOCKED_ID_PATTERN.test(gameId)) return;
       if (hiddenGameIds.includes(gameId)) return;
       const target = dataset.games.find((g) => g.id === gameId);
@@ -750,43 +743,13 @@ export default function App() {
       });
       setFilterSettings((prev) => ({ ...prev, cleanFilterEnabled: true }));
 
-      try {
-        const res = await fetch('/api/blocked-games', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'X-Requested-With': 'SwitchCleanSale',
-          },
-          body: JSON.stringify({
-            id: gameId,
-            title: cleanTitle,
-          }),
-        });
-        const ct = res.headers.get('content-type') || '';
-        if (res.ok && ct.includes('application/json')) {
-          const payload = (await res.json()) as {
-            entries?: BlockedGameRecord[];
-            ids?: string[];
-          };
-          if (Array.isArray(payload.entries) && Array.isArray(payload.ids)) {
-            setBlockedGameEntries(payload.entries);
-            setHiddenGameIds(payload.ids);
-            writeLocalBlockedText(payload.entries);
-          }
-        }
-      } catch {
-        // Offline / static host: local text storage mirror already saved
-      }
-
       showToast(
-        `'${cleanTitle || '선택한 게임'}'을(를) 차단 텍스트 저장소에 기록했습니다.`,
+        `'${cleanTitle || '선택한 게임'}'을(를) 차단하고 브라우저에 저장했습니다.`,
         'success',
         adminToolsVisible
           ? {
               label: '실행 취소',
-              onClick: () => {
-                void handleUnhideGame(gameId);
-              },
+              onClick: () => handleUnhideGame(gameId),
             }
           : undefined,
       );
@@ -813,7 +776,7 @@ export default function App() {
     [setFavoriteGameIds],
   );
 
-  const handleClearHiddenGames = useCallback(async () => {
+  const handleClearHiddenGames = useCallback(() => {
     if (!adminToolsVisible) {
       showToast(
         '관리자 모드(스위치 알짜딜 10회 연속 클릭)에서만 차단을 해제할 수 있습니다.',
@@ -825,45 +788,83 @@ export default function App() {
     setHiddenGameIds([]);
     setBlockedGameEntries([]);
     writeLocalBlockedText([]);
-
-    try {
-      await fetch('/api/blocked-games?all=1', {
-        method: 'DELETE',
-        headers: {
-          'X-Requested-With': 'SwitchCleanSale',
-          'X-Admin-Unlock': '1',
-        },
-      });
-    } catch {
-      // Local text storage already cleared
-    }
-
     showToast('차단된 게임을 모두 해제했습니다.');
   }, [adminToolsVisible, setHiddenGameIds, showToast]);
 
   const handleImportSettings = useCallback(
-    (backup: Partial<CleanSettingsBackup>) => {
+    (
+      backup: Partial<CleanSettingsBackup>,
+      options?: { merge?: boolean },
+    ) => {
+      const merge = Boolean(options?.merge);
+      const uniqueStrings = (items: string[]) => Array.from(new Set(items));
+
       if (backup.blockedPublishers) {
-        setBlockedPublishers(backup.blockedPublishers);
+        const cleaned = backup.blockedPublishers.filter(
+          (p) => !isGenericPublisher(p),
+        );
+        setBlockedPublishers((prev) =>
+          merge ? uniqueStrings([...prev, ...cleaned]) : uniqueStrings(cleaned),
+        );
       }
+
       if (backup.keywordBlacklist) {
-        setKeywordBlacklist(backup.keywordBlacklist);
+        setKeywordBlacklist((prev) => {
+          if (!merge) return uniqueStrings(backup.keywordBlacklist ?? []);
+          const next = [...prev];
+          for (const kw of backup.keywordBlacklist ?? []) {
+            if (!next.some((existing) => existing.toLowerCase() === kw.toLowerCase())) {
+              next.push(kw);
+            }
+          }
+          return next;
+        });
       }
-      if (backup.hiddenGameIds) {
-        setHiddenGameIds(backup.hiddenGameIds);
-        const importedEntries = backup.hiddenGameIds
-          .filter((id) => BLOCKED_ID_PATTERN.test(id))
-          .map((id) => {
-            const found = dataset.games.find((g) => g.id === id);
-            return { id, title: found ? sanitizeBlockTitle(found.title) : '' };
+
+      if (backup.hiddenGameIds || backup.blockedGameEntries) {
+        const incomingTitleById = new Map<string, string>();
+        for (const entry of backup.blockedGameEntries ?? []) {
+          if (BLOCKED_ID_PATTERN.test(entry.id) && entry.title) {
+            incomingTitleById.set(entry.id, sanitizeBlockTitle(entry.title));
+          }
+        }
+        const incomingIds = uniqueStrings([
+          ...(backup.hiddenGameIds ?? []),
+          ...(backup.blockedGameEntries ?? []).map((e) => e.id),
+        ]).filter((id) => BLOCKED_ID_PATTERN.test(id));
+
+        const nextIds = merge
+          ? uniqueStrings([...hiddenGameIds, ...incomingIds])
+          : incomingIds;
+
+        setHiddenGameIds(nextIds);
+        setBlockedGameEntries((prev) => {
+          const prevTitleById = new Map(prev.map((e) => [e.id, e.title]));
+          const importedEntries = nextIds.map((id) => {
+            const incomingTitle = incomingTitleById.get(id);
+            const prevTitle = prevTitleById.get(id);
+            const catalogTitle = dataset.games.find((g) => g.id === id)?.title;
+            return {
+              id,
+              title: sanitizeBlockTitle(
+                incomingTitle || prevTitle || catalogTitle || '',
+              ),
+            };
           });
-        setBlockedGameEntries(importedEntries);
-        writeLocalBlockedText(importedEntries);
+          writeLocalBlockedText(importedEntries);
+          return importedEntries;
+        });
       }
+
       if (backup.favoriteGameIds) {
-        setFavoriteGameIds(backup.favoriteGameIds);
+        setFavoriteGameIds((prev) =>
+          merge
+            ? uniqueStrings([...prev, ...(backup.favoriteGameIds ?? [])])
+            : uniqueStrings(backup.favoriteGameIds ?? []),
+        );
       }
-      if (backup.filterSettings) {
+
+      if (backup.filterSettings && !merge) {
         setFilterSettings({
           ...DEFAULT_FILTER_SETTINGS,
           ...backup.filterSettings,
@@ -872,6 +873,7 @@ export default function App() {
     },
     [
       dataset.games,
+      hiddenGameIds,
       setBlockedPublishers,
       setKeywordBlacklist,
       setHiddenGameIds,
@@ -880,7 +882,7 @@ export default function App() {
     ],
   );
 
-  const handleResetAllCleanRules = useCallback(async () => {
+  const handleResetAllCleanRules = useCallback(() => {
     if (!adminToolsVisible) {
       showToast(
         '관리자 모드(스위치 알짜딜 10회 연속 클릭)에서만 초기화할 수 있습니다.',
@@ -894,17 +896,6 @@ export default function App() {
     writeLocalBlockedText([]);
     setKeywordBlacklist(DEFAULT_KEYWORDS);
     setFilterSettings(DEFAULT_FILTER_SETTINGS);
-    try {
-      await fetch('/api/blocked-games?all=1', {
-        method: 'DELETE',
-        headers: {
-          'X-Requested-With': 'SwitchCleanSale',
-          'X-Admin-Unlock': '1',
-        },
-      });
-    } catch {
-      // Ignore network errors when offline
-    }
     showToast('차단 규칙과 필터 설정을 기본값으로 초기화했습니다.');
   }, [
     adminToolsVisible,
@@ -920,7 +911,13 @@ export default function App() {
     showToast('정가 하한선을 전체(제한 없음)로 변경했습니다.');
   }, [setFilterSettings, showToast]);
 
-  // Evaluate 4-layer clean shield across entire dataset
+  // Always exclude adult/NSFW titles from public views (including hidden preview)
+  const safeCatalogGames = useMemo(
+    () => dataset.games.filter(isPubliclySafeGame),
+    [dataset.games],
+  );
+
+  // Evaluate 4-layer clean shield across safe dataset
   const {
     cleanGames,
     cleanHiddenGames,
@@ -928,7 +925,7 @@ export default function App() {
     visibleHiddenGames,
     hasGeneralFilterActive,
   } = useMemo(() => {
-    const evaluated = dataset.games.map((game) =>
+    const evaluated = safeCatalogGames.map((game) =>
       evaluateGame(
         game,
         filterSettings,
@@ -1025,30 +1022,41 @@ export default function App() {
     setVisibleHiddenLimit((prev) => prev + PAGE_SIZE);
   }, []);
 
-  const totalCount = dataset.games.length;
+  const totalCount = safeCatalogGames.length;
   const hiddenCount = cleanHiddenGames.length;
   const cleanCount = cleanGames.length;
   const managedBlockCount = blockedPublishers.length + hiddenGameIds.length;
+  const gridContainerClass =
+    viewMode === 'grid4'
+      ? 'grid grid-cols-4 gap-1.5 sm:gap-2.5 md:grid-cols-5 md:gap-3 xl:grid-cols-6'
+      : viewMode === 'grid3'
+        ? 'grid grid-cols-3 gap-1.5 sm:gap-2.5 md:grid-cols-4 md:gap-3.5 xl:grid-cols-5'
+        : 'grid grid-cols-3 gap-1.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4 md:gap-5';
 
   return (
     <div className="min-h-screen bg-[#F6F7F9] text-[#111827] transition-colors duration-200 dark:bg-[#0D1117] dark:text-[#F3F4F6]">
       {/* Sticky Top Header */}
       <header className="sticky top-0 z-30 border-b border-[#E5E7EB] bg-white/95 backdrop-blur-sm dark:border-[#2A313C] dark:bg-[#161B22]/95">
-        <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6">
+        <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-4 px-3 sm:px-6">
           {/* Brand (10 clicks within 4s unlocks hidden admin buttons) */}
           <div
             onClick={handleBrandClick}
             className="flex items-center gap-2.5 min-w-0 select-none"
           >
             <span
-              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#E60012] text-xs font-bold text-white"
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#111827] text-white dark:bg-[#F3F4F6] dark:text-[#111827]"
               aria-hidden="true"
             >
-              eS
+              <Tag className="h-3.5 w-3.5" />
             </span>
-            <h1 className="text-[17px] font-bold tracking-tight text-[#111827] whitespace-nowrap shrink-0 dark:text-white">
-              스위치 알짜딜
-            </h1>
+            <div className="flex items-baseline gap-1.5 min-w-0">
+              <h1 className="text-[17px] font-bold tracking-tight text-[#111827] whitespace-nowrap shrink-0 dark:text-white">
+                스위치 알짜딜
+              </h1>
+              <span className="hidden text-[11px] font-medium text-[#6B7280] whitespace-nowrap sm:inline dark:text-[#9CA3AF]">
+                비공식 큐레이션
+              </span>
+            </div>
           </div>
 
           {/* Actions */}
@@ -1088,6 +1096,66 @@ export default function App() {
               </>
             )}
 
+            {/* Always-reachable Policy & Info Dropdown */}
+            <div ref={infoMenuRef} className="relative">
+              <button
+                type="button"
+                onClick={() => setIsInfoMenuOpen((prev) => !prev)}
+                aria-expanded={isInfoMenuOpen}
+                aria-haspopup="menu"
+                aria-label="사이트 안내 및 개인정보처리방침"
+                className={`inline-flex h-8.5 cursor-pointer items-center gap-1 rounded-lg border px-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 sm:px-2.5 ${
+                  isInfoMenuOpen
+                    ? 'border-[#111827] bg-[#111827] text-white dark:border-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#111827]'
+                    : 'border-[#E5E7EB] bg-white text-[#4B5563] hover:bg-[#F3F4F6] hover:text-[#111827] dark:border-[#2A313C] dark:bg-[#0D1117] dark:text-[#D1D5DB] dark:hover:bg-[#1F2630] dark:hover:text-white'
+                }`}
+              >
+                <Info className="h-3.5 w-3.5 shrink-0" />
+                <span>안내</span>
+              </button>
+
+              {isInfoMenuOpen && (
+                <div
+                  role="menu"
+                  aria-label="사이트 안내 및 정책 메뉴"
+                  className="absolute right-0 mt-2 w-48 overflow-hidden rounded-xl border border-[#E5E7EB] bg-white py-1 shadow-lg dark:border-[#2A313C] dark:bg-[#161B22]"
+                >
+                  <a
+                    role="menuitem"
+                    href="/about.html"
+                    onClick={() => setIsInfoMenuOpen(false)}
+                    className="block px-3.5 py-2 text-xs font-medium text-[#374151] transition-colors hover:bg-[#F3F4F6] hover:text-[#111827] dark:text-[#D1D5DB] dark:hover:bg-[#1F2630] dark:hover:text-white"
+                  >
+                    사이트 소개
+                  </a>
+                  <a
+                    role="menuitem"
+                    href="/privacy.html"
+                    onClick={() => setIsInfoMenuOpen(false)}
+                    className="block px-3.5 py-2 text-xs font-semibold text-[#111827] transition-colors hover:bg-[#F3F4F6] hover:text-[#E60012] dark:text-white dark:hover:bg-[#1F2630] dark:hover:text-[#F87171]"
+                  >
+                    개인정보처리방침
+                  </a>
+                  <a
+                    role="menuitem"
+                    href="/terms.html"
+                    onClick={() => setIsInfoMenuOpen(false)}
+                    className="block px-3.5 py-2 text-xs font-medium text-[#374151] transition-colors hover:bg-[#F3F4F6] hover:text-[#111827] dark:text-[#D1D5DB] dark:hover:bg-[#1F2630] dark:hover:text-white"
+                  >
+                    이용약관 · 저작권 안내
+                  </a>
+                  <a
+                    role="menuitem"
+                    href="/contact.html"
+                    onClick={() => setIsInfoMenuOpen(false)}
+                    className="block px-3.5 py-2 text-xs font-medium text-[#374151] transition-colors hover:bg-[#F3F4F6] hover:text-[#111827] dark:text-[#D1D5DB] dark:hover:bg-[#1F2630] dark:hover:text-white"
+                  >
+                    문의 · 권리 요청
+                  </a>
+                </div>
+              )}
+            </div>
+
             <button
               type="button"
               onClick={() =>
@@ -1110,7 +1178,7 @@ export default function App() {
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto max-w-[1440px] space-y-4 px-4 py-5 sm:px-6 md:space-y-5 md:py-6">
+      <main className="mx-auto max-w-[1440px] space-y-4 px-3 py-4 sm:px-6 md:space-y-5 md:py-6">
         {/* Summary Bar */}
         <section
           aria-label="필터링 요약"
@@ -1119,9 +1187,9 @@ export default function App() {
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-2 text-sm">
             <span className="text-xs text-[#6B7280] tabular-nums dark:text-[#9CA3AF]">
               마지막 업데이트 {dataset.updatedAt}
-              {dataSourceLabel === 'live' && ' · e숍 실시간 가격'}
-              {dataSourceLabel === 'sample' && ' · e숍 검증 가격'}
-              {dataSourceLabel === 'server' && ' · GitHub 최신 데이터'}
+              {dataSourceLabel === 'live' && ' · 실시간 가격'}
+              {dataSourceLabel === 'sample' && ' · 검증 가격'}
+              {dataSourceLabel === 'server' && ' · 최신 데이터'}
               {dataSourceLabel === 'server-shared' &&
                 ` · 서버 공유됨${uploadedFileName ? ` (${uploadedFileName})` : ''}`}
               {dataSourceLabel === 'upload' &&
@@ -1142,7 +1210,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setIsExtractModalOpen(true)}
-                title="store.nintendo.co.kr 전체 세일 3,443건을 30초 만에 추출해 불러오는 방법"
+                title="전체 세일 목록 JSON 추출 가이드"
                 className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-md border border-[#D1D5DB] bg-white px-2.5 text-xs font-medium text-[#374151] transition-colors hover:border-[#111827] hover:text-[#111827] whitespace-nowrap shrink-0 dark:border-[#374151] dark:bg-[#161B22] dark:text-[#D1D5DB] dark:hover:border-[#9CA3AF] dark:hover:text-white"
               >
                 <Download className="h-3 w-3 shrink-0" />
@@ -1169,37 +1237,82 @@ export default function App() {
             </p>
           </div>
 
-          {/* Toggle Switch: Show Filtered/Hidden Games */}
-          <button
-            type="button"
-            role="switch"
-            aria-checked={showHiddenGames}
-            onClick={() => setShowHiddenGames((prev) => !prev)}
-            className="inline-flex cursor-pointer items-center gap-2.5 self-start lg:self-auto whitespace-nowrap shrink-0"
-          >
-            <span
-              className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
-                showHiddenGames
-                  ? 'bg-[#D97706]'
-                  : 'bg-[#D1D5DB] dark:bg-[#374151]'
-              }`}
+          <div className="flex flex-wrap items-center justify-between gap-3 sm:justify-start lg:justify-end">
+            {/* Grid Density Switcher (Default / 3 cols / 4 cols on mobile) */}
+            <div
+              role="group"
+              aria-label="보기 방식 선택"
+              className="inline-flex items-center rounded-lg border border-[#E5E7EB] bg-white p-0.5 dark:border-[#2A313C] dark:bg-[#161B22]"
+            >
+              {(
+                [
+                  { id: 'default', label: '기본', icon: LayoutGrid },
+                  { id: 'grid3', label: '3열', icon: Grid2x2 },
+                  { id: 'grid4', label: '4열', icon: Grid3x3 },
+                ] as const
+              ).map((opt) => {
+                const Icon = opt.icon;
+                const active = viewMode === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setViewMode(opt.id)}
+                    className={`inline-flex h-7 cursor-pointer items-center gap-1 rounded-md px-2 text-[11px] font-semibold transition-colors whitespace-nowrap ${
+                      active
+                        ? 'bg-[#111827] text-white dark:bg-[#F3F4F6] dark:text-[#111827]'
+                        : 'text-[#6B7280] hover:text-[#111827] dark:text-[#9CA3AF] dark:hover:text-white'
+                    }`}
+                  >
+                    <Icon className="h-3 w-3 shrink-0" />
+                    <span>{opt.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Toggle Switch: Show Filtered/Hidden Games */}
+            <button
+              type="button"
+              role="switch"
+              aria-checked={showHiddenGames}
+              onClick={() => setShowHiddenGames((prev) => !prev)}
+              className="inline-flex cursor-pointer items-center gap-2 whitespace-nowrap shrink-0"
             >
               <span
-                className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow-xs transition-transform ${
-                  showHiddenGames ? 'translate-x-4.5' : 'translate-x-1'
+                className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
+                  showHiddenGames
+                    ? 'bg-[#D97706]'
+                    : 'bg-[#D1D5DB] dark:bg-[#374151]'
                 }`}
-              />
-            </span>
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#374151] tabular-nums dark:text-[#D1D5DB]">
-              {showHiddenGames ? (
-                <Eye className="h-3.5 w-3.5 text-[#D97706] dark:text-[#FBBF24]" />
-              ) : (
-                <EyeOff className="h-3.5 w-3.5 text-[#6B7280] dark:text-[#9CA3AF]" />
-              )}
-              <span>필터로 숨겨진 게임 {hiddenCount}개 보기</span>
-            </span>
-          </button>
+              >
+                <span
+                  className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow-xs transition-transform ${
+                    showHiddenGames ? 'translate-x-4.5' : 'translate-x-1'
+                  }`}
+                />
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#374151] tabular-nums dark:text-[#D1D5DB]">
+                {showHiddenGames ? (
+                  <Eye className="h-3.5 w-3.5 text-[#D97706] dark:text-[#FBBF24]" />
+                ) : (
+                  <EyeOff className="h-3.5 w-3.5 text-[#6B7280] dark:text-[#9CA3AF]" />
+                )}
+                <span>숨김 {hiddenCount}개 보기</span>
+              </span>
+            </button>
+          </div>
         </section>
+
+        {/* Original editorial deals briefing */}
+        {!isLoadingInitial && (
+          <DealsBriefingSection
+            cleanGames={cleanGames}
+            hiddenCount={hiddenCount}
+            updatedAt={dataset.updatedAt}
+          />
+        )}
 
         {/* Filter & Clean Shield Controls (inline at top; collapses automatically on scroll) */}
         <div ref={inlineFilterRef}>
@@ -1222,17 +1335,16 @@ export default function App() {
 
         {/* Loading skeleton on initial fetch */}
         {isLoadingInitial ? (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 md:gap-5">
-            {Array.from({ length: 8 }).map((_, i) => (
+          <div className={gridContainerClass}>
+            {Array.from({ length: 12 }).map((_, i) => (
               <div
                 key={i}
                 className="overflow-hidden rounded-xl border border-[#E5E7EB] bg-white dark:border-[#2A313C] dark:bg-[#161B22]"
               >
                 <div className="aspect-video w-full animate-pulse bg-[#E5E7EB] dark:bg-[#21262D]" />
-                <div className="space-y-2.5 p-3.5">
-                  <div className="h-4 w-4/5 animate-pulse rounded bg-[#E5E7EB] dark:bg-[#21262D]" />
+                <div className="space-y-2 p-2.5">
+                  <div className="h-3 w-4/5 animate-pulse rounded bg-[#E5E7EB] dark:bg-[#21262D]" />
                   <div className="h-3 w-1/2 animate-pulse rounded bg-[#F3F4F6] dark:bg-[#1F2630]" />
-                  <div className="h-5 w-1/3 animate-pulse rounded bg-[#E5E7EB] dark:bg-[#21262D]" />
                 </div>
               </div>
             ))}
@@ -1271,7 +1383,7 @@ export default function App() {
                 </div>
               ) : (
                 <>
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 md:gap-5">
+                  <div className={gridContainerClass}>
                     {visibleCleanGames
                       .slice(0, visibleCleanLimit)
                       .map((item) => (
@@ -1281,6 +1393,8 @@ export default function App() {
                           isFavorite={favoriteGameIds.includes(item.game.id)}
                           showAsHidden={false}
                           isAdminUnlocked={adminToolsVisible}
+                          viewMode={viewMode}
+                          isMobile={isMobile}
                           onToggleFavorite={handleToggleFavorite}
                           onUnblockPublisher={handleUnblockPublisher}
                           onHideGame={handleHideGame}
@@ -1314,7 +1428,7 @@ export default function App() {
                     <p className="mt-0.5 text-xs text-[#6B7280] dark:text-[#9CA3AF]">
                       {adminToolsVisible
                         ? '관리자 모드 활성화됨: 카드 상단 사유 뱃지 또는 [차단 해제] 버튼으로 즉시 복구할 수 있습니다.'
-                        : '개별 차단한 게임은 내부 텍스트 저장소에 보관되며, 관리자 모드에서만 차단을 해제할 수 있습니다.'}
+                        : '개별 차단한 게임은 이 브라우저(localStorage)에 저장되며, 관리자 모드에서 해제하거나 JSON으로 백업·복원할 수 있습니다.'}
                     </p>
                   </div>
                 </div>
@@ -1325,7 +1439,7 @@ export default function App() {
                   </p>
                 ) : (
                   <>
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 md:gap-5">
+                    <div className={gridContainerClass}>
                       {visibleHiddenGames
                         .slice(0, visibleHiddenLimit)
                         .map((item) => (
@@ -1335,6 +1449,8 @@ export default function App() {
                             isFavorite={favoriteGameIds.includes(item.game.id)}
                             showAsHidden={true}
                             isAdminUnlocked={adminToolsVisible}
+                            viewMode={viewMode}
+                            isMobile={isMobile}
                             onToggleFavorite={handleToggleFavorite}
                             onUnblockPublisher={handleUnblockPublisher}
                             onHideGame={handleHideGame}
@@ -1358,21 +1474,49 @@ export default function App() {
         )}
       </main>
 
-      {/* Quiet Footer */}
-      <footer className="mt-12 border-t border-[#E5E7EB] py-6 dark:border-[#2A313C]">
-        <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-2 px-4 text-xs text-[#6B7280] sm:flex-row sm:items-center sm:px-6 dark:text-[#9CA3AF]">
-          <p>
-            스위치 알짜딜 · 차단한 게임은 내부 텍스트 저장소(blocked-games.txt)에 보관되며, 차단 해제는 관리자 모드에서만 가능합니다.
+      {/* Quiet Footer with Non-Official Disclaimer & Legal Links */}
+      <footer className="mt-12 border-t border-[#E5E7EB] bg-white/60 py-6 dark:border-[#2A313C] dark:bg-[#161B22]/60">
+        <div className="mx-auto max-w-[1440px] space-y-3 px-4 text-xs text-[#6B7280] sm:px-6 dark:text-[#9CA3AF]">
+          <p className="leading-relaxed">
+            스위치 알짜딜은 한국닌텐도㈜ 및 Nintendo와 제휴·승인 관계가 없는 비공식 할인 정보 큐레이션 사이트입니다. 모든 상표·게임 타이틀·이미지의 저작권은 각 권리사에 있으며, 표시 가격은 하루 1회 수집 기준 참고 정보입니다.
           </p>
-          {adminToolsVisible && (
-            <button
-              type="button"
-              onClick={() => setIsBlockModalOpen(true)}
-              className="cursor-pointer font-medium text-[#374151] underline-offset-4 hover:underline dark:text-[#D1D5DB]"
-            >
-              차단 관리 및 백업
-            </button>
-          )}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <nav aria-label="사이트 정책 및 안내" className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+              <a
+                href="/about.html"
+                className="font-medium text-[#374151] underline-offset-4 hover:text-[#E60012] hover:underline dark:text-[#D1D5DB] dark:hover:text-[#F87171]"
+              >
+                사이트 소개
+              </a>
+              <a
+                href="/privacy.html"
+                className="font-semibold text-[#111827] underline-offset-4 hover:text-[#E60012] hover:underline dark:text-white dark:hover:text-[#F87171]"
+              >
+                개인정보처리방침
+              </a>
+              <a
+                href="/terms.html"
+                className="font-medium text-[#374151] underline-offset-4 hover:text-[#E60012] hover:underline dark:text-[#D1D5DB] dark:hover:text-[#F87171]"
+              >
+                이용약관 · 저작권 안내
+              </a>
+              <a
+                href="/contact.html"
+                className="font-medium text-[#374151] underline-offset-4 hover:text-[#E60012] hover:underline dark:text-[#D1D5DB] dark:hover:text-[#F87171]"
+              >
+                문의 · 권리 요청
+              </a>
+            </nav>
+            {adminToolsVisible && (
+              <button
+                type="button"
+                onClick={() => setIsBlockModalOpen(true)}
+                className="cursor-pointer font-medium text-[#374151] underline-offset-4 hover:underline dark:text-[#D1D5DB]"
+              >
+                차단 관리 및 백업
+              </button>
+            )}
+          </div>
         </div>
       </footer>
 
@@ -1390,7 +1534,7 @@ export default function App() {
           />
 
           <div
-            className={`fixed inset-x-0 top-14 z-40 px-4 pt-3 sm:px-6 transition-all duration-200 ease-out ${
+            className={`fixed inset-x-0 top-14 z-40 px-3 pt-2 sm:px-6 sm:pt-3 transition-all duration-200 ease-out ${
               isFloatingFilterOpen
                 ? 'translate-y-0 opacity-100 scale-100 pointer-events-auto'
                 : '-translate-y-4 opacity-0 scale-[0.98] pointer-events-none'

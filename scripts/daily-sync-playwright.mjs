@@ -24,15 +24,48 @@ import { chromium } from 'playwright';
 const SALE_BASE_URL = 'https://store.nintendo.co.kr/digital/sale';
 const PRICE_API_BASE_URL = 'https://api.ec.nintendo.com/v1/price';
 
-const PAGE_CONCURRENCY = Math.max(1, Number(process.env.PAGE_CONCURRENCY) || 4);
-const PAGE_DELAY_MS = Math.max(50, Number(process.env.PAGE_DELAY_MS) || 220);
-const DETAIL_CONCURRENCY = Math.max(1, Number(process.env.DETAIL_CONCURRENCY) || 6);
-const DETAIL_DELAY_MS = Math.max(40, Number(process.env.DETAIL_DELAY_MS) || 100);
-// 기본값 0: 상세 페이지 3,400건 개별 조회를 생략해 전체 동기화를 2~3분대로 빠르게 유지
+const PAGE_CONCURRENCY = Math.max(1, Number(process.env.PAGE_CONCURRENCY) || 2);
+const PAGE_DELAY_MS = Math.max(100, Number(process.env.PAGE_DELAY_MS) || 400);
+const DETAIL_CONCURRENCY = Math.max(1, Number(process.env.DETAIL_CONCURRENCY) || 4);
+const DETAIL_DELAY_MS = Math.max(80, Number(process.env.DETAIL_DELAY_MS) || 200);
+// 기본값 0: 상세 페이지 3,400건 개별 조회를 생략해 서버 부하를 낮추고 동기화를 빠르게 유지
 const PUBLISHER_FETCH_LIMIT = Math.max(0, Number(process.env.PUBLISHER_FETCH_LIMIT ?? 0));
 const PRICE_BATCH_SIZE = 50;
-const PRICE_DELAY_MS = Math.max(50, Number(process.env.PRICE_DELAY_MS) || 150);
+const PRICE_DELAY_MS = Math.max(100, Number(process.env.PRICE_DELAY_MS) || 250);
 const MAX_PAGES_LIMIT = Math.max(1, Number(process.env.MAX_PAGES_LIMIT) || 300);
+
+// 광고 정책 및 건전성 보호를 위해 성인·선정적 키워드 포함 게임은 배포 데이터에서 원천 제외
+const PUBLIC_SAFETY_EXCLUDE_KEYWORDS = [
+  'hentai',
+  '헨타이',
+  'waifu',
+  'sexy',
+  '섹시',
+  'dirty',
+  'erotic',
+  '에로',
+  'porn',
+  'nsfw',
+  'nude',
+  'nudity',
+  'strip',
+  '스트립',
+  '야겜',
+  '성인용',
+  '18+',
+  '음란',
+  '비키니',
+  '란제리',
+  'panty',
+  'ecchi',
+  'fetish',
+];
+
+function isPubliclySafeTitle(title) {
+  if (!title || typeof title !== 'string') return false;
+  const lower = title.toLowerCase();
+  return !PUBLIC_SAFETY_EXCLUDE_KEYWORDS.some((kw) => lower.includes(kw));
+}
 
 function loadCachedDetails(outputPath) {
   const cache = {};
@@ -609,9 +642,12 @@ async function main() {
     priceMap,
   );
 
+  const safeGames = merged.filter((game) => isPubliclySafeTitle(game.title));
+  const safetyExcludedCount = merged.length - safeGames.length;
+
   const payload = {
     updatedAt: formatKstDateTime(Date.now()),
-    games: merged,
+    games: safeGames,
   };
 
   writeAtomicJson(outputPath, payload);
@@ -619,9 +655,10 @@ async function main() {
   const elapsedSec = ((Date.now() - startedAt) / 1000).toFixed(1);
   console.log(
     `[완료] ${outputPath} 저장 완료 (${elapsedSec}초 소요)\n` +
-      `  - 최종 세일 게임: ${merged.length}개\n` +
+      `  - 최종 세일 게임: ${safeGames.length}개\n` +
       `  - 공식 API 가격·마감일 동기화: ${apiSyncedCount}개\n` +
-      `  - 세일 종료 감지 제외: ${expiredSkippedCount}개`,
+      `  - 세일 종료 감지 제외: ${expiredSkippedCount}개\n` +
+      `  - 성인·선정적 키워드 원천 제외: ${safetyExcludedCount}개`,
   );
 }
 

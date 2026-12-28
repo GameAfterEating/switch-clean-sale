@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { FilterSettings, SortOption } from '../types/game';
 import {
+  DEFAULT_FILTER_SETTINGS,
   DISCOUNT_RATE_PRESETS,
   MAX_SALE_PRICE_PRESETS,
   ORIGINAL_PRICE_PRESETS,
@@ -56,7 +57,7 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
   onCloseFloating,
 }) => {
   const [keywordsOpen, setKeywordsOpen] = useState(true);
-  const [mobileExpanded, setMobileExpanded] = useState(true);
+  const [mobileExpanded, setMobileExpanded] = useState(false);
   const [keywordInput, setKeywordInput] = useState('');
   const [priceInput, setPriceInput] = useState(
     filterSettings.minOriginalPrice > 0
@@ -95,6 +96,13 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
       (p) => p.value === filterSettings.minOriginalPrice,
     );
 
+  const activeDetailCount =
+    (filterSettings.minOriginalPrice !== DEFAULT_FILTER_SETTINGS.minOriginalPrice
+      ? 1
+      : 0) +
+    (filterSettings.minDiscountRate > 0 ? 1 : 0) +
+    (filterSettings.maxSalePrice > 0 ? 1 : 0);
+
   return (
     <section
       aria-label="필터 및 정렬"
@@ -103,7 +111,7 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
       }`}
     >
       {isFloating && onCloseFloating && (
-        <div className="flex items-center justify-between border-b border-[#E5E7EB] bg-[#F9FAFB] px-3.5 py-2 rounded-t-xl md:px-4 dark:border-[#2A313C] dark:bg-[#0D1117]">
+        <div className="flex items-center justify-between rounded-t-xl border-b border-[#E5E7EB] bg-[#F9FAFB] px-3 py-1.5 md:px-4 md:py-2 dark:border-[#2A313C] dark:bg-[#0D1117]">
           <div className="flex items-center gap-1.5 text-xs font-bold text-[#111827] dark:text-white">
             <SlidersHorizontal className="h-3.5 w-3.5 text-[#E60012]" />
             <span>필터 · 검색</span>
@@ -118,37 +126,59 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
           </button>
         </div>
       )}
-      {/* Top Row: Search, Sort, Toggles */}
-      <div className="flex flex-col gap-3 p-3.5 md:flex-row md:items-center md:justify-between md:p-4">
-        <div className="relative flex-1 md:max-w-md">
-          <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#9CA3AF]" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="게임 제목 또는 배급사 검색..."
-            className="h-9 w-full rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] pr-8 pl-9 text-sm text-[#111827] placeholder-[#9CA3AF] transition-colors outline-none focus:border-[#E60012] focus:bg-white dark:border-[#2A313C] dark:bg-[#0D1117] dark:text-[#F3F4F6] dark:focus:border-[#F87171]"
-          />
-          {searchQuery && (
-            <button
-              type="button"
-              onClick={() => onSearchChange('')}
-              aria-label="검색어 지우기"
-              className="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer text-[#9CA3AF] hover:text-[#111827] dark:hover:text-white"
-            >
-              <X className="h-3.5 w-3.5" />
-            </button>
-          )}
+      {/* Top Row: Search, Sort, Toggles (compact 2-line bar on mobile; full layout on md+) */}
+      <div className="flex flex-col gap-2 p-2.5 md:flex-row md:items-center md:justify-between md:gap-3 md:p-4">
+        <div className="flex items-center gap-1.5 md:flex-1 md:max-w-md">
+          <div className="relative min-w-0 flex-1">
+            <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#9CA3AF] md:left-3 md:h-4 md:w-4" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => onSearchChange(e.target.value)}
+              placeholder="게임 제목·배급사 검색..."
+              className="h-8 w-full rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] pr-7 pl-8 text-xs text-[#111827] placeholder-[#9CA3AF] transition-colors outline-none focus:border-[#E60012] focus:bg-white md:h-9 md:pr-8 md:pl-9 md:text-sm dark:border-[#2A313C] dark:bg-[#0D1117] dark:text-[#F3F4F6] dark:focus:border-[#F87171]"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => onSearchChange('')}
+                aria-label="검색어 지우기"
+                className="absolute top-1/2 right-2 -translate-y-1/2 cursor-pointer text-[#9CA3AF] hover:text-[#111827] md:right-2.5 dark:hover:text-white"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
+
+          {/* 모바일 접기/펼치기 (검색창 우측 1줄 배치) */}
+          <button
+            type="button"
+            onClick={() => setMobileExpanded((prev) => !prev)}
+            aria-expanded={mobileExpanded}
+            className={`inline-flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-lg border px-2.5 text-[11px] font-semibold transition-colors whitespace-nowrap md:hidden ${
+              mobileExpanded || activeDetailCount > 0
+                ? 'border-[#111827] bg-[#111827] text-white dark:border-[#F3F4F6] dark:bg-[#F3F4F6] dark:text-[#111827]'
+                : 'border-[#E5E7EB] bg-white text-[#374151] dark:border-[#2A313C] dark:bg-[#0D1117] dark:text-[#D1D5DB]'
+            }`}
+          >
+            <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" />
+            <span>{mobileExpanded ? '접기' : '필터'}</span>
+            {!mobileExpanded && activeDetailCount > 0 && (
+              <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#E60012] px-1 text-[10px] font-bold leading-none text-white tabular-nums">
+                {activeDetailCount}
+              </span>
+            )}
+          </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex items-center gap-1.5 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-wrap md:gap-2 md:overflow-visible">
           {/* 저품질 게임 제외 원클릭 토글 */}
           <button
             type="button"
             aria-pressed={isCleanShieldActive}
             onClick={onToggleCleanShield}
             title="정가 10,000원 미만·금지 키워드·차단 배급사·숨김 게임을 한 번에 제외하거나 해제합니다"
-            className={`inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+            className={`inline-flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-lg border px-2 text-[11px] font-semibold transition-colors whitespace-nowrap md:h-9 md:gap-1.5 md:px-3 md:text-xs ${
               isCleanShieldActive
                 ? 'border-[#E60012] bg-[#E60012] text-white shadow-xs hover:bg-[#CC0010]'
                 : 'border-[#E5E7EB] bg-white text-[#4B5563] hover:border-[#E60012]/50 hover:text-[#111827] dark:border-[#2A313C] dark:bg-[#0D1117] dark:text-[#D1D5DB] dark:hover:border-[#F87171]/60 dark:hover:text-white'
@@ -159,7 +189,8 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
             ) : (
               <ShieldOff className="h-3.5 w-3.5 shrink-0" />
             )}
-            <span>저품질 게임 제외</span>
+            <span className="md:hidden">저품질 제외</span>
+            <span className="hidden md:inline">저품질 게임 제외</span>
           </button>
 
           {/* 한국어 지원 토글 */}
@@ -168,14 +199,15 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
             onClick={() =>
               onUpdateFilters({ koreanOnly: !filterSettings.koreanOnly })
             }
-            className={`inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+            className={`inline-flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-lg border px-2 text-[11px] font-medium transition-colors whitespace-nowrap md:h-9 md:gap-1.5 md:px-3 md:text-xs ${
               filterSettings.koreanOnly
                 ? 'border-[#059669] bg-[#ECFDF5] text-[#065F46] dark:border-[#10B981] dark:bg-[#064E3B]/40 dark:text-[#6EE7B7]'
                 : 'border-[#E5E7EB] bg-white text-[#4B5563] hover:bg-[#F9FAFB] dark:border-[#2A313C] dark:bg-[#0D1117] dark:text-[#D1D5DB] dark:hover:bg-[#1F2630]'
             }`}
           >
             <Languages className="h-3.5 w-3.5 shrink-0" />
-            <span>한국어 지원만</span>
+            <span className="md:hidden">한글</span>
+            <span className="hidden md:inline">한국어 지원만</span>
           </button>
 
           {/* 찜한 게임 토글 */}
@@ -184,7 +216,7 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
             onClick={() =>
               onUpdateFilters({ favoritesOnly: !filterSettings.favoritesOnly })
             }
-            className={`inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+            className={`inline-flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-lg border px-2 text-[11px] font-medium transition-colors whitespace-nowrap md:h-9 md:gap-1.5 md:px-3 md:text-xs ${
               filterSettings.favoritesOnly
                 ? 'border-[#E60012] bg-red-50 text-[#B91C1C] dark:border-[#F87171] dark:bg-red-950/40 dark:text-[#FCA5A5]'
                 : 'border-[#E5E7EB] bg-white text-[#4B5563] hover:bg-[#F9FAFB] dark:border-[#2A313C] dark:bg-[#0D1117] dark:text-[#D1D5DB] dark:hover:bg-[#1F2630]'
@@ -195,18 +227,21 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
                 filterSettings.favoritesOnly ? 'fill-current' : ''
               }`}
             />
-            <span className="tabular-nums">찜한 게임 ({favoriteCount})</span>
+            <span className="tabular-nums md:hidden">찜({favoriteCount})</span>
+            <span className="hidden tabular-nums md:inline">
+              찜한 게임 ({favoriteCount})
+            </span>
           </button>
 
           {/* 정렬 셀렉트 */}
-          <div className="relative">
+          <div className="relative shrink-0">
             <select
               aria-label="정렬 기준"
               value={filterSettings.sortBy}
               onChange={(e) =>
                 onUpdateFilters({ sortBy: e.target.value as SortOption })
               }
-              className="h-9 cursor-pointer rounded-lg border border-[#E5E7EB] bg-white pr-8 pl-3 text-xs font-medium text-[#111827] outline-none focus:border-[#E60012] dark:border-[#2A313C] dark:bg-[#0D1117] dark:text-[#F3F4F6] dark:focus:border-[#F87171]"
+              className="h-8 cursor-pointer rounded-lg border border-[#E5E7EB] bg-white pr-6 pl-2 text-[11px] font-medium text-[#111827] outline-none focus:border-[#E60012] md:h-9 md:pr-8 md:pl-3 md:text-xs dark:border-[#2A313C] dark:bg-[#0D1117] dark:text-[#F3F4F6] dark:focus:border-[#F87171]"
             >
               {SORT_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -215,16 +250,6 @@ export const FilterPanel: React.FC<FilterPanelProps> = ({
               ))}
             </select>
           </div>
-
-          {/* 모바일 접기/펼치기 */}
-          <button
-            type="button"
-            onClick={() => setMobileExpanded((prev) => !prev)}
-            className="inline-flex h-9 cursor-pointer items-center gap-1 rounded-lg border border-[#E5E7EB] px-2.5 text-xs font-medium text-[#4B5563] md:hidden dark:border-[#2A313C] dark:text-[#D1D5DB]"
-          >
-            <SlidersHorizontal className="h-3.5 w-3.5" />
-            <span>{mobileExpanded ? '접기' : '필터'}</span>
-          </button>
         </div>
       </div>
 

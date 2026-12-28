@@ -30,6 +30,37 @@ export const DEFAULT_KEYWORDS: string[] = [
   ...EXTRA_DEFAULT_KEYWORDS_V2,
 ];
 
+export const PUBLIC_SAFETY_EXCLUDE_KEYWORDS: string[] = [
+  'hentai',
+  '헨타이',
+  'waifu',
+  'sexy',
+  '섹시',
+  'dirty',
+  'erotic',
+  '에로',
+  'porn',
+  'nsfw',
+  'nude',
+  'nudity',
+  'strip',
+  '스트립',
+  '야겜',
+  '성인용',
+  '18+',
+  '음란',
+  '비키니',
+  '란제리',
+  'panty',
+  'ecchi',
+  'fetish',
+];
+
+export function isPubliclySafeGame(game: SaleGame): boolean {
+  const lower = game.title.toLowerCase();
+  return !PUBLIC_SAFETY_EXCLUDE_KEYWORDS.some((kw) => lower.includes(kw));
+}
+
 const SWITCH_2_PATTERN = /switch\s*2|스위치\s*2/i;
 
 export function isSwitch2Game(game: SaleGame): boolean {
@@ -269,11 +300,33 @@ export function isValidSettingsBackup(
   const hasArrayOrUndef = (val: unknown) =>
     val === undefined ||
     (Array.isArray(val) && val.every((x) => typeof x === 'string'));
+  const hasEntriesOrUndef = (val: unknown) =>
+    val === undefined ||
+    (Array.isArray(val) &&
+      val.every(
+        (item) =>
+          item !== null &&
+          typeof item === 'object' &&
+          typeof (item as Record<string, unknown>).id === 'string' &&
+          typeof (item as Record<string, unknown>).title === 'string',
+      ));
+
+  const hasAtLeastOneField =
+    Array.isArray(obj.blockedPublishers) ||
+    Array.isArray(obj.keywordBlacklist) ||
+    Array.isArray(obj.hiddenGameIds) ||
+    Array.isArray(obj.blockedGameEntries) ||
+    Array.isArray(obj.favoriteGameIds) ||
+    (obj.filterSettings !== undefined &&
+      obj.filterSettings !== null &&
+      typeof obj.filterSettings === 'object');
 
   return (
+    hasAtLeastOneField &&
     hasArrayOrUndef(obj.blockedPublishers) &&
     hasArrayOrUndef(obj.keywordBlacklist) &&
     hasArrayOrUndef(obj.hiddenGameIds) &&
+    hasEntriesOrUndef(obj.blockedGameEntries) &&
     hasArrayOrUndef(obj.favoriteGameIds)
   );
 }
