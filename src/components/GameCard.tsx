@@ -75,7 +75,6 @@ export const GameCard: React.FC<GameCardProps> = ({
   const isUltra = density === 'ultra';
   const isComfortable = density === 'comfortable';
   const showDDayBadge = !isUltra;
-  const showOriginalPrice = !isMobile && desktopColumns <= 5;
   const showKoreanTag =
     !isUltra && (isComfortable || (!isMobile && desktopColumns <= 7));
 
@@ -236,8 +235,21 @@ export const GameCard: React.FC<GameCardProps> = ({
           {game.title}
         </h3>
 
-        <div className="mt-auto flex items-baseline justify-between gap-1 pt-0.5">
-          <div className="flex min-w-0 items-baseline gap-1">
+        <div className="mt-auto flex flex-col pt-0.5">
+          {game.originalPrice > game.salePrice && (
+            <span
+              className={`font-price truncate text-[#9CA3AF] line-through dark:text-[#6B7280] ${
+                isUltra
+                  ? 'text-[9px] leading-tight'
+                  : isComfortable
+                    ? 'text-[11px] leading-tight'
+                    : 'text-[10px] leading-tight'
+              }`}
+            >
+              {formatKRW(game.originalPrice)}
+            </span>
+          )}
+          <div className="flex items-baseline justify-between gap-1">
             <span
               className={`font-price truncate font-bold tracking-tight text-[#111827] dark:text-white ${
                 isUltra
@@ -249,23 +261,18 @@ export const GameCard: React.FC<GameCardProps> = ({
             >
               {formatKRW(game.salePrice)}
             </span>
-            {showOriginalPrice && (
-              <span className="font-price hidden truncate text-[10px] text-[#9CA3AF] line-through xl:inline dark:text-[#6B7280]">
-                {formatKRW(game.originalPrice)}
+            {showKoreanTag && (
+              <span
+                className={`hidden shrink-0 text-[10px] sm:inline ${
+                  game.koreanSupport
+                    ? 'font-medium text-[#059669] dark:text-[#34D399]'
+                    : 'text-[#9CA3AF] dark:text-[#6B7280]'
+                }`}
+              >
+                {game.koreanSupport ? '한글' : '비한글'}
               </span>
             )}
           </div>
-          {showKoreanTag && (
-            <span
-              className={`hidden shrink-0 text-[10px] sm:inline ${
-                game.koreanSupport
-                  ? 'font-medium text-[#059669] dark:text-[#34D399]'
-                  : 'text-[#9CA3AF] dark:text-[#6B7280]'
-              }`}
-            >
-              {game.koreanSupport ? '한글' : '비한글'}
-            </span>
-          )}
         </div>
       </a>
 
