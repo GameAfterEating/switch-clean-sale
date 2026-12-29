@@ -32,6 +32,7 @@ import { useIsMobile } from './hooks/useIsMobile';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import {
   CleanSettingsBackup,
+  DesktopColumns,
   FilterSettings,
   SalesDataset,
   ThemeMode,
@@ -56,6 +57,7 @@ import {
 const STORAGE_KEYS = {
   theme: 'eshop_clean_theme',
   viewMode: 'eshop_clean_view_mode',
+  desktopColumns: 'eshop_clean_desktop_columns',
   blockedPublishers: 'eshop_clean_blocked_publishers',
   keywordBlacklist: 'eshop_clean_keyword_blacklist',
   hiddenGameIds: 'eshop_clean_hidden_game_ids',
@@ -65,7 +67,16 @@ const STORAGE_KEYS = {
   keywordsV2Migrated: 'eshop_clean_keywords_v2_added',
 };
 
-const PAGE_SIZE = 48;
+const PAGE_SIZE = 60;
+const DESKTOP_COLUMN_OPTIONS: readonly DesktopColumns[] = [5, 6, 7, 8, 9, 10];
+const DESKTOP_GRID_CLASSES: Record<DesktopColumns, string> = {
+  5: 'sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 sm:gap-2.5 lg:gap-3',
+  6: 'sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 sm:gap-2.5 lg:gap-2.5',
+  7: 'sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 sm:gap-2 lg:gap-2.5',
+  8: 'sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 sm:gap-2 lg:gap-2',
+  9: 'sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-9 sm:gap-2 lg:gap-2',
+  10: 'sm:grid-cols-5 md:grid-cols-7 lg:grid-cols-10 sm:gap-2 lg:gap-1.5',
+};
 const REMOTE_SALES_URL =
   'https://raw.githubusercontent.com/GameAfterEating/switch-clean-sale/main/public/sales.json';
 
@@ -154,6 +165,15 @@ export default function App() {
     STORAGE_KEYS.viewMode,
     'default',
   );
+  const [desktopColumns, setDesktopColumns] = useLocalStorage<DesktopColumns>(
+    STORAGE_KEYS.desktopColumns,
+    6,
+  );
+  const safeDesktopColumns: DesktopColumns = DESKTOP_COLUMN_OPTIONS.includes(
+    desktopColumns,
+  )
+    ? desktopColumns
+    : 6;
   const [blockedPublishers, setBlockedPublishers] = useLocalStorage<string[]>(
     STORAGE_KEYS.blockedPublishers,
     [],
@@ -1026,18 +1046,15 @@ export default function App() {
   const hiddenCount = cleanHiddenGames.length;
   const cleanCount = cleanGames.length;
   const managedBlockCount = blockedPublishers.length + hiddenGameIds.length;
-  const gridContainerClass =
-    viewMode === 'grid4'
-      ? 'grid grid-cols-4 gap-1.5 sm:gap-2.5 md:grid-cols-5 md:gap-3 xl:grid-cols-6'
-      : viewMode === 'grid3'
-        ? 'grid grid-cols-3 gap-1.5 sm:gap-2.5 md:grid-cols-4 md:gap-3.5 xl:grid-cols-5'
-        : 'grid grid-cols-3 gap-1.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4 md:gap-5';
+  const mobileGridBaseClass =
+    viewMode === 'grid4' ? 'grid-cols-4 gap-1.5' : 'grid-cols-3 gap-1.5';
+  const gridContainerClass = `grid ${mobileGridBaseClass} ${DESKTOP_GRID_CLASSES[safeDesktopColumns]}`;
 
   return (
     <div className="min-h-screen bg-[#F6F7F9] text-[#111827] transition-colors duration-200 dark:bg-[#0D1117] dark:text-[#F3F4F6]">
       {/* Sticky Top Header */}
       <header className="sticky top-0 z-30 border-b border-[#E5E7EB] bg-white/95 backdrop-blur-sm dark:border-[#2A313C] dark:bg-[#161B22]/95">
-        <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-4 px-3 sm:px-6">
+        <div className="mx-auto flex h-14 max-w-[1680px] items-center justify-between gap-4 px-3 sm:px-6">
           {/* Brand (10 clicks within 4s unlocks hidden admin buttons) */}
           <div
             onClick={handleBrandClick}
@@ -1178,7 +1195,7 @@ export default function App() {
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto max-w-[1440px] space-y-4 px-3 py-4 sm:px-6 md:space-y-5 md:py-6">
+      <main className="mx-auto max-w-[1680px] space-y-4 px-3 py-4 sm:px-6 md:space-y-5 md:py-6">
         {/* Summary Bar */}
         <section
           aria-label="필터링 요약"
@@ -1238,11 +1255,11 @@ export default function App() {
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3 sm:justify-start lg:justify-end">
-            {/* Grid Density Switcher (Default / 3 cols / 4 cols on mobile) */}
+            {/* Mobile Grid Density Switcher (Default / 3 cols / 4 cols) */}
             <div
               role="group"
-              aria-label="보기 방식 선택"
-              className="inline-flex items-center rounded-lg border border-[#E5E7EB] bg-white p-0.5 dark:border-[#2A313C] dark:bg-[#161B22]"
+              aria-label="모바일 보기 방식 선택"
+              className="inline-flex items-center rounded-lg border border-[#E5E7EB] bg-white p-0.5 sm:hidden dark:border-[#2A313C] dark:bg-[#161B22]"
             >
               {(
                 [
@@ -1271,6 +1288,28 @@ export default function App() {
                 );
               })}
             </div>
+
+            {/* Desktop Grid Column Selector (5~10 columns) */}
+            <label className="hidden h-8 items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-2.5 text-xs font-medium text-[#374151] transition-colors focus-within:border-[#E60012] sm:inline-flex dark:border-[#2A313C] dark:bg-[#161B22] dark:text-[#D1D5DB] dark:focus-within:border-[#F87171]">
+              <LayoutGrid className="h-3.5 w-3.5 shrink-0 text-[#6B7280] dark:text-[#9CA3AF]" />
+              <span className="text-[11px] text-[#6B7280] dark:text-[#9CA3AF]">
+                배열
+              </span>
+              <select
+                aria-label="데스크톱 그리드 열 수 선택"
+                value={safeDesktopColumns}
+                onChange={(e) =>
+                  setDesktopColumns(Number(e.target.value) as DesktopColumns)
+                }
+                className="h-full cursor-pointer bg-transparent pr-1 text-xs font-semibold text-[#111827] outline-none tabular-nums dark:bg-[#161B22] dark:text-[#F3F4F6]"
+              >
+                {DESKTOP_COLUMN_OPTIONS.map((cols) => (
+                  <option key={cols} value={cols}>
+                    {cols}열
+                  </option>
+                ))}
+              </select>
+            </label>
 
             {/* Toggle Switch: Show Filtered/Hidden Games */}
             <button
@@ -1336,7 +1375,7 @@ export default function App() {
         {/* Loading skeleton on initial fetch */}
         {isLoadingInitial ? (
           <div className={gridContainerClass}>
-            {Array.from({ length: 12 }).map((_, i) => (
+            {Array.from({ length: isMobile ? 12 : safeDesktopColumns * 3 }).map((_, i) => (
               <div
                 key={i}
                 className="overflow-hidden rounded-xl border border-[#E5E7EB] bg-white dark:border-[#2A313C] dark:bg-[#161B22]"
@@ -1395,6 +1434,7 @@ export default function App() {
                           isAdminUnlocked={adminToolsVisible}
                           viewMode={viewMode}
                           isMobile={isMobile}
+                          desktopColumns={safeDesktopColumns}
                           onToggleFavorite={handleToggleFavorite}
                           onUnblockPublisher={handleUnblockPublisher}
                           onHideGame={handleHideGame}
@@ -1451,6 +1491,7 @@ export default function App() {
                             isAdminUnlocked={adminToolsVisible}
                             viewMode={viewMode}
                             isMobile={isMobile}
+                            desktopColumns={safeDesktopColumns}
                             onToggleFavorite={handleToggleFavorite}
                             onUnblockPublisher={handleUnblockPublisher}
                             onHideGame={handleHideGame}
@@ -1476,7 +1517,7 @@ export default function App() {
 
       {/* Quiet Footer with Non-Official Disclaimer & Legal Links */}
       <footer className="mt-12 border-t border-[#E5E7EB] bg-white/60 py-6 dark:border-[#2A313C] dark:bg-[#161B22]/60">
-        <div className="mx-auto max-w-[1440px] space-y-3 px-4 text-xs text-[#6B7280] sm:px-6 dark:text-[#9CA3AF]">
+        <div className="mx-auto max-w-[1680px] space-y-3 px-4 text-xs text-[#6B7280] sm:px-6 dark:text-[#9CA3AF]">
           <p className="leading-relaxed">
             스위치 알짜딜은 한국닌텐도㈜ 및 Nintendo와 제휴·승인 관계가 없는 비공식 할인 정보 큐레이션 사이트입니다. 모든 상표·게임 타이틀·이미지의 저작권은 각 권리사에 있으며, 표시 가격은 하루 1회 수집 기준 참고 정보입니다.
           </p>
@@ -1540,7 +1581,7 @@ export default function App() {
                 : '-translate-y-4 opacity-0 scale-[0.98] pointer-events-none'
             }`}
           >
-            <div className="mx-auto max-h-[calc(100vh-5.5rem)] max-w-[1440px] overflow-y-auto rounded-xl">
+            <div className="mx-auto max-h-[calc(100vh-5.5rem)] max-w-[1680px] overflow-y-auto rounded-xl">
               <FilterPanel
                 searchQuery={searchQuery}
                 onSearchChange={setSearchQuery}

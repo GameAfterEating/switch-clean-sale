@@ -2,8 +2,11 @@ name: Daily Switch eShop KR Sales Sync
 
 on:
   schedule:
-    # 매일 오전 3시 23분 (한국 시간 KST, UTC+9) 자동 실행 — 정각 혼잡 회피
-    - cron: '23 18 * * *'
+    # 매일 한국 시간(KST, UTC+9) 새벽·아침 3회 분산 스케줄
+    # GitHub Actions 무료 러너에서 단일 cron이 누락되더라도 백업 시간대가 자동 보완
+    - cron: '23 18 * * *' # 03:23 KST (기본)
+    - cron: '47 20 * * *' # 05:47 KST (1차 백업)
+    - cron: '17 22 * * *' # 07:17 KST (2차 백업)
   # GitHub Actions 탭에서 수동으로 즉시 실행 가능
   workflow_dispatch:
 
@@ -24,20 +27,41 @@ jobs:
         with:
           fetch-depth: 1
 
+      - name: Check if already synced today (KST)
+        id: check
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          TODAY_KST=$(TZ=Asia/Seoul date '+%Y-%m-%d')
+          CURRENT_DATE=$(node -e "try { const d = JSON.parse(require('fs').readFileSync('public/sales.json', 'utf8')); console.log(String(d.updatedAt || '').slice(0, 10)); } catch { console.log(''); }")
+          echo "Today (KST): $TODAY_KST / public/sales.json: $CURRENT_DATE"
+          if [ "$CURRENT_DATE" = "$TODAY_KST" ]; then
+            echo "Already synced today ($TODAY_KST KST). Skipping backup run."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Setup Node.js 22
+        if: steps.check.outputs.skip != 'true'
         uses: actions/setup-node@v4
         with:
           node-version: '22'
 
       - name: Install Playwright and Chromium
+        if: steps.check.outputs.skip != 'true'
         run: |
           npm install --no-save --legacy-peer-deps playwright
           npx playwright install --with-deps chromium
 
       - name: Sync Korean Nintendo eShop sales
+        if: steps.check.outputs.skip != 'true'
         run: node scripts/daily-sync-playwright.mjs --out public/sales.json
 
       - name: Commit and push updated public/sales.json
+        if: steps.check.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -66,3 +66,5 @@ export interface CleanSettingsBackup {
 export type ThemeMode = 'light' | 'dark';
 
 export type ViewMode = 'default' | 'grid3' | 'grid4';
+
+export type DesktopColumns = 5 | 6 | 7 | 8 | 9 | 10;
