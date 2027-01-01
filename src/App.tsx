@@ -214,7 +214,13 @@ export default function App() {
   const [isFloatingFilterOpen, setIsFloatingFilterOpen] = useState<boolean>(false);
   const [visibleCleanLimit, setVisibleCleanLimit] = useState<number>(PAGE_SIZE);
   const [visibleHiddenLimit, setVisibleHiddenLimit] = useState<number>(PAGE_SIZE);
+  const [sessionBlockedIds, setSessionBlockedIds] = useState<string[]>([]);
   const [toast, setToast] = useState<ToastState | null>(null);
+
+  const sessionBlockedSet = useMemo(
+    () => new Set(sessionBlockedIds),
+    [sessionBlockedIds],
+  );
 
   const blockedGamesRawText = useMemo(
     () => serializeBlockedEntriesClient(blockedGameEntries),
@@ -736,6 +742,7 @@ export default function App() {
       }
 
       setHiddenGameIds((prev) => prev.filter((id) => id !== gameId));
+      setSessionBlockedIds((prev) => prev.filter((id) => id !== gameId));
       setBlockedGameEntries((prev) => {
         const next = prev.filter((entry) => entry.id !== gameId);
         writeLocalBlockedText(next);
@@ -755,16 +762,21 @@ export default function App() {
       const cleanTitle = sanitizeBlockTitle(target ? target.title : '');
 
       setHiddenGameIds((prev) => (prev.includes(gameId) ? prev : [...prev, gameId]));
+      setSessionBlockedIds((prev) =>
+        prev.includes(gameId) ? prev : [...prev, gameId],
+      );
       setBlockedGameEntries((prev) => {
         if (prev.some((e) => e.id === gameId)) return prev;
         const next = [...prev, { id: gameId, title: cleanTitle }];
         writeLocalBlockedText(next);
         return next;
       });
-      setFilterSettings((prev) => ({ ...prev, cleanFilterEnabled: true }));
+      setFilterSettings((prev) =>
+        prev.cleanFilterEnabled ? prev : { ...prev, cleanFilterEnabled: true },
+      );
 
       showToast(
-        `'${cleanTitle || '선택한 게임'}'을(를) 차단하고 브라우저에 저장했습니다.`,
+        `'${cleanTitle || '선택한 게임'}'을(를) 차단했습니다. 새로고침 후 목록에서 제외됩니다.`,
         'success',
         adminToolsVisible
           ? {
@@ -806,6 +818,7 @@ export default function App() {
     }
 
     setHiddenGameIds([]);
+    setSessionBlockedIds([]);
     setBlockedGameEntries([]);
     writeLocalBlockedText([]);
     showToast('차단된 게임을 모두 해제했습니다.');
@@ -858,6 +871,7 @@ export default function App() {
           : incomingIds;
 
         setHiddenGameIds(nextIds);
+        setSessionBlockedIds([]);
         setBlockedGameEntries((prev) => {
           const prevTitleById = new Map(prev.map((e) => [e.id, e.title]));
           const importedEntries = nextIds.map((id) => {
@@ -912,6 +926,7 @@ export default function App() {
     }
     setBlockedPublishers([]);
     setHiddenGameIds([]);
+    setSessionBlockedIds([]);
     setBlockedGameEntries([]);
     writeLocalBlockedText([]);
     setKeywordBlacklist(DEFAULT_KEYWORDS);
@@ -945,13 +960,18 @@ export default function App() {
     visibleHiddenGames,
     hasGeneralFilterActive,
   } = useMemo(() => {
+    const effectiveHiddenGameIds =
+      sessionBlockedSet.size === 0
+        ? hiddenGameIds
+        : hiddenGameIds.filter((id) => !sessionBlockedSet.has(id));
+
     const evaluated = safeCatalogGames.map((game) =>
       evaluateGame(
         game,
         filterSettings,
         keywordBlacklist,
         blockedPublishers,
-        hiddenGameIds,
+        effectiveHiddenGameIds,
       ),
     );
 
@@ -1013,11 +1033,12 @@ export default function App() {
       hasGeneralFilterActive: generalActive,
     };
   }, [
-    dataset.games,
+    safeCatalogGames,
     filterSettings,
     keywordBlacklist,
     blockedPublishers,
     hiddenGameIds,
+    sessionBlockedSet,
     searchQuery,
     favoriteGameIds,
   ]);
@@ -1030,7 +1051,6 @@ export default function App() {
     filterSettings,
     keywordBlacklist,
     blockedPublishers,
-    hiddenGameIds,
     searchQuery,
   ]);
 
@@ -1431,6 +1451,7 @@ export default function App() {
                           item={item}
                           isFavorite={favoriteGameIds.includes(item.game.id)}
                           showAsHidden={false}
+                          isPendingBlocked={sessionBlockedSet.has(item.game.id)}
                           isAdminUnlocked={adminToolsVisible}
                           viewMode={viewMode}
                           isMobile={isMobile}
@@ -1488,6 +1509,7 @@ export default function App() {
                             item={item}
                             isFavorite={favoriteGameIds.includes(item.game.id)}
                             showAsHidden={true}
+                            isPendingBlocked={sessionBlockedSet.has(item.game.id)}
                             isAdminUnlocked={adminToolsVisible}
                             viewMode={viewMode}
                             isMobile={isMobile}

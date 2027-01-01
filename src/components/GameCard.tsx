@@ -23,6 +23,7 @@ interface GameCardProps {
   item: EvaluatedGame;
   isFavorite: boolean;
   showAsHidden: boolean;
+  isPendingBlocked?: boolean;
   isAdminUnlocked: boolean;
   viewMode?: ViewMode;
   isMobile?: boolean;
@@ -41,6 +42,7 @@ export const GameCard: React.FC<GameCardProps> = ({
   item,
   isFavorite,
   showAsHidden,
+  isPendingBlocked = false,
   isAdminUnlocked,
   viewMode = 'default',
   isMobile = false,
@@ -54,7 +56,8 @@ export const GameCard: React.FC<GameCardProps> = ({
 }) => {
   const { game, dDay, reasons } = item;
   const isSwitch2 = isSwitch2Game(game);
-  const isGameBlocked = reasons.some((r) => r.type === 'hiddenGame');
+  const isGameBlocked =
+    isPendingBlocked || reasons.some((r) => r.type === 'hiddenGame');
   const isUrgent = dDay >= 0 && dDay <= 3;
   const isExpired = dDay < 0;
   const dDayLabel = formatDDayLabel(dDay);
@@ -94,9 +97,11 @@ export const GameCard: React.FC<GameCardProps> = ({
   return (
     <article
       className={`group flex h-full flex-col overflow-hidden rounded-lg border transition-all duration-150 ${
-        showAsHidden
-          ? 'border-dashed border-amber-400/70 bg-amber-50/40 opacity-75 hover:opacity-95 dark:border-amber-600/60 dark:bg-amber-950/15'
-          : 'border-[#E5E7EB] bg-white hover:-translate-y-0.5 hover:border-[#CBD5E1] hover:shadow-sm dark:border-[#2A313C] dark:bg-[#161B22] dark:hover:border-[#3E4856]'
+        isPendingBlocked
+          ? 'border-dashed border-neutral-300 bg-neutral-100/70 opacity-65 dark:border-[#374151] dark:bg-[#0D1117]/70'
+          : showAsHidden
+            ? 'border-dashed border-amber-400/70 bg-amber-50/40 opacity-75 hover:opacity-95 dark:border-amber-600/60 dark:bg-amber-950/15'
+            : 'border-[#E5E7EB] bg-white hover:-translate-y-0.5 hover:border-[#CBD5E1] hover:shadow-sm dark:border-[#2A313C] dark:bg-[#161B22] dark:hover:border-[#3E4856]'
       }`}
     >
       {/* Thumbnail 16:9 */}
@@ -104,10 +109,22 @@ export const GameCard: React.FC<GameCardProps> = ({
         href={safeStoreUrl}
         target="_blank"
         rel="noopener noreferrer"
-        title={`${game.title} — ${dDayLabel} (${formatKRW(game.salePrice)})`}
+        title={
+          isPendingBlocked
+            ? `${game.title} — 삭제됨 (새로고침 후 목록에서 제외)`
+            : `${game.title} — ${dDayLabel} (${formatKRW(game.salePrice)})`
+        }
         className="relative block aspect-video w-full overflow-hidden bg-neutral-900"
       >
-        <GameCover game={game} />
+        <div
+          className={
+            isPendingBlocked
+              ? 'h-full w-full opacity-45 grayscale'
+              : 'h-full w-full'
+          }
+        >
+          <GameCover game={game} />
+        </div>
 
         {/* Top-left compact badges: Switch 2 + Discount */}
         <div
@@ -166,8 +183,30 @@ export const GameCard: React.FC<GameCardProps> = ({
           </span>
         )}
 
-        {showAsHidden && (
+        {showAsHidden && !isPendingBlocked && (
           <div className="pointer-events-none absolute inset-0 bg-neutral-950/25" />
+        )}
+
+        {isPendingBlocked && (
+          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-0.5 bg-neutral-950/55 px-1 text-white">
+            <span
+              className={`inline-flex items-center gap-1 rounded bg-neutral-900/90 font-bold tracking-tight text-white shadow-sm ${
+                isUltra
+                  ? 'px-1.5 py-0.5 text-[9px]'
+                  : isComfortable
+                    ? 'px-2.5 py-1 text-xs'
+                    : 'px-2 py-0.5 text-[10px]'
+              }`}
+            >
+              <Ban className={isUltra ? 'h-2.5 w-2.5 shrink-0' : 'h-3 w-3 shrink-0'} />
+              <span>삭제됨</span>
+            </span>
+            {isComfortable && (
+              <span className="text-[10px] font-medium text-neutral-200/90">
+                새로고침 후 제외
+              </span>
+            )}
+          </div>
         )}
       </a>
 
@@ -224,7 +263,11 @@ export const GameCard: React.FC<GameCardProps> = ({
         }`}
       >
         <h3
-          className={`line-clamp-2 font-semibold text-[#111827] dark:text-[#F3F4F6] ${
+          className={`line-clamp-2 font-semibold ${
+            isPendingBlocked
+              ? 'text-[#6B7280] line-through decoration-[#9CA3AF]/70 dark:text-[#6B7280]'
+              : 'text-[#111827] dark:text-[#F3F4F6]'
+          } ${
             isUltra
               ? 'min-h-[1.7rem] text-[10px] leading-tight sm:text-[10.5px]'
               : isComfortable
@@ -313,7 +356,11 @@ export const GameCard: React.FC<GameCardProps> = ({
             </button>
           ) : (
             <span
-              title="관리자 모드에서만 차단 해제 가능"
+              title={
+                isPendingBlocked
+                  ? '삭제됨 (새로고침 후 목록에서 제외)'
+                  : '관리자 모드에서만 차단 해제 가능'
+              }
               className="flex h-full items-center justify-center text-[#9CA3AF] dark:text-[#6B7280]"
             >
               <Lock className={isUltra ? 'h-2.5 w-2.5' : 'h-3 w-3'} />
